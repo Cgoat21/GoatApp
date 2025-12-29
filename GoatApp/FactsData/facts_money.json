@@ -1,0 +1,87 @@
+[
+  {
+    "id": "money_0001",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "The first credit card was introduced in 1950 by Diners Club.",
+    "source": "Financial History"
+  },
+  {
+    "id": "money_0002",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "Bitcoin was created in 2009 by an anonymous person or group using the name Satoshi Nakamoto.",
+    "source": "Cryptocurrency"
+  },
+  {
+    "id": "money_0003",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "The word 'salary' comes from the Latin word 'salarium', which was money paid to Roman soldiers to buy salt.",
+    "source": "Etymology"
+  },
+  {
+    "id": "money_0004",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "The first paper money was used in China over 1,000 years ago.",
+    "source": "Economic History"
+  },
+  {
+    "id": "money_0005",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "The U.S. dollar is the most traded currency in the world.",
+    "source": "Economics"
+  },
+  {
+    "id": "money_0006",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "Compound interest is often called the eighth wonder of the world.",
+    "source": "Finance"
+  },
+  {
+    "id": "money_0007",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "The stock market crash of 1929 led to the Great Depression.",
+    "source": "Economic History"
+  },
+  {
+    "id": "money_0008",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "The first ATM was installed in London in 1967.",
+    "source": "Banking History"
+  },
+  {
+    "id": "money_0009",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "Inflation occurs when the general price level of goods and services rises over time.",
+    "source": "Economics"
+  },
+  {
+    "id": "money_0010",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "The concept of zero-coupon bonds allows investors to buy bonds at a discount and receive full face value at maturity.",
+    "source": "Finance"
+  },
+  {
+    "id": "money_0011",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "The Federal Reserve was created in 1913 to provide the nation with a safer, more flexible monetary system.",
+    "source": "U.S. Economic History"
+  },
+  {
+    "id": "money_0012",
+    "topic_id": "money",
+    "subtopic_id": null,
+    "text": "The term 'bull market' refers to a rising market, while 'bear market' refers to a declining market.",
+    "source": "Stock Market"
+  }
+]
+
