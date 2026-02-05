@@ -280,9 +280,7 @@ struct HomeFeedView: View {
             Button {
                 if let item = vm.currentItem {
                     let wasFirstLike = appState.likedFactIDs.isEmpty
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        appState.toggleLike(factID: item.id)
-                    }
+                    appState.toggleLike(factID: item.id)
                     if wasFirstLike && appState.likedFactIDs.count == 1 && supabase.sessionUserID == nil {
                         appState.triggerSyncBannerIfEligible()
                     }
@@ -293,6 +291,7 @@ struct HomeFeedView: View {
                     .foregroundStyle(liked ? .red : .primary)
             }
             .accessibilityLabel((vm.currentItem.map { appState.isLiked(id: $0.id) } ?? false) ? "Unlike" : "Like")
+            .id("\(vm.currentItem?.id ?? "")-\(appState.likedFactIDs.contains(vm.currentItem?.id ?? "") ? "liked" : "unliked")")
             
             Button {
                 if vm.currentItem != nil {

@@ -7,40 +7,79 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B51257662F02017000D40FB0 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B51257652F02017000D40FB0 /* WidgetKit.framework */; };
-		B51257682F02017000D40FB0 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B51257672F02017000D40FB0 /* SwiftUI.framework */; };
 		B51257802F02018000D40FB0 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = B512577F2F02018000D40FB0 /* Supabase */; };
+		B51257812F03000000D40FB0 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = B51257822F03000000D40FB0 /* RevenueCat */; };
+		B51257852F03000000D40FB0 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = B51257862F03000000D40FB0 /* RevenueCatUI */; };
+		B5B8AA6C2F088D0F006B7C26 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B51257672F02017000D40FB0 /* SwiftUI.framework */; };
+		B5E966282F0C5E1F00F25E8F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B5E966272F0C5E1F00F25E8F /* WidgetKit.framework */; };
+		B5E966292F0C5E1F00F25E8F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B51257672F02017000D40FB0 /* SwiftUI.framework */; };
+		B5E966382F0C5E2200F25E8F /* WidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B5E966262F0C5E1F00F25E8F /* WidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B5E966362F0C5E2200F25E8F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B51257302F01FE7B00D40FB0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B5E966252F0C5E1F00F25E8F;
+			remoteInfo = WidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B55E3AE32F08815C00198E6D /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B5E966382F0C5E2200F25E8F /* WidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		B51257382F01FE7B00D40FB0 /* GoatApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GoatApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B51257632F02017000D40FB0 /* GoatAppExtExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GoatAppExtExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		B51257652F02017000D40FB0 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		B51257672F02017000D40FB0 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		B5E966262F0C5E1F00F25E8F /* WidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B5E966272F0C5E1F00F25E8F /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		B5E9663D2F0C5EAD00F25E8F /* WidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WidgetExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		B512577A2F02017200D40FB0 /* Exceptions for "GoatAppExt" folder in "GoatAppExtExtension" target */ = {
+		B512573B2F01FE7B00D40FB1 /* Exceptions for "GoatApp" folder in "GoatApp" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = B51257622F02017000D40FB0 /* GoatAppExtExtension */;
+			target = B51257372F01FE7B00D40FB0 /* GoatApp */;
+		};
+		B5E966392F0C5E2200F25E8F /* Exceptions for "Widget" folder in "WidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = B5E966252F0C5E1F00F25E8F /* WidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		B512573A2F01FE7B00D40FB0 /* GoatApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				B512573B2F01FE7B00D40FB1 /* Exceptions for "GoatApp" folder in "GoatApp" target */,
+			);
 			path = GoatApp;
 			sourceTree = "<group>";
 		};
-		B51257692F02017000D40FB0 /* GoatAppExt */ = {
+		B5E9662A2F0C5E1F00F25E8F /* Widget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				B512577A2F02017200D40FB0 /* Exceptions for "GoatAppExt" folder in "GoatAppExtExtension" target */,
+				B5E966392F0C5E2200F25E8F /* Exceptions for "Widget" folder in "WidgetExtension" target */,
 			);
-			path = GoatAppExt;
+			path = Widget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -51,15 +90,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				B51257802F02018000D40FB0 /* Supabase in Frameworks */,
+				B51257812F03000000D40FB0 /* RevenueCat in Frameworks */,
+				B51257852F03000000D40FB0 /* RevenueCatUI in Frameworks */,
+				B5B8AA6C2F088D0F006B7C26 /* SwiftUI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B51257602F02017000D40FB0 /* Frameworks */ = {
+		B5E966232F0C5E1F00F25E8F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B51257682F02017000D40FB0 /* SwiftUI.framework in Frameworks */,
-				B51257662F02017000D40FB0 /* WidgetKit.framework in Frameworks */,
+				B5E966292F0C5E1F00F25E8F /* SwiftUI.framework in Frameworks */,
+				B5E966282F0C5E1F00F25E8F /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -69,27 +111,20 @@
 		B512572F2F01FE7B00D40FB0 = {
 			isa = PBXGroup;
 			children = (
+				B5E9663D2F0C5EAD00F25E8F /* WidgetExtension.entitlements */,
 				B512573A2F01FE7B00D40FB0 /* GoatApp */,
-				B51257692F02017000D40FB0 /* GoatAppExt */,
+				B5E9662A2F0C5E1F00F25E8F /* Widget */,
 				B51257642F02017000D40FB0 /* Frameworks */,
-				B51257392F01FE7B00D40FB0 /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		B51257392F01FE7B00D40FB0 /* Products */ = {
-			isa = PBXGroup;
-			children = (
 				B51257382F01FE7B00D40FB0 /* GoatApp.app */,
-				B51257632F02017000D40FB0 /* GoatAppExtExtension.appex */,
+				B5E966262F0C5E1F00F25E8F /* WidgetExtension.appex */,
 			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		B51257642F02017000D40FB0 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				B51257652F02017000D40FB0 /* WidgetKit.framework */,
 				B51257672F02017000D40FB0 /* SwiftUI.framework */,
+				B5E966272F0C5E1F00F25E8F /* WidgetKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -104,10 +139,12 @@
 				B51257342F01FE7B00D40FB0 /* Sources */,
 				B51257352F01FE7B00D40FB0 /* Frameworks */,
 				B51257362F01FE7B00D40FB0 /* Resources */,
+				B55E3AE32F08815C00198E6D /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				B5E966372F0C5E2200F25E8F /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				B512573A2F01FE7B00D40FB0 /* GoatApp */,
@@ -115,31 +152,33 @@
 			name = GoatApp;
 			packageProductDependencies = (
 				B512577F2F02018000D40FB0 /* Supabase */,
+				B51257822F03000000D40FB0 /* RevenueCat */,
+				B51257862F03000000D40FB0 /* RevenueCatUI */,
 			);
 			productName = GoatApp;
 			productReference = B51257382F01FE7B00D40FB0 /* GoatApp.app */;
 			productType = "com.apple.product-type.application";
 		};
-		B51257622F02017000D40FB0 /* GoatAppExtExtension */ = {
+		B5E966252F0C5E1F00F25E8F /* WidgetExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B512577B2F02017200D40FB0 /* Build configuration list for PBXNativeTarget "GoatAppExtExtension" */;
+			buildConfigurationList = B5E9663A2F0C5E2200F25E8F /* Build configuration list for PBXNativeTarget "WidgetExtension" */;
 			buildPhases = (
-				B512575F2F02017000D40FB0 /* Sources */,
-				B51257602F02017000D40FB0 /* Frameworks */,
-				B51257612F02017000D40FB0 /* Resources */,
+				B5E966222F0C5E1F00F25E8F /* Sources */,
+				B5E966232F0C5E1F00F25E8F /* Frameworks */,
+				B5E966242F0C5E1F00F25E8F /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				B51257692F02017000D40FB0 /* GoatAppExt */,
+				B5E9662A2F0C5E1F00F25E8F /* Widget */,
 			);
-			name = GoatAppExtExtension;
+			name = WidgetExtension;
 			packageProductDependencies = (
 			);
-			productName = GoatAppExtExtension;
-			productReference = B51257632F02017000D40FB0 /* GoatAppExtExtension.appex */;
+			productName = WidgetExtension;
+			productReference = B5E966262F0C5E1F00F25E8F /* WidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -155,7 +194,7 @@
 					B51257372F01FE7B00D40FB0 = {
 						CreatedOnToolsVersion = 26.2;
 					};
-					B51257622F02017000D40FB0 = {
+					B5E966252F0C5E1F00F25E8F = {
 						CreatedOnToolsVersion = 26.2;
 					};
 				};
@@ -171,14 +210,15 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				B512577E2F02018000D40FB0 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				B51257832F03000000D40FB0 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = B51257392F01FE7B00D40FB0 /* Products */;
+			productRefGroup = B512572F2F01FE7B00D40FB0;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				B51257372F01FE7B00D40FB0 /* GoatApp */,
-				B51257622F02017000D40FB0 /* GoatAppExtExtension */,
+				B5E966252F0C5E1F00F25E8F /* WidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -191,7 +231,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B51257612F02017000D40FB0 /* Resources */ = {
+		B5E966242F0C5E1F00F25E8F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -208,7 +248,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B512575F2F02017000D40FB0 /* Sources */ = {
+		B5E966222F0C5E1F00F25E8F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -216,6 +256,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B5E966372F0C5E2200F25E8F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B5E966252F0C5E1F00F25E8F /* WidgetExtension */;
+			targetProxy = B5E966362F0C5E2200F25E8F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		B51257412F01FE7E00D40FB0 /* Debug */ = {
@@ -253,6 +301,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 5LFU5N864Y;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -276,6 +325,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -316,6 +366,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 5LFU5N864Y;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -332,6 +383,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -342,21 +394,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = GoatApp/GoatApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GoatApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = Carson.GoatApp;
+				PRODUCT_BUNDLE_IDENTIFIER = I;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -373,21 +422,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = GoatApp/GoatApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GoatApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = Carson.GoatApp;
+				PRODUCT_BUNDLE_IDENTIFIER = I;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -399,16 +445,17 @@
 			};
 			name = Release;
 		};
-		B512577C2F02017200D40FB0 /* Debug */ = {
+		B5E9663B2F0C5E2200F25E8F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = WidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = GoatAppExt/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = GoatAppExt;
+				INFOPLIST_FILE = Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Widget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -416,7 +463,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = Carson.GoatApp.GoatAppExt;
+				PRODUCT_BUNDLE_IDENTIFIER = Carson.GoatApp.Widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -428,16 +475,17 @@
 			};
 			name = Debug;
 		};
-		B512577D2F02017200D40FB0 /* Release */ = {
+		B5E9663C2F0C5E2200F25E8F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = WidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = GoatAppExt/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = GoatAppExt;
+				INFOPLIST_FILE = Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Widget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -445,7 +493,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = Carson.GoatApp.GoatAppExt;
+				PRODUCT_BUNDLE_IDENTIFIER = Carson.GoatApp.Widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -478,11 +526,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		B512577B2F02017200D40FB0 /* Build configuration list for PBXNativeTarget "GoatAppExtExtension" */ = {
+		B5E9663A2F0C5E2200F25E8F /* Build configuration list for PBXNativeTarget "WidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				B512577C2F02017200D40FB0 /* Debug */,
-				B512577D2F02017200D40FB0 /* Release */,
+				B5E9663B2F0C5E2200F25E8F /* Debug */,
+				B5E9663C2F0C5E2200F25E8F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -492,10 +540,18 @@
 /* Begin XCRemoteSwiftPackageReference section */
 		B512577E2F02018000D40FB0 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/supabase/supabase-swift";
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 2.0.0;
+			};
+		};
+		B51257832F03000000D40FB0 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.14.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -505,6 +561,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B512577E2F02018000D40FB0 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Supabase;
+		};
+		B51257822F03000000D40FB0 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B51257832F03000000D40FB0 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCat;
+		};
+		B51257862F03000000D40FB0 /* RevenueCatUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B51257832F03000000D40FB0 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
+			productName = RevenueCatUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
