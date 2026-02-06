@@ -67,7 +67,7 @@ enum ContentDiagnostics {
     /// - Returns: Array of unknown topic ID strings
     private static func findUnknownTopicIDs(in facts: [FactItem]) -> [String] {
         var unknownTopics: Set<String> = []
-        let validTopicIDs = Set(TopicsCatalog.all.map { $0.id })
+        let validTopicIDs = Set(DynamicCategoryManager.shared.categories.map { $0.topicID })
         
         for fact in facts {
             if !validTopicIDs.contains(fact.topicID) {
@@ -110,7 +110,7 @@ enum ContentDiagnostics {
         
         print("   Facts by topic:")
         for (topicID, count) in topicCounts.sorted(by: { $0.key < $1.key }) {
-            let topicName = TopicsCatalog.topic(withID: topicID)?.title ?? topicID
+            let topicName = DynamicCategoryManager.shared.categories.first(where: { $0.topicID == topicID })?.name ?? topicID
             print("      \(topicName): \(count)")
         }
         

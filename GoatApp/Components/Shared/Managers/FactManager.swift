@@ -8,7 +8,7 @@
 import Foundation
 import Combine
 
-class FactManager: ObservableObject {
+final class FactManager: ObservableObject {
     static let shared = FactManager()
     
     @Published var facts: [Fact] = []
@@ -28,15 +28,92 @@ class FactManager: ObservableObject {
     }
     
     func loadFacts() {
-        guard let url = Bundle.main.url(forResource: "facts", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let decoded = try? JSONDecoder().decode([Fact].self, from: data) else {
-            facts = sampleFacts
-            saveFactsToShared()
-            return
+        // Load from Supabase only
+        Task {
+            await loadFactsFromSupabase()
         }
-        facts = decoded
-        saveFactsToShared()
+    }
+    
+    /// Loads facts from Supabase (primary source)
+    @MainActor
+    private func loadFactsFromSupabase() async {
+        do {
+            let factRows = try await FactService.shared.fetchAllFacts()
+            
+            // Convert FactRow to Fact (active only). Drop facts with no category label.
+            let categoryTrimmed: (String?) -> String = { raw in
+                guard let s = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty else { return "" }
+                return s
+            }
+            facts = factRows
+                .filter { $0.isActive != false }
+                .map { row in
+                    Fact(
+                        id: row.id.uuidString,
+                        text: row.text,
+                        category: categoryTrimmed(row.category),
+                        tags: row.tags ?? [],
+                        source: row.source,
+                        backgroundStyle: nil,
+                        likeCount: nil,
+                        userCreated: false,
+                        subcategory: row.subcategory,
+                        era: row.era,
+                        region: row.region,
+                        noveltyScore: row.noveltyScore,
+                        difficulty: row.difficulty,
+                        textHash: row.textHash,
+                        rarityBase: row.rarityBase,
+                        rarityCurrent: row.rarityCurrent,
+                        addictivenessScore: row.addictivenessScore,
+                        charCount: row.charCount,
+                        wordCount: row.wordCount,
+                        sourceId: row.sourceId?.uuidString,
+                        currentVersion: row.currentVersion
+                    )
+                }
+                .filter { !$0.category.isEmpty }
+            
+            print("✅ Loaded \(facts.count) facts from Supabase")
+            // Sync after facts are loaded so liked facts can be matched
+            syncFactsToWidget()
+            
+            // Notify that facts are loaded so likes can be synced
+            NotificationCenter.default.post(name: .factsLoaded, object: nil)
+        } catch {
+            print("❌ Failed to load from Supabase: \(error.localizedDescription)")
+            // Set empty array if Supabase fails - app will show empty state
+            facts = []
+            syncFactsToWidget()
+            NotificationCenter.default.post(name: .factsLoaded, object: nil)
+        }
+    }
+    
+    /// Syncs facts to App Group for widget access
+    func syncFactsToWidget() {
+        // Save all facts
+        let widgetFacts = facts.map { fact in
+            WidgetFact(id: fact.id, text: fact.text, category: fact.category)
+        }
+        WidgetDataStore.shared.saveFacts(widgetFacts)
+        
+        // Set fact of the day (deterministic by date)
+        if !facts.isEmpty {
+            let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
+            let factIndex = (dayOfYear - 1) % facts.count
+            let factOfDay = facts[factIndex]
+            let widgetFactOfDay = WidgetFact(id: factOfDay.id, text: factOfDay.text, category: factOfDay.category)
+            WidgetDataStore.shared.saveFactOfDay(widgetFactOfDay)
+        }
+        
+        // Sync liked facts to widget
+        let likedFacts = facts.filter { likedFactIDs.contains($0.id) }
+        let widgetLikedFacts = likedFacts.map { fact in
+            WidgetFact(id: fact.id, text: fact.text, category: fact.category)
+        }
+        WidgetDataStore.shared.saveLikedFacts(widgetLikedFacts)
+        
+        print("📱 Widget Sync: \(facts.count) facts, \(likedFacts.count) liked facts")
     }
     
     func isFavorite(_ fact: Fact) -> Bool {
@@ -65,16 +142,15 @@ class FactManager: ObservableObject {
             adjustLikeCount(for: fact.id, delta: 1)
         }
         saveLikes()
-        saveFactsToShared()
+        syncFactsToWidget() // Update liked facts in widget
     }
 
-    func addUserCreatedFact(text: String, category: String, author: String?, source: String?) {
+    func addUserCreatedFact(text: String, category: String, source: String?) {
         let new = Fact(
             id: UUID().uuidString,
             text: text,
             category: category,
             tags: [],
-            author: author,
             source: source,
             backgroundStyle: nil,
             likeCount: 0,
@@ -83,7 +159,6 @@ class FactManager: ObservableObject {
         createdFacts.insert(new, at: 0)
         facts.insert(new, at: 0)
         saveCreatedFacts()
-        saveFactsToShared()
     }
     
     func getNextFacts(count: Int, mode: FactMode) -> [Fact] {
@@ -136,14 +211,6 @@ class FactManager: ObservableObject {
         sharedDefaults.set(data, forKey: favoritesKey)
     }
     
-    private func saveFactsToShared() {
-        guard let sharedDefaults = UserDefaults(suiteName: appGroupIdentifier),
-              let data = try? JSONEncoder().encode(facts) else {
-            return
-        }
-        sharedDefaults.set(data, forKey: "all_facts")
-    }
-    
     private func adjustLikeCount(for id: String, delta: Int) {
         if let idx = facts.firstIndex(where: { $0.id == id }) {
             var updated = facts[idx]
@@ -162,7 +229,7 @@ class FactManager: ObservableObject {
         likedFactIDs = decoded
     }
 
-    private func saveLikes() {
+    func saveLikes() {
         guard let sharedDefaults = UserDefaults(suiteName: appGroupIdentifier),
               let data = try? JSONEncoder().encode(likedFactIDs) else {
             return
@@ -194,13 +261,5 @@ class FactManager: ObservableObject {
         sharedDefaults.set(data, forKey: createdFactsKey)
     }
     
-    // Sample facts as fallback
-    private var sampleFacts: [Fact] {
-        [
-            Fact(id: "1", text: "Octopuses have three hearts and blue blood.", category: "Animals", tags: ["ocean", "biology"]),
-            Fact(id: "2", text: "Honey never spoils. Archaeologists have found 3000-year-old honey that's still edible.", category: "Food", tags: ["history", "science"]),
-            Fact(id: "3", text: "A day on Venus is longer than its year.", category: "Space", tags: ["astronomy", "planets"]),
-        ]
-    }
 }
 

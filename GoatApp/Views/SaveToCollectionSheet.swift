@@ -18,13 +18,16 @@ struct SaveToCollectionSheet: View {
                     HStack(spacing: 12) {
                         TextField("New collection name", text: $newCollectionName)
                             .textFieldStyle(.roundedBorder)
+                            .autocapitalization(.words)
+                            .textInputAutocapitalization(.words)
+                            .autocorrectionDisabled(false)
                         
                         Button {
                             createAndSaveToNewCollection()
                         } label: {
                             Image(systemName: "plus.circle.fill")
                                 .font(.title2)
-                                .foregroundStyle(.blue)
+                                .foregroundStyle(Theme.forestGreen)
                         }
                         .disabled(newCollectionName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
@@ -43,16 +46,6 @@ struct SaveToCollectionSheet: View {
                             Text("No collections yet")
                                 .font(.headline)
                                 .foregroundStyle(.primary)
-                            Button {
-                                showCreateSheet = true
-                            } label: {
-                                Text("Create Collection")
-                                    .font(.subheadline)
-                                    .padding(.horizontal, 20)
-                                    .padding(.vertical, 10)
-                                    .background(.blue, in: Capsule())
-                                    .foregroundStyle(.white)
-                            }
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 20)
@@ -81,6 +74,7 @@ struct SaveToCollectionSheet: View {
                     Button("Done") {
                         dismiss()
                     }
+                    .foregroundStyle(Theme.forestGreen)
                 }
             }
             .sheet(isPresented: $showCreateSheet) {
@@ -110,16 +104,20 @@ struct SaveToCollectionSheet: View {
         
         // Clear the text field
         newCollectionName = ""
+        
+        // Dismiss sheet so user sees home feed again (fact is now saved)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            dismiss()
+        }
     }
     
     private func toggleCollection(collectionID: UUID) {
         if appState.isFact(factID, in: collectionID) {
-            // Remove from collection
             appState.removeFactFromCollection(collectionID: collectionID, factID: factID)
         } else {
-            // Add to collection (inserts at top)
             appState.addFactToCollection(collectionID: collectionID, factID: factID)
         }
+        // Stay in sheet so user can add/remove from more collections; tap Done to close
     }
 }
 
@@ -131,7 +129,7 @@ private struct CollectionToggleRow: View {
     var body: some View {
         HStack {
             Image(systemName: "folder.fill")
-                .foregroundStyle(.blue)
+                .foregroundStyle(Theme.forestGreen)
                 .font(.title3)
             
             VStack(alignment: .leading, spacing: 4) {
@@ -148,7 +146,7 @@ private struct CollectionToggleRow: View {
             
             if isInCollection {
                 Image(systemName: "checkmark.circle.fill")
-                    .foregroundStyle(.blue)
+                    .foregroundStyle(Theme.forestGreen)
                     .font(.title3)
             }
         }

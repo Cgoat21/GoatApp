@@ -17,16 +17,6 @@ struct ExploreTopic: Identifiable, Hashable {
     let subtopics: [Subtopic]
 }
 
-struct FactItem: Identifiable, Hashable {
-    let id: String
-    let topicID: String
-    let subtopicID: String?
-    let text: String
-    let source: String?
-    let isUserCreated: Bool
-    let createdAt: Date
-}
-
 enum ExploreCatalog {
     static let all: [ExploreTopic] = [
         ExploreTopic(id: "science", title: "Science", subtitle: "Experiments, discoveries, breakthroughs", icon: "atom", isPopular: true, isFree: true, forYouRank: 1, subtopics: [
@@ -86,3 +76,4 @@ enum ExploreCatalog {
     static var popular: [ExploreTopic] { all.filter { $0.isPopular } }
     static var free: [ExploreTopic] { all.filter { $0.isFree } }
 }
+

@@ -1,148 +1,247 @@
 import SwiftUI
 
 struct CollectionsView: View {
-    @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var router: Router
+    @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var supabase: SupabaseService
-    @EnvironmentObject private var syncEngine: SyncEngine
-    @State private var showCreateSheet = false
-    @State private var collectionToRename: UUID? = nil
-    @State private var showRenameSheet = false
-    @State private var collectionToDelete: UUID? = nil
-    @State private var showDeleteConfirmation = false
+    @StateObject private var factManager = FactManager.shared
     
+    @State private var collectionToDelete: FactCollection? = nil
+    @State private var showDeleteConfirmation = false
+    @State private var showCreateSheet = false
+    
+    private let repo = FactRepository.shared
+
     var body: some View {
-        List {
-            // Sync banner at top if eligible (compact)
-            if appState.shouldShowSyncBanner && supabase.sessionUserID == nil {
-                Section {
-                    SyncBannerView()
-                        .environmentObject(syncEngine)
-                        .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 8, trailing: 16))
-                        .listRowBackground(Color.clear)
-                }
-            }
+        ZStack {
+            AppBackground()
             
-            if appState.collections.isEmpty {
-                Section {
-                    VStack(spacing: 16) {
-                        Image(systemName: "folder")
-                            .font(.system(size: 48))
-                            .foregroundStyle(.secondary)
-                        Text("No collections yet")
-                            .font(.headline)
-                            .foregroundStyle(.primary)
-                        Button {
-                            showCreateSheet = true
-                        } label: {
-                            Text("Create Collection")
-                                .font(.subheadline)
-                                .padding(.horizontal, 20)
-                                .padding(.vertical, 10)
-                                .background(.blue, in: Capsule())
-                                .foregroundStyle(.white)
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 20) {
+                    // Header
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Collections")
+                            .font(.system(size: 28, weight: .bold))
+                            .foregroundColor(Theme.darkGreenHeading)
+                        
+                        Text("Organize your favorite facts")
+                            .font(.system(size: 14))
+                            .foregroundColor(Theme.darkGreenBody)
+                    }
+                    .padding(.top, 12)
+                    
+                    // Create New Collection Button
+                    NeumorphicButton("Create New Collection", icon: "folder.badge.plus") {
+                        print("Create new collection tapped")
+                        showCreateSheet = true
+                    }
+                    .padding(.top, 4)
+                    
+                    if appState.collections.isEmpty {
+                        // Empty state
+                        VStack(spacing: 16) {
+                            Image(systemName: "folder.badge.plus")
+                                .font(.system(size: 48))
+                                .foregroundColor(Theme.darkGreenBody.opacity(0.6))
+                            
+                            Text("No collections yet")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundColor(Theme.darkGreenHeading)
+                            
+                            Text("Create a collection to organize and save your favorite facts")
+                                .font(.system(size: 14))
+                                .foregroundColor(Theme.darkGreenBody)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 60)
+                    } else {
+                        // Collections count
+                        Text("\(appState.collections.count) \(appState.collections.count == 1 ? "collection" : "collections")")
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundColor(.secondary)
+                            .padding(.top, 4)
+                        
+                        // Collections grid/list
+        VStack(spacing: 12) {
+                            ForEach(appState.collections) { collection in
+                                CollectionCard(
+                                    collection: collection,
+                                    onTap: {
+                                        print("Collection tapped: \(collection.name)")
+                                        router.push(.collectionDetail(id: collection.id))
+                                    },
+                                    onDelete: {
+                                        collectionToDelete = collection
+                                        showDeleteConfirmation = true
+                                    }
+                                )
+                            }
                         }
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 40)
+                    
+                    Spacer(minLength: 24)
                 }
-            } else {
-                ForEach(appState.collections) { collection in
-                    CollectionListItemView(collection: collection)
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button {
-                                collectionToRename = collection.id
-                                showRenameSheet = true
-                            } label: {
-                                Label("Rename", systemImage: "pencil")
-                            }
-                            .tint(.blue)
-                            
-                            Button(role: .destructive) {
-                                collectionToDelete = collection.id
-                                showDeleteConfirmation = true
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
-                        }
-                        .onTapGesture {
-                            router.push(.collectionDetail(id: collection.id))
-                        }
-                }
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 24)
             }
         }
-        .navigationTitle("Collections")
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    showCreateSheet = true
-                } label: {
-                    Image(systemName: "plus")
-                }
-            }
-        }
+        .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showCreateSheet) {
             CollectionNamePromptView(collectionID: nil)
                 .environmentObject(appState)
                 .environmentObject(supabase)
         }
-        .sheet(isPresented: $showRenameSheet) {
-            CollectionNamePromptView(collectionID: collectionToRename)
-                .environmentObject(appState)
-                .environmentObject(supabase)
-        }
-        .confirmationDialog("Delete Collection?", isPresented: $showDeleteConfirmation, titleVisibility: .visible) {
+        .confirmationDialog(
+            "Delete Collection?",
+            isPresented: $showDeleteConfirmation,
+            titleVisibility: .visible
+        ) {
             Button("Delete", role: .destructive) {
-                if let id = collectionToDelete {
-                    appState.deleteCollection(id: id)
+                if let collection = collectionToDelete {
+                    print("Deleting collection: \(collection.id)")
+                    appState.deleteCollection(id: collection.id)
+                    collectionToDelete = nil
                 }
-                collectionToDelete = nil
             }
             Button("Cancel", role: .cancel) {
                 collectionToDelete = nil
             }
         } message: {
-            if let id = collectionToDelete,
-               let collection = appState.collections.first(where: { $0.id == id }) {
-                Text("This will delete \"\(collection.name)\" and remove all \(collection.factIDs.count) saved facts from it. This action cannot be undone.")
+            if let collection = collectionToDelete {
+                Text("This will permanently delete \"\(collection.name)\" and all \(collection.factIDs.count) fact\(collection.factIDs.count == 1 ? "" : "s") in it. This action cannot be undone.")
             }
         }
     }
 }
 
-private struct CollectionListItemView: View {
+// MARK: - Collection Card
+
+private struct CollectionCard: View {
     let collection: FactCollection
+    let onTap: () -> Void
+    let onDelete: () -> Void
+    
+    @StateObject private var factManager = FactManager.shared
+    @EnvironmentObject private var appState: AppState
+    
+    private let repo = FactRepository.shared
+    
+    @State private var previewFact: FactItem? = nil
     
     var body: some View {
-        HStack {
-            Image(systemName: "folder.fill")
-                .foregroundStyle(.blue)
-                .font(.title3)
-            
-            VStack(alignment: .leading, spacing: 4) {
-                Text(collection.name)
-                    .font(.headline)
-                    .foregroundStyle(.primary)
+        Button(action: {
+            onTap()
+        }) {
+            VStack(alignment: .leading, spacing: 12) {
+                // Header row
+                HStack(spacing: 12) {
+                    // Collection icon
+                    ZStack {
+                        Circle()
+                            .fill(
+                                LinearGradient(
+                                    colors: [Color.blue.opacity(0.2), Color.cyan.opacity(0.15)],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
+                            .frame(width: 48, height: 48)
+                        
+                        Image(systemName: "folder.fill")
+                            .font(.system(size: 20, weight: .medium))
+                            .foregroundColor(.blue)
+                    }
+                    
+                    // Collection name and count
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(collection.name)
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundColor(.primary)
+                            .lineLimit(1)
+                        
+                        Text("\(collection.factIDs.count) \(collection.factIDs.count == 1 ? "fact" : "facts")")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(.secondary)
+                    }
+                    
+                    Spacer()
+                    
+                    // Chevron
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(.secondary.opacity(0.5))
+                }
                 
-                Text("\(collection.factIDs.count) \(collection.factIDs.count == 1 ? "fact" : "facts")")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                // Preview fact text (if available)
+                if let preview = previewFact {
+                    Text(preview.text)
+                        .font(.system(size: 14, weight: .regular))
+                        .foregroundColor(.secondary)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 4)
+                } else if !collection.factIDs.isEmpty {
+                    // Loading or placeholder
+                    Text("Loading preview...")
+                        .font(.system(size: 13, weight: .regular))
+                        .foregroundColor(.secondary.opacity(0.6))
+                        .italic()
+                        .padding(.top, 4)
+                }
             }
-            
-            Spacer()
-            
-            Image(systemName: "chevron.right")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(Color.white.opacity(0.9))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .stroke(Color.black.opacity(0.08), lineWidth: 1)
+            )
+            .shadow(
+                color: Color.black.opacity(0.06),
+                radius: 8,
+                x: 0,
+                y: 2
+            )
         }
-        .padding(.vertical, 4)
+        .buttonStyle(.plain)
+        .contextMenu {
+            Button(role: .destructive) {
+                onDelete()
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            Button(role: .destructive) {
+                onDelete()
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
+        .onAppear {
+            loadPreview()
+        }
+        .onChange(of: collection.factIDs) { _, _ in
+            loadPreview()
+        }
     }
-}
-
-#Preview {
-    NavigationStack {
-        CollectionsView()
-            .environmentObject(AppState())
-            .environmentObject(Router())
+    
+    private func loadPreview() {
+        // Load the first fact as preview
+        guard let firstFactID = collection.factIDs.first else {
+            previewFact = nil
+            return
+        }
+        
+        if let factItem = repo.fact(by: firstFactID, appState: appState) {
+            previewFact = factItem
+        } else {
+            previewFact = nil
+        }
     }
 }

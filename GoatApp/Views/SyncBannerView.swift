@@ -65,10 +65,11 @@ struct SyncBannerView: View {
                         appState.dismissSyncBanner()
                     } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(.secondary)
-                            .frame(width: 28, height: 28)
-                            .background(.ultraThinMaterial, in: Circle())
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundColor(.black)
+                            .frame(width: 36, height: 36)
+                            .background(Color.white)
+                            .clipShape(Circle())
                     }
                     .buttonStyle(.plain)
                 }

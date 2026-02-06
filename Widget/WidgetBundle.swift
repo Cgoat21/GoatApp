@@ -2,17 +2,16 @@
 //  WidgetBundle.swift
 //  Widget
 //
-//  Created by Carson Hill on 1/5/26.
+//  Main widget bundle containing all widget types
 //
 
 import WidgetKit
 import SwiftUI
 
 @main
-struct WidgetBundle: WidgetBundle {
+struct GoatAppWidgetBundle: WidgetBundle {
     var body: some Widget {
-        Widget()
-        WidgetControl()
-        WidgetLiveActivity()
+        FactOfDayWidget()
+        RandomFactsWidget()
     }
 }

@@ -2,36 +2,71 @@
 //  BatteryMonitor.swift
 //  GoatApp
 //
-//  Monitors and persists battery level
+//  Battery level monitoring utility
 //
 
+import Foundation
+#if canImport(UIKit)
 import UIKit
+#endif
 
-struct BatteryMonitor {
-    private static let appGroupIdentifier = "group.com.carson.goatapp"
-    private static let batteryKey = "battery_level"
+enum BatteryMonitor {
+    #if canImport(UIKit)
+    private static var isMonitoringEnabled = false
     
+    /// Enables battery monitoring
     static func enableMonitoring() {
+        guard !isMonitoringEnabled else { return }
         UIDevice.current.isBatteryMonitoringEnabled = true
+        isMonitoringEnabled = true
     }
     
+    /// Gets the current battery level (0.0 to 1.0)
+    /// - Returns: Battery level as a Double between 0.0 and 1.0, or -1.0 if unavailable
     static func getBatteryLevel() -> Double {
-        enableMonitoring()
-        let level = UIDevice.current.batteryLevel
-        saveBatteryLevel(level)
-        return Double(level)
-    }
-    
-    static func saveBatteryLevel(_ level: Float) {
-        guard let sharedDefaults = UserDefaults(suiteName: appGroupIdentifier) else { return }
-        sharedDefaults.set(Double(level), forKey: batteryKey)
-    }
-    
-    static func getSavedBatteryLevel() -> Double {
-        guard let sharedDefaults = UserDefaults(suiteName: appGroupIdentifier) else {
-            return 0.75 // Default
+        guard UIDevice.current.isBatteryMonitoringEnabled else {
+            return -1.0
         }
-        return sharedDefaults.double(forKey: batteryKey)
+        let level = UIDevice.current.batteryLevel
+        return level >= 0 ? Double(level) : -1.0
     }
+    
+    /// Gets the battery state
+    /// - Returns: Battery state string (e.g., "Charging", "Full", "Unplugged")
+    static func getBatteryState() -> String {
+        guard UIDevice.current.isBatteryMonitoringEnabled else {
+            return "Unknown"
+        }
+        switch UIDevice.current.batteryState {
+        case .unknown:
+            return "Unknown"
+        case .unplugged:
+            return "Unplugged"
+        case .charging:
+            return "Charging"
+        case .full:
+            return "Full"
+        @unknown default:
+            return "Unknown"
+        }
+    }
+    #else
+    /// Enables battery monitoring (no-op on non-UIKit platforms)
+    static func enableMonitoring() {
+        // No-op for macOS, watchOS, etc.
+    }
+    
+    /// Gets the current battery level (not available on non-UIKit platforms)
+    /// - Returns: -1.0 to indicate unavailable
+    static func getBatteryLevel() -> Double {
+        return -1.0
+    }
+    
+    /// Gets the battery state (not available on non-UIKit platforms)
+    /// - Returns: "Unavailable"
+    static func getBatteryState() -> String {
+        return "Unavailable"
+    }
+    #endif
 }
 

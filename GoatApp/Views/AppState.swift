@@ -1,17 +1,15 @@
 import Foundation
 import SwiftUI
 import Combine
-#if canImport(WidgetKit)
 import WidgetKit
-#endif
 
 public final class AppState: ObservableObject {
     // MARK: - Published State (Spec)
-    @Published public var selectedWallpaper: String = "wallpaper_default"
+    @Published public var selectedWallpaper: String = WallpaperCatalog.defaultFreeAssetName
     @Published public var selectedTopicID: String? = nil
     @Published public var selectedSubtopicID: String? = nil
     @Published public var likedFactIDs: Set<String> = []
-    @Published public var recentFactIDs: [String] = [] // keep last 50
+    @Published public var recentFactIDs: [String] = []
     @Published public var collections: [FactCollection] = []
     @Published public var userFacts: [FactItem] = []
 
@@ -21,19 +19,31 @@ public final class AppState: ObservableObject {
     // MARK: - Onboarding & Personalization
     @Published public var hasCompletedOnboarding: Bool = false
     @Published public var selectedInterestTopicIDs: Set<String> = []
+    @Published public var previewedCategoryIDs: Set<String> = [] // Track which premium categories have been previewed
     
-    // Rule: If selectedInterestTopicIDs is empty, treat as "All Topics"
-    // This means the feed should show content from all available topics
-    // when no specific interests are selected.
+    /// Topic IDs that count as General. Non-premium users can only have this in preferences.
+    static let generalTopicIDs: Set<String> = ["general"]
+    
+    /// Maximum number of recent facts to keep
+    static let recentFactsMaxCount = 30
+    
+    // Non-premium: preferences are always General only and auto-equipped. Premium: user can select any preferences.
     
     // MARK: - Customization
     @Published public var selectedAppIconName: String? = nil // nil = default icon
+    @Published public var profileBackgroundAssetName: String? = nil // Profile page background image
+    @Published public var appBackgroundAssetName: String = "bg_app_light" // Global background for all destination pages
+    @Published public var premiumBackgroundAssetName: String? = nil // Premium/Paywall page background image (optional, falls back to appBackgroundAssetName)
     @Published public var preferredFontStyle: FontStyle = .default
     @Published public var showSourceLabels: Bool = true
     @Published public var hapticsEnabled: Bool = true
     @Published public var textSizeScale: Double = 1.0 // 0.85-1.25
     @Published public var swipeTransitionStyle: SwipeTransitionStyle = .slide
     
+    // MARK: - New Pills (home page)
+    /// IDs of "NEW" pills that have been clicked; once clicked, never shown again (first-download only).
+    @Published public var clickedNewPillIDs: Set<String> = []
+
     // MARK: - Sync Banner
     @Published public var shouldShowSyncBanner: Bool = false
     @Published public var hasDismissedSyncBanner: Bool = false
@@ -43,10 +53,42 @@ public final class AppState: ObservableObject {
     @Published public var streakCount: Int = 0
     @Published public var streakCompletedDates: Set<String> = [] // "YYYY-MM-DD"
     @Published public var lastStreakCompletionDate: String? = nil // "YYYY-MM-DD"
+    @Published var activeStreakCelebration: StreakCelebration? = nil
 
     public init() {
-        // Set default values first
+        // Set default values first - ensure bg_app_light is the default
+        appBackgroundAssetName = "bg_app_light"
+        
+        #if DEBUG
+        // In debug builds, optionally reset app data on launch for fresh testing
+        // Set environment variable RESET_APP_DATA=1 to enable auto-reset
+        let shouldReset = ProcessInfo.processInfo.environment["RESET_APP_DATA"] == "1"
+        if shouldReset {
+            print("🔄 DEBUG: Auto-resetting app data on launch (RESET_APP_DATA=1)")
+            LocalPersistence.resetAll()
+            appBackgroundAssetName = "bg_app_light" // Reset to new default
+        }
+        #endif
+
         restoreFromDisk()
+        
+        // Non-premium: preferences can only be General. Ensure it's equipped.
+        if !isPremium {
+            selectedInterestTopicIDs = Self.generalTopicIDs
+            persistToDisk()
+            print("✅ AppState: Non-premium — preferences set to General only")
+        } else if selectedInterestTopicIDs.isEmpty {
+            selectedInterestTopicIDs = Self.generalTopicIDs
+            persistToDisk()
+            print("✅ AppState: Default equipped category set to General")
+        }
+        
+        // Ensure bg_app_light is set if nothing was restored
+        if appBackgroundAssetName.isEmpty || appBackgroundAssetName == "bg_clouds_light" {
+            appBackgroundAssetName = "bg_app_light"
+        }
+        
+        // Theme sync will be handled when widgets are re-implemented
     }
     
     // MARK: - Persistence
@@ -56,6 +98,7 @@ public final class AppState: ObservableObject {
         // Onboarding & Personalization
         LocalPersistence.saveBool(hasCompletedOnboarding, key: LocalKeys.hasCompletedOnboarding)
         LocalPersistence.saveStringSet(selectedInterestTopicIDs, key: LocalKeys.selectedInterestTopicIDs)
+        LocalPersistence.saveStringSet(previewedCategoryIDs, key: LocalKeys.previewedCategoryIDs)
         
         // Feed Filters
         if let topicID = selectedTopicID {
@@ -74,6 +117,15 @@ public final class AppState: ObservableObject {
         LocalPersistence.saveString(selectedWallpaper, key: LocalKeys.selectedWallpaper)
         LocalPersistence.saveString(selectedAppIconName ?? "", key: LocalKeys.selectedAppIconName)
         
+        // Profile Background
+        LocalPersistence.saveString(profileBackgroundAssetName ?? "", key: LocalKeys.profileBackgroundAssetName)
+        
+        // App Background (global)
+        LocalPersistence.saveString(appBackgroundAssetName, key: LocalKeys.appBackgroundAssetName)
+        
+        // Premium Background
+        LocalPersistence.saveString(premiumBackgroundAssetName ?? "", key: LocalKeys.premiumBackgroundAssetName)
+        
         // Likes & Recents
         LocalPersistence.saveStringSet(likedFactIDs, key: LocalKeys.likedFactIDs)
         LocalPersistence.saveStringArray(recentFactIDs, key: LocalKeys.recentFactIDs)
@@ -91,6 +143,9 @@ public final class AppState: ObservableObject {
         LocalPersistence.saveBool(showSourceLabels, key: LocalKeys.showSourceLabels)
         LocalPersistence.saveCodable(swipeTransitionStyle, key: LocalKeys.swipeTransitionStyle)
         
+        // New Pills (first-download only)
+        LocalPersistence.saveStringSet(clickedNewPillIDs, key: LocalKeys.clickedNewPillIDs)
+
         // Sync Banner State
         LocalPersistence.saveBool(hasDismissedSyncBanner, key: LocalKeys.hasDismissedSyncBanner)
         LocalPersistence.saveBool(hasTriggeredSyncBanner, key: LocalKeys.hasTriggeredSyncBanner)
@@ -114,13 +169,24 @@ public final class AppState: ObservableObject {
             print("⚠️ No saved value for hasCompletedOnboarding, using default: false")
         }
         
-        if let interestIDs = LocalPersistence.loadStringSet(key: LocalKeys.selectedInterestTopicIDs) {
+        if let interestIDs = LocalPersistence.loadStringSet(key: LocalKeys.selectedInterestTopicIDs), !interestIDs.isEmpty {
             selectedInterestTopicIDs = interestIDs
-            // Sync to shared storage for widget (but don't reload timelines on app launch)
-            SharedStorage.saveSelectedInterests(interestIDs)
             print("✅ Restored selectedInterestTopicIDs: \(interestIDs.count) topics")
         } else {
-            print("⚠️ No saved value for selectedInterestTopicIDs, using default: []")
+            selectedInterestTopicIDs = Self.generalTopicIDs
+            persistToDisk()
+            print("✅ Default equipped category: General")
+        }
+        
+        if let previewedIDs = LocalPersistence.loadStringSet(key: LocalKeys.previewedCategoryIDs) {
+            previewedCategoryIDs = previewedIDs
+            print("✅ Restored previewedCategoryIDs: \(previewedIDs.count) categories")
+        } else {
+            print("⚠️ No saved value for previewedCategoryIDs, using default: []")
+        }
+
+        if let clickedIDs = LocalPersistence.loadStringSet(key: LocalKeys.clickedNewPillIDs) {
+            clickedNewPillIDs = clickedIDs
         }
         
         // Feed Filters
@@ -130,17 +196,39 @@ public final class AppState: ObservableObject {
             print("✅ Restored feed filters: topic=\(selectedTopicID ?? "nil"), subtopic=\(selectedSubtopicID ?? "nil")")
         }
         
-        // Wallpaper & App Icon
-        if let wallpaper = LocalPersistence.loadString(key: LocalKeys.selectedWallpaper) {
+        // Wallpaper & App Icon (non-premium users are restricted to free themes in setWallpaper and setPremiumFromSubscription)
+        if let wallpaper = LocalPersistence.loadString(key: LocalKeys.selectedWallpaper), !wallpaper.isEmpty {
             selectedWallpaper = wallpaper
             print("✅ Restored selectedWallpaper: \(wallpaper)")
         } else {
-            print("⚠️ No saved value for selectedWallpaper, using default: wallpaper_default")
+            selectedWallpaper = WallpaperCatalog.defaultFreeAssetName
+            print("⚠️ No saved value for selectedWallpaper, using default: \(WallpaperCatalog.defaultFreeAssetName)")
         }
         
         if let appIconName = LocalPersistence.loadString(key: LocalKeys.selectedAppIconName) {
             selectedAppIconName = appIconName.isEmpty ? nil : appIconName
             print("✅ Restored selectedAppIconName: \(selectedAppIconName ?? "nil")")
+        }
+        
+        // Profile Background
+        if let bgName = LocalPersistence.loadString(key: LocalKeys.profileBackgroundAssetName), !bgName.isEmpty {
+            profileBackgroundAssetName = bgName
+            print("✅ Restored profileBackgroundAssetName: \(bgName)")
+        }
+        
+        // App Background (global) - default to bg_app_light if not set
+        if let bgName = LocalPersistence.loadString(key: LocalKeys.appBackgroundAssetName), !bgName.isEmpty {
+            appBackgroundAssetName = bgName
+            print("✅ Restored appBackgroundAssetName: \(bgName)")
+        } else {
+            appBackgroundAssetName = "bg_app_light" // Default to single background
+            print("✅ Using default appBackgroundAssetName: bg_app_light")
+        }
+        
+        // Premium Background
+        if let bgName = LocalPersistence.loadString(key: LocalKeys.premiumBackgroundAssetName), !bgName.isEmpty {
+            premiumBackgroundAssetName = bgName
+            print("✅ Restored premiumBackgroundAssetName: \(bgName)")
         }
         
         // Likes & Recents
@@ -239,9 +327,48 @@ public final class AppState: ObservableObject {
     }
 
     // MARK: - Spec Methods
+    /// Ensures non-premium users have a free wallpaper (Flower Sky). Call on app foreground / appear to enforce.
+    public func enforceNonPremiumWallpaper() {
+        guard !isPremium else { return }
+        guard selectedWallpaper != WallpaperCatalog.defaultFreeAssetName else { return }
+        selectedWallpaper = WallpaperCatalog.defaultFreeAssetName
+        persistToDisk()
+        objectWillChange.send()
+    }
+    
+    /// Sets the wallpaper. Non-premium users can only use free themes (e.g. Flower Sky); premium users can change freely.
     public func setWallpaper(_ assetName: String) {
+        if !isPremium && !WallpaperCatalog.isFreeWallpaper(assetName) {
+            // Non-premium: reject premium wallpaper
+            return
+        }
         selectedWallpaper = assetName
         persistToDisk()
+    }
+    
+    // MARK: - Theme Management
+    
+    /// Maps wallpaper asset name to GoatThemeID
+    private func mapWallpaperToThemeID(_ assetName: String) -> GoatThemeID {
+        // Map common wallpapers to themes
+        if assetName.contains("abstract_blue") || assetName.contains("ocean") {
+            return .oceanNight
+        } else if assetName.contains("abstract_purple") || assetName.contains("lavender") {
+            return .lavenderDream
+        } else if assetName.contains("dark") || assetName.contains("midnight") || assetName.contains("charcoal") {
+            return .charcoalDark
+        } else if assetName.contains("mountain") || assetName.contains("nature") {
+            return .forestGreen
+        } else if assetName.contains("orange") || assetName.contains("coral") || assetName.contains("sunset") {
+            return .sunsetCoral
+        } else if assetName.contains("green") {
+            return .forestGreen
+        } else if assetName.contains("cream") || assetName.contains("cloud") {
+            return .cloudCream
+        } else {
+            // Default to mintSky
+            return .mintSky
+        }
     }
 
     public func setFeedFilter(topicID: String?, subtopicID: String?) {
@@ -251,50 +378,52 @@ public final class AppState: ObservableObject {
     }
     
     // MARK: - Onboarding & Interest Management
-    /// Completes onboarding and sets initial user interests
-    /// - Parameter interests: Set of topic IDs the user is interested in
+    /// Completes onboarding and sets initial user interests. Non-premium: only General is stored.
     public func completeOnboarding(with interests: Set<String>) {
-        selectedInterestTopicIDs = interests
+        if isPremium {
+            selectedInterestTopicIDs = interests.isEmpty ? Self.generalTopicIDs : interests
+        } else {
+            selectedInterestTopicIDs = Self.generalTopicIDs
+        }
         hasCompletedOnboarding = true
-        syncInterestsToWidget()
         persistToDisk()
     }
     
-    /// Replaces the current set of interest topic IDs
-    /// - Parameter interests: New set of topic IDs to replace existing interests
+    /// Replaces the current set of interest topic IDs. Non-premium: only General is allowed; input is ignored.
     public func setInterests(_ interests: Set<String>) {
-        selectedInterestTopicIDs = interests
-        syncInterestsToWidget()
+        if isPremium {
+            selectedInterestTopicIDs = interests.isEmpty ? Self.generalTopicIDs : interests
+        } else {
+            selectedInterestTopicIDs = Self.generalTopicIDs
+        }
         persistToDisk()
     }
     
-    /// Updates interests by adding and/or removing topic IDs
-    /// - Parameters:
-    ///   - add: Set of topic IDs to add to interests
-    ///   - remove: Set of topic IDs to remove from interests
+    /// Updates interests by adding and/or removing topic IDs. Non-premium: no-op (stays General only).
     public func updateInterests(add: Set<String>, remove: Set<String>) {
+        guard isPremium else {
+            selectedInterestTopicIDs = Self.generalTopicIDs
+            persistToDisk()
+            return
+        }
         selectedInterestTopicIDs.formUnion(add)
         selectedInterestTopicIDs.subtract(remove)
-        syncInterestsToWidget()
         persistToDisk()
     }
     
-    /// Syncs selected interests to shared storage and optionally reloads widget timeline
-    /// - Parameter reloadTimelines: Whether to reload widget timelines (default: true)
-    /// Set to false when restoring from disk to prevent automatic widget appearance
-    private func syncInterestsToWidget(reloadTimelines: Bool = true) {
-        // Save to shared storage for widget access
-        SharedStorage.saveSelectedInterests(selectedInterestTopicIDs)
-        
-        // Only reload widget timelines if requested and user has already added widgets
-        // This prevents widgets from appearing automatically on app launch
-        #if canImport(WidgetKit)
-        if reloadTimelines {
-            // Only reload when interests are actively changed by the user
-            // (not during app restore)
-            WidgetCenter.shared.reloadAllTimelines()
-        }
-        #endif
+    /// Marks a category as previewed (for non-premium users)
+    /// - Parameter categoryID: The topic ID of the category that was previewed
+    public func markCategoryAsPreviewed(_ categoryID: String) {
+        previewedCategoryIDs.insert(categoryID)
+        persistToDisk()
+        print("✅ Marked category '\(categoryID)' as previewed")
+    }
+    
+    /// Checks if a category has been previewed
+    /// - Parameter categoryID: The topic ID of the category to check
+    /// - Returns: True if the category has been previewed, false otherwise
+    public func hasPreviewedCategory(_ categoryID: String) -> Bool {
+        return previewedCategoryIDs.contains(categoryID)
     }
 
     public func toggleLike(factID: String) {
@@ -309,19 +438,38 @@ public final class AppState: ObservableObject {
             }
         }
         persistToDisk()
+        
+        // Sync to FactManager for widget sync
+        syncLikesToFactManager()
     }
     
-    public func clearLikes() {
-        likedFactIDs.removeAll()
-        persistToDisk()
+    /// Syncs AppState likes to FactManager and updates widget
+    func syncLikesToFactManager() {
+        let factManager = FactManager.shared
+        
+        // Update FactManager's likedFactIDs to match AppState exactly
+        factManager.likedFactIDs = likedFactIDs
+        
+        // Save to FactManager's storage
+        factManager.saveLikes()
+        
+        // Sync to widget immediately
+        factManager.syncFactsToWidget()
+        
+        // Reload widget timelines
+        #if canImport(WidgetKit)
+        WidgetCenter.shared.reloadAllTimelines()
+        #endif
+        
+        print("✅ Synced \(likedFactIDs.count) liked facts to widget")
     }
 
     public func pushRecent(factID: String) {
         // de-dupe then push to front, cap at 50
         recentFactIDs.removeAll { $0 == factID }
         recentFactIDs.insert(factID, at: 0)
-        if recentFactIDs.count > 50 {
-            recentFactIDs.removeLast(recentFactIDs.count - 50)
+        if recentFactIDs.count > Self.recentFactsMaxCount {
+            recentFactIDs.removeLast(recentFactIDs.count - Self.recentFactsMaxCount)
         }
         persistToDisk()
     }
@@ -359,12 +507,14 @@ public final class AppState: ObservableObject {
             // Insert at index 0 so newest saved items appear first
             collections[idx].factIDs.insert(factID, at: 0)
         }
+        objectWillChange.send()
         persistToDisk()
     }
 
     public func removeFactFromCollection(collectionID: UUID, factID: String) {
         guard let idx = collections.firstIndex(where: { $0.id == collectionID }) else { return }
         collections[idx].factIDs.removeAll { $0 == factID }
+        objectWillChange.send()
         persistToDisk()
     }
     
@@ -412,6 +562,10 @@ public final class AppState: ObservableObject {
 
     public func deleteUserFact(id: String) {
         userFacts.removeAll { $0.id == id }
+        // Also remove from all collections
+        for idx in collections.indices {
+            collections[idx].factIDs.removeAll { $0 == id }
+        }
         persistToDisk()
     }
 
@@ -468,7 +622,9 @@ public final class AppState: ObservableObject {
     
     /// Marks today's streak as completed
     /// Call this when user performs the streak action (e.g., first swipe of the day)
-    public func markTodayStreakCompleted() {
+    /// - Returns: StreakUpdateResult indicating if streak started, continued, or none
+    @discardableResult
+    func markTodayStreakCompleted() -> StreakUpdateResult {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
         let formatter = DateFormatter()
@@ -477,12 +633,13 @@ public final class AppState: ObservableObject {
         
         // Check if already completed today
         guard !streakCompletedDates.contains(todayString) else {
-            return // Already completed today
+            return .none // Already completed today
         }
         
         // Calculate streak count before adding today
         let previousLastDate = lastStreakCompletionDate
         let yesterday = calendar.date(byAdding: .day, value: -1, to: today) ?? today
+        let wasFirstTime = previousLastDate == nil
         
         if let lastDateString = previousLastDate,
            let lastDate = formatter.date(from: lastDateString) {
@@ -491,8 +648,9 @@ public final class AppState: ObservableObject {
                 streakCount += 1
             } else if calendar.isDate(lastDate, inSameDayAs: today) {
                 // Same day, don't increment (shouldn't happen due to guard)
+                return .none
             } else {
-                // Missed yesterday, reset to 1
+                // Missed yesterday, reset to 1 (streak started)
                 streakCount = 1
             }
         } else {
@@ -505,6 +663,15 @@ public final class AppState: ObservableObject {
         lastStreakCompletionDate = todayString
         
         persistToDisk()
+        
+        // Return result based on whether streak was started or continued
+        if wasFirstTime || (previousLastDate != nil && !calendar.isDate(formatter.date(from: previousLastDate!) ?? today, inSameDayAs: yesterday)) {
+            // Streak started (first time or after missing a day)
+            return .started(newCount: streakCount)
+        } else {
+            // Streak continued
+            return .continued(newCount: streakCount)
+        }
     }
     
     /// Checks if a date string is in the completed dates set
@@ -514,9 +681,60 @@ public final class AppState: ObservableObject {
         return streakCompletedDates.contains(dateString)
     }
 
+    // MARK: - Data Management
+    
+    /// Clears all recent facts
+    public func clearRecents() {
+        recentFactIDs = []
+        persistToDisk()
+        print("✅ Cleared recent facts")
+    }
+    
+    /// Clears all liked facts
+    public func clearLikes() {
+        likedFactIDs = []
+        persistToDisk()
+        print("✅ Cleared liked facts")
+    }
+    
+    /// Resets all app data (onboarding, interests, likes, recents, collections, user facts)
+    public func resetAll() {
+        hasCompletedOnboarding = false
+        selectedInterestTopicIDs = []
+        likedFactIDs = []
+        recentFactIDs = []
+        collections = []
+        userFacts = []
+        persistToDisk()
+        print("✅ Reset all app data")
+    }
+
+    // MARK: - New Pills
+    /// Mark a home page "NEW" pill as clicked; it will never show again.
+    public func markNewPillAsClicked(_ pillID: String) {
+        guard !clickedNewPillIDs.contains(pillID) else { return }
+        clickedNewPillIDs.insert(pillID)
+        persistToDisk()
+        objectWillChange.send()
+    }
+
+    // MARK: - Subscription (RevenueCat)
+    /// Called by SubscriptionManager when RevenueCat entitlement status changes.
+    /// When premium becomes false, preferences are reset to General only and wallpaper to Flower Sky.
+    public func setPremiumFromSubscription(_ premium: Bool) {
+        isPremium = premium
+        if !premium {
+            selectedInterestTopicIDs = Self.generalTopicIDs
+            selectedWallpaper = WallpaperCatalog.defaultFreeAssetName
+            persistToDisk()
+            print("✅ AppState: Premium lapsed — wallpaper reset to Flower Sky, preferences reset to General only")
+        }
+        objectWillChange.send()
+    }
+
     // MARK: - Compatibility helpers (used by existing UI)
     public func isLiked(id: String) -> Bool { likedFactIDs.contains(id) }
-    public func toggleLike(id: String) { toggleLike(factID: id) }
+    public func toggleLike(id: String) { toggleLike(factID: id)     }
 }
 
 // MARK: - Font Style Enum
@@ -548,3 +766,4 @@ public enum SwipeTransitionStyle: String, CaseIterable, Codable {
         }
     }
 }
+

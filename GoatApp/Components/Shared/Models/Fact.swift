@@ -2,87 +2,92 @@
 //  Fact.swift
 //  GoatApp
 //
-//  Fact data model
+//  Fact data model for the main app
 //
 
 import Foundation
-import WidgetKit
 
 struct Fact: Identifiable, Codable, Hashable {
     let id: String
     let text: String
     let category: String
     let tags: [String]
-    var author: String? = nil
-    var source: String? = nil
-    // Optional background style identifier (e.g., "gradient.blue", "paper", etc.)
-    var backgroundStyle: String? = nil
-    // Optional locally-tracked like count for MVP (we'll persist counts separately)
-    var likeCount: Int? = nil
-    // Marks if this fact was user-created within the app (MVP persistence)
-    var userCreated: Bool? = nil
+    var source: String?
+    var backgroundStyle: String?
+    var likeCount: Int?
+    var userCreated: Bool?
+    
+    // New fields for rabbit-hole content strategy
+    var subcategory: String?
+    var era: String? // FactEra rawValue
+    var region: String? // FactRegion rawValue
+    var noveltyScore: Int? // 1-100
+    var difficulty: Int? // 1-5
+    var textHash: String? // For de-duplication
+    
+    // New fields for enhanced database schema
+    var rarityBase: Int? // 1-100
+    var rarityCurrent: Int? // 1-100
+    var addictivenessScore: Int? // 1-100
+    var charCount: Int?
+    var wordCount: Int?
+    var sourceId: String? // UUID string
+    var currentVersion: Int?
+    
+    init(
+        id: String = UUID().uuidString,
+        text: String,
+        category: String,
+        tags: [String] = [],
+        source: String? = nil,
+        backgroundStyle: String? = nil,
+        likeCount: Int? = nil,
+        userCreated: Bool? = nil,
+        subcategory: String? = nil,
+        era: String? = nil,
+        region: String? = nil,
+        noveltyScore: Int? = nil,
+        difficulty: Int? = nil,
+        textHash: String? = nil,
+        rarityBase: Int? = nil,
+        rarityCurrent: Int? = nil,
+        addictivenessScore: Int? = nil,
+        charCount: Int? = nil,
+        wordCount: Int? = nil,
+        sourceId: String? = nil,
+        currentVersion: Int? = nil
+    ) {
+        self.id = id
+        self.text = text
+        self.category = category
+        self.tags = tags
+        self.source = source
+        self.backgroundStyle = backgroundStyle
+        self.likeCount = likeCount
+        self.userCreated = userCreated
+        self.subcategory = subcategory
+        self.era = era
+        self.region = region
+        self.noveltyScore = noveltyScore
+        self.difficulty = difficulty
+        // Auto-generate text hash if not provided
+        self.textHash = textHash ?? FactDeduplication.generateTextHash(text)
+        self.rarityBase = rarityBase
+        self.rarityCurrent = rarityCurrent
+        self.addictivenessScore = addictivenessScore
+        self.charCount = charCount
+        self.wordCount = wordCount
+        self.sourceId = sourceId
+        self.currentVersion = currentVersion
+    }
 }
 
 // MARK: - Fact Mode
-enum FactMode: String, Codable {
-    case random = "random"
-    case favoritesOnly = "favoritesOnly"
-    case mixed = "mixed"
+
+enum FactMode: String, Codable, CaseIterable, Hashable {
+    case random
+    case favoritesOnly
+    case mixed
 }
 
-// MARK: - Update Interval
-enum UpdateInterval: String, Codable {
-    case fifteenMinutes = "15m"
-    case thirtyMinutes = "30m"
-    case oneHour = "1h"
-    case threeHours = "3h"
-    case daily = "daily"
-    
-    var timeInterval: TimeInterval {
-        switch self {
-        case .fifteenMinutes: return 15 * 60
-        case .thirtyMinutes: return 30 * 60
-        case .oneHour: return 60 * 60
-        case .threeHours: return 3 * 60 * 60
-        case .daily: return 24 * 60 * 60
-        }
-    }
-    
-    var calendarComponent: Calendar.Component {
-        switch self {
-        case .fifteenMinutes, .thirtyMinutes, .oneHour, .threeHours:
-            return .minute
-        case .daily:
-            return .day
-        }
-    }
-    
-    var componentValue: Int {
-        switch self {
-        case .fifteenMinutes: return 15
-        case .thirtyMinutes: return 30
-        case .oneHour: return 60
-        case .threeHours: return 180
-        case .daily: return 1
-        }
-    }
-    
-    var displayName: String {
-        switch self {
-        case .fifteenMinutes: return "15 minutes"
-        case .thirtyMinutes: return "30 minutes"
-        case .oneHour: return "1 hour"
-        case .threeHours: return "3 hours"
-        case .daily: return "Daily"
-        }
-    }
-}
-
-// MARK: - Widget Entry
-struct WidgetEntry: TimelineEntry {
-    let date: Date
-    let facts: [Fact]
-    let yearProgress: Double
-    let batteryLevel: Double
-}
 

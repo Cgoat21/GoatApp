@@ -10,77 +10,118 @@ struct AppIconPickerView: View {
     @State private var errorMessage = ""
     
     private let iconOptions: [AppIconOption] = [
-        AppIconOption(id: nil, name: "Default", iconName: nil),
-        AppIconOption(id: "IconA", name: "Icon A", iconName: "AppIcon-A"),
+        AppIconOption(id: nil, name: "Default", iconName: "AppIcon-A"),
         AppIconOption(id: "IconB", name: "Icon B", iconName: "AppIcon-B"),
         AppIconOption(id: "IconC", name: "Icon C", iconName: "AppIcon-C"),
+        AppIconOption(id: "IconD", name: "Icon D", iconName: "AppIcon-D"),
+        AppIconOption(id: "IconE", name: "Icon E", iconName: "AppIcon-E"),
+        AppIconOption(id: "IconF", name: "Icon F", iconName: "AppIcon-F"),
+    ]
+    
+    // Grid layout: 3 columns
+    private let columns = [
+        GridItem(.flexible(), spacing: 20),
+        GridItem(.flexible(), spacing: 20),
+        GridItem(.flexible(), spacing: 20)
     ]
     
     var body: some View {
-        List {
-            if !alternateIconsConfigured {
-                Section {
+        ZStack {
+            AppBackground()
+        ScrollView {
+            VStack(spacing: 24) {
+                if !alternateIconsConfigured {
                     VStack(spacing: 12) {
                         Image(systemName: "info.circle")
                             .font(.system(size: 32))
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(Theme.darkGreenBody)
                         Text("App icon switching requires alternate icons configured in Info.plist.")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(Theme.darkGreenBody)
                             .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 20)
+                    .padding(.horizontal, 20)
                 }
-            }
-            
-            Section {
-                ForEach(iconOptions) { option in
-                    Button {
-                        selectIcon(option)
-                    } label: {
-                        HStack(spacing: 16) {
-                            // Icon preview
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .fill(Color.gray.opacity(0.2))
-                                    .frame(width: 60, height: 60)
-                                
-                                if let iconName = option.iconName, iconImageAvailable(name: iconName) {
-                                    Image(iconName)
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(width: 60, height: 60)
-                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                } else {
-                                    Image(systemName: "app.badge")
-                                        .font(.title)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                            
-                            Text(option.name)
-                                .foregroundStyle(.primary)
-                            
-                            Spacer()
-                            
-                            if appState.selectedAppIconName == option.id {
-                                Image(systemName: "checkmark")
-                                    .foregroundStyle(.blue)
-                            }
-                        }
+                
+                // Icon grid
+                LazyVGrid(columns: columns, spacing: 24) {
+                    ForEach(iconOptions) { option in
+                        iconButton(option: option)
                     }
-                    .buttonStyle(.plain)
                 }
+                .padding(.horizontal, 24)
+                .padding(.vertical, 20)
             }
         }
         .navigationTitle("App Icon")
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
+        }
         .alert("Error", isPresented: $showError) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(errorMessage)
         }
+    }
+    
+    // MARK: - Icon Button
+    private func iconButton(option: AppIconOption) -> some View {
+        Button {
+            selectIcon(option)
+        } label: {
+            ZStack {
+                // Icon preview
+                if let iconName = option.iconName, iconImageAvailable(name: iconName) {
+                    Image(iconName)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 80, height: 80)
+                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                } else {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .fill(Theme.whiteButtonBackground)
+                        .frame(width: 80, height: 80)
+                        .overlay(
+                            Image(systemName: "app.badge")
+                                .font(.title2)
+                                .foregroundColor(Theme.darkGreenBody)
+                        )
+                }
+                
+                // Selected indicator
+                if appState.selectedAppIconName == option.id {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .stroke(Theme.darkGreenIcon, lineWidth: 3)
+                        .frame(width: 80, height: 80)
+                    
+                    // Checkmark badge
+                    VStack {
+                        Spacer()
+                        HStack {
+                            Spacer()
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.system(size: 24))
+                                .foregroundColor(Theme.darkGreenIcon)
+                                .background(
+                                    Circle()
+                                        .fill(Theme.whiteButtonBackground)
+                                        .frame(width: 20, height: 20)
+                                )
+                                .offset(x: 4, y: 4)
+                        }
+                    }
+                    .frame(width: 80, height: 80)
+                }
+            }
+            .shadow(
+                color: AppTheme.colors.shadow,
+                radius: AppTheme.layout.shadowRadius,
+                x: AppTheme.layout.shadowOffset.width,
+                y: AppTheme.layout.shadowOffset.height
+            )
+        }
+        .buttonStyle(.plain)
     }
     
     private var alternateIconsConfigured: Bool {

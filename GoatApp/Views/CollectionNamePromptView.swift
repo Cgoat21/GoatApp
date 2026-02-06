@@ -27,6 +27,8 @@ struct CollectionNamePromptView: View {
                 Section {
                     TextField("Collection name", text: $name)
                         .autocapitalization(.words)
+                        .textInputAutocapitalization(.words)
+                        .autocorrectionDisabled(false)
                         .onAppear {
                             if isRenaming {
                                 name = currentName

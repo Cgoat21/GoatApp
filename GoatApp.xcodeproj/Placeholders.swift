@@ -14,7 +14,7 @@ struct MyFactsView: View { var body: some View { placeholder("My Facts") } }
 struct FactEditorView: View { let factID: String?; var body: some View { placeholder("Fact Editor \(factID ?? "new")") } }
 struct CollectionsView: View { var body: some View { placeholder("Collections") } }
 struct CollectionDetailView: View { let collectionID: UUID; var body: some View { placeholder("Collection Detail \(collectionID.uuidString.prefix(6))") } }
-struct RecentQuotesView: View { var body: some View { placeholder("Recent Quotes") } }
+struct RecentQuotesView: View { var body: some View { placeholder("Recent Facts") } }
 struct CustomizeView: View { var body: some View { placeholder("Customize") } }
 
 private func placeholder(_ title: String) -> some View {

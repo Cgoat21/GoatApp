@@ -1,103 +1,201 @@
 import SwiftUI
 
 struct MyFactsView: View {
-    @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var router: Router
+    @EnvironmentObject private var appState: AppState
     
-    var body: some View {
-        List {
-            if appState.userFacts.isEmpty {
-                Section {
-                    VStack(spacing: 12) {
-                        Image(systemName: "plus.circle")
-                            .font(.system(size: 48))
-                            .foregroundStyle(.secondary)
-                        Text("You haven't added any facts yet.")
-                            .font(.headline)
-                            .foregroundStyle(.primary)
-                        Text("Tap + to create your first one.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 40)
-                }
-            } else {
-                ForEach(appState.userFacts) { fact in
-                    MyFactRow(fact: fact)
-                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                            Button(role: .destructive) {
-                                appState.deleteUserFact(id: fact.id)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
-                            }
-                            
-                            ShareLink(item: fact.text) {
-                                Label("Share", systemImage: "square.and.arrow.up")
-                            }
-                            .tint(.blue)
-                        }
-                        .onTapGesture {
-                            router.push(.editMyFact(id: fact.id))
-                        }
-                }
-            }
-        }
-        .navigationTitle("My Facts")
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    router.push(.addMyFact)
-                } label: {
-                    Image(systemName: "plus")
-                }
-            }
-        }
-    }
-}
+    @State private var factToDelete: FactItem? = nil
+    @State private var showDeleteConfirmation = false
 
-private struct MyFactRow: View {
-    let fact: FactItem
-    
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(fact.text)
-                .font(.system(size: 16, weight: .medium))
-                .lineLimit(2)
-                .foregroundStyle(.primary)
+        ZStack {
+            AppBackground()
             
-            HStack(spacing: 8) {
-                // Topic label
-                if let topic = TopicsCatalog.topic(withID: fact.topicID) {
-                    Label(topic.title, systemImage: topic.icon)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 20) {
+                    // Header
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("My Facts")
+                            .font(.system(size: 28, weight: .bold))
+                            .foregroundColor(.primary)
+                        
+                        Text("Your custom facts and quotes")
+                            .font(.system(size: 14))
+                            .foregroundColor(.secondary)
+                    }
+                    .padding(.top, 12)
+                    
+                    // Add New Fact Button
+                    NeumorphicButton("Add New Fact", icon: "plus.circle.fill") {
+                        print("Add new fact tapped")
+                        router.push(.addMyFact)
+                    }
+                    .padding(.top, 4)
+                    
+                    // Delete instructions
+                    if !appState.userFacts.isEmpty {
+                        Text("Swipe right or long-press to delete")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundColor(Theme.darkGreenBody)
+                            .frame(maxWidth: .infinity, alignment: .center)
+                            .padding(.top, 8)
+                            .padding(.bottom, 4)
+                    }
+                    
+                    if appState.userFacts.isEmpty {
+                        // Empty state
+                        VStack(spacing: 16) {
+                            Image(systemName: "lightbulb")
+                                .font(.system(size: 48))
+                                .foregroundColor(Theme.darkGreenBody.opacity(0.6))
+                            
+                            Text("No facts yet")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundColor(Theme.darkGreenHeading)
+                            
+                            Text("Create your first custom fact to get started")
+                                .font(.system(size: 14))
+                                .foregroundColor(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 60)
+                    } else {
+                        // Facts count
+                        Text("\(appState.userFacts.count) \(appState.userFacts.count == 1 ? "fact" : "facts")")
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundColor(.secondary)
+                            .padding(.top, 4)
+                        
+                        // Facts list
+                        VStack(spacing: 12) {
+                            ForEach(appState.userFacts) { fact in
+                                MyFactCard(
+                                    fact: fact,
+                                    onTap: {
+                                        print("My fact tapped: \(fact.id)")
+                                        router.push(.editMyFact(id: fact.id))
+                                    },
+                                    onDelete: {
+                                        factToDelete = fact
+                                        showDeleteConfirmation = true
+                                    }
+                                )
+                            }
+                        }
+                    }
+                    
+                    Spacer(minLength: 24)
                 }
-                
-                Spacer()
-                
-                // Created date
-                Text(createdDateString)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 24)
             }
         }
-        .padding(.vertical, 4)
-    }
-    
-    private var createdDateString: String {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .short
-        formatter.timeStyle = .none
-        return formatter.string(from: fact.createdAt)
+        .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog(
+            "Delete Fact?",
+            isPresented: $showDeleteConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Delete", role: .destructive) {
+                if let fact = factToDelete {
+                    print("Deleting fact: \(fact.id)")
+                    appState.deleteUserFact(id: fact.id)
+                    factToDelete = nil
+                }
+            }
+            Button("Cancel", role: .cancel) {
+                factToDelete = nil
+            }
+        } message: {
+            if let fact = factToDelete {
+                Text("This will permanently delete \"\(fact.text.prefix(50))\(fact.text.count > 50 ? "..." : "")\". This action cannot be undone.")
+            }
+        }
+        .onChange(of: appState.userFacts) { _, _ in
+            // Refresh view when facts change
+        }
     }
 }
 
-#Preview {
-    NavigationStack {
-        MyFactsView()
-            .environmentObject(AppState())
-            .environmentObject(Router())
+// MARK: - My Fact Card
+
+private struct MyFactCard: View {
+    let fact: FactItem
+    let onTap: () -> Void
+    let onDelete: () -> Void
+    
+    var body: some View {
+        Button(action: {
+            onTap()
+        }) {
+            VStack(alignment: .leading, spacing: 12) {
+                // Fact text
+                        Text(fact.text)
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundColor(.primary)
+                    .lineLimit(4)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                
+                // Metadata row
+                HStack(spacing: 12) {
+                    // Topic label
+                    if let category = DynamicCategoryManager.shared.categories.first(where: { $0.topicID == fact.topicID }) {
+                        HStack(spacing: 4) {
+                            Image(systemName: category.iconName)
+                                .font(.system(size: 11))
+                            Text(category.name)
+                                .font(.system(size: 12, weight: .medium))
+                        }
+                        .foregroundColor(.secondary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(
+                            Capsule()
+                                .fill(Color.secondary.opacity(0.1))
+                        )
+                    }
+                    
+                    Spacer()
+                    
+                    // Edit indicator
+                    Image(systemName: "pencil.circle.fill")
+                        .font(.system(size: 16))
+                        .foregroundColor(.mint.opacity(0.7))
+                }
+            }
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(Color.white.opacity(0.9))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .stroke(Color.black.opacity(0.08), lineWidth: 1)
+            )
+            .shadow(
+                color: Color.black.opacity(0.06),
+                radius: 8,
+                x: 0,
+                y: 2
+            )
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            Button(role: .destructive) {
+                onDelete()
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            Button(role: .destructive) {
+                onDelete()
+            } label: {
+                Label("Delete", systemImage: "trash")
+            }
+        }
     }
 }

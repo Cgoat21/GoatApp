@@ -36,9 +36,9 @@ struct FeedItem: Identifiable, Hashable {
     let id: String
     let text: String
     let topic: Topic
-    let author: String?
     let source: String?
-    let topicID: String? // DEBUG: Original topicID from fact category mapping
+    let topicID: String? // Original topicID from fact category mapping
+    let category: String? // Category name from fact for icon lookup
 }
 
 // MARK: - Themes
@@ -52,18 +52,18 @@ struct ThemeWallpaper: Identifiable, Hashable {
 // MARK: - Sample Data
 enum FeedSamples {
     static let all: [FeedItem] = [
-        .init(id: UUID().uuidString, text: "The only limit to our realization of tomorrow is our doubts of today.", topic: .motivation, author: "Franklin D. Roosevelt", source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "You miss 100% of the shots you don't take.", topic: .motivation, author: "Wayne Gretzky", source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "Bananas are berries, but strawberries aren't.", topic: .science, author: nil, source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "Octopuses have three hearts and blue blood.", topic: .science, author: nil, source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "A group of flamingos is called a flamboyance.", topic: .funFacts, author: nil, source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "Sharks existed before trees.", topic: .funFacts, author: nil, source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "The first oranges weren't orange—they were green.", topic: .funFacts, author: nil, source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "Success is not final, failure is not fatal: It is the courage to continue that counts.", topic: .motivation, author: "Winston Churchill", source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "There are more stars in the universe than grains of sand on Earth.", topic: .science, author: nil, source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "Reading for six minutes a day can reduce stress by up to 68%.", topic: .health, author: nil, source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "Self-discipline is the bridge between goals and accomplishment.", topic: .productivity, author: "Jim Rohn", source: nil, topicID: nil),
-        .init(id: UUID().uuidString, text: "An investment in knowledge pays the best interest.", topic: .money, author: "Benjamin Franklin", source: nil, topicID: nil)
+        .init(id: UUID().uuidString, text: "The only limit to our realization of tomorrow is our doubts of today.", topic: .motivation, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "You miss 100% of the shots you don't take.", topic: .motivation, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "Bananas are berries, but strawberries aren't.", topic: .science, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "Octopuses have three hearts and blue blood.", topic: .science, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "A group of flamingos is called a flamboyance.", topic: .funFacts, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "Sharks existed before trees.", topic: .funFacts, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "The first oranges weren't orange—they were green.", topic: .funFacts, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "Success is not final, failure is not fatal: It is the courage to continue that counts.", topic: .motivation, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "There are more stars in the universe than grains of sand on Earth.", topic: .science, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "Reading for six minutes a day can reduce stress by up to 68%.", topic: .health, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "Self-discipline is the bridge between goals and accomplishment.", topic: .productivity, source: nil, topicID: nil, category: nil),
+        .init(id: UUID().uuidString, text: "An investment in knowledge pays the best interest.", topic: .money, source: nil, topicID: nil, category: nil)
     ]
 }
 

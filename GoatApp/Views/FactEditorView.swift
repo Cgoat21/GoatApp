@@ -3,6 +3,7 @@ import SwiftUI
 struct FactEditorView: View {
     @EnvironmentObject private var appState: AppState
     @EnvironmentObject private var router: Router
+    @StateObject private var categoryManager = DynamicCategoryManager.shared
     
     let factID: String? // nil for new fact, non-nil for editing
     
@@ -16,8 +17,15 @@ struct FactEditorView: View {
         factID != nil
     }
     
-    private var selectedTopic: TopicsCatalog.Topic? {
-        TopicsCatalog.topic(withID: selectedTopicID)
+    // Get available categories from DynamicCategoryManager
+    private var availableCategories: [DynamicCategory] {
+        categoryManager.categories
+            .filter { $0.factCount >= 5 } // Filter by minimum 5 facts
+            .sorted { $0.name < $1.name } // Sort alphabetically
+    }
+    
+    private var selectedCategory: DynamicCategory? {
+        availableCategories.first(where: { $0.topicID == selectedTopicID })
     }
     
     private var canSave: Bool {
@@ -29,6 +37,8 @@ struct FactEditorView: View {
             Section {
                 TextEditor(text: $text)
                     .frame(minHeight: 120)
+                    .scrollContentBackground(.hidden)
+                    .background(Color(.systemBackground))
                     .onAppear {
                         if isEditing, let fact = appState.userFacts.first(where: { $0.id == factID }) {
                             text = fact.text
@@ -43,49 +53,25 @@ struct FactEditorView: View {
             }
             
             Section {
-                Picker("Topic", selection: $selectedTopicID) {
-                    Text("Select a topic")
+                Picker("Category", selection: $selectedTopicID) {
+                    Text("Select a category")
                         .tag("")
-                    ForEach(TopicsCatalog.all) { topic in
+                    ForEach(availableCategories) { category in
                         HStack {
-                            Image(systemName: topic.icon)
-                            Text(topic.title)
+                            CategoryBadge(
+                                categoryName: category.name,
+                                topicID: category.topicID
+                            )
+                            .scaleEffect(0.8)
+                            Text(category.name)
                         }
-                        .tag(topic.id)
-                    }
-                }
-                .onChange(of: selectedTopicID) { _, newValue in
-                    // Reset subtopic when topic changes
-                    if let topic = TopicsCatalog.topic(withID: newValue),
-                       let currentSubtopic = selectedSubtopicID,
-                       !topic.subtopics.contains(where: { $0.id == currentSubtopic }) {
-                        selectedSubtopicID = nil
+                        .tag(category.topicID)
                     }
                 }
             } header: {
-                Text("Topic")
+                Text("Category")
             } footer: {
-                Text("Choose the topic category for this fact.")
-            }
-            
-            if let topic = selectedTopic, !topic.subtopics.isEmpty {
-                Section {
-                    Picker("Subtopic", selection: Binding(
-                        get: { selectedSubtopicID ?? "" },
-                        set: { selectedSubtopicID = $0.isEmpty ? nil : $0 }
-                    )) {
-                        Text("None")
-                            .tag("")
-                        ForEach(topic.subtopics) { subtopic in
-                            Text(subtopic.title)
-                                .tag(subtopic.id)
-                        }
-                    }
-                } header: {
-                    Text("Subtopic")
-                } footer: {
-                    Text("Optionally choose a more specific subtopic.")
-                }
+                Text("Choose the category for this fact. Categories are loaded from Supabase.")
             }
         }
         .navigationTitle(isEditing ? "Edit Fact" : "New Fact")

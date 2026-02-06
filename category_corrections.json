@@ -1,0 +1,6699 @@
+{
+  "category_corrections": [
+    {
+      "id": "0d20f9d5-150d-4a00-b24d-3daa2a34f835",
+      "current": "Philosophy",
+      "suggested": "Psychology",
+      "confidence": 100
+    },
+    {
+      "id": "c17498ab-b091-48ba-871d-da291a668efd",
+      "current": "Animals",
+      "suggested": "Art",
+      "confidence": 100
+    },
+    {
+      "id": "fe550e0a-11e1-44b8-9820-63da8ae3f201",
+      "current": "Literature",
+      "suggested": "Art",
+      "confidence": 100
+    },
+    {
+      "id": "99ed7952-3067-40d8-80d1-f9459841e535",
+      "current": "Literature",
+      "suggested": "Mathematics",
+      "confidence": 100
+    },
+    {
+      "id": "806a893b-15f6-4113-a9fd-d5fe010d4b7f",
+      "current": "Nature",
+      "suggested": "Mathematics",
+      "confidence": 100
+    },
+    {
+      "id": "70066140-4550-433b-a08d-1bbfd3a75ff9",
+      "current": "Food",
+      "suggested": "Technology",
+      "confidence": 100
+    },
+    {
+      "id": "e6b88c39-683b-44a1-94ea-9b4008490c1a",
+      "current": "Food",
+      "suggested": "Technology",
+      "confidence": 100
+    },
+    {
+      "id": "b4e155dc-260f-451c-8446-9df0b6bb892c",
+      "current": "Art",
+      "suggested": "Mathematics",
+      "confidence": 100
+    }
+  ],
+  "subcategory_corrections": [
+    {
+      "id": "fe7c6bbc-035a-4c15-9c55-d6a7e3c02c9f",
+      "action": "remove",
+      "current": "EngineeringFailure"
+    },
+    {
+      "id": "9156d67f-fef0-4462-bc02-45946363250a",
+      "action": "remove",
+      "current": "Probability"
+    },
+    {
+      "id": "d6f36bc4-8fc8-40b4-a5f6-5671c482b8fe",
+      "action": "remove",
+      "current": "SocialHistory"
+    },
+    {
+      "id": "83c693f0-058c-46f9-b3bb-cecdbaf3c043",
+      "action": "remove",
+      "current": "Biochemistry"
+    },
+    {
+      "id": "4c622448-7f5d-4a68-8dec-86ad76d66bf9",
+      "action": "remove",
+      "current": "RoyalCustoms"
+    },
+    {
+      "id": "f646c39b-9593-4877-9d88-85c20b70d918",
+      "action": "remove",
+      "current": "SETI"
+    },
+    {
+      "id": "82b45307-37c7-42f5-808e-d3d449dab862",
+      "action": "remove",
+      "current": "IntelligenceHistory"
+    },
+    {
+      "id": "4b7224fd-cec1-4891-8552-d4a5f8efaac3",
+      "action": "remove",
+      "current": "IndustrialDisasters"
+    },
+    {
+      "id": "0ea1fa7a-ac13-408c-9a91-c6f493583b7a",
+      "action": "remove",
+      "current": "Genetics"
+    },
+    {
+      "id": "f56e8db5-5981-4f26-a1f5-76f171c8e2be",
+      "action": "remove",
+      "current": "HumanMyths"
+    },
+    {
+      "id": "0c453eb9-8b66-47f3-ba6a-b83abe3850ee",
+      "action": "remove",
+      "current": "Conservation"
+    },
+    {
+      "id": "39bf2c9c-9bb0-409d-90d5-2c46e70833ba",
+      "action": "remove",
+      "current": "DailyLife"
+    },
+    {
+      "id": "23277d18-fa19-4de7-962d-398e44f20c62",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "93f6a517-d7f8-4a13-8d3e-d07a83400036",
+      "current": "Astrobiology",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "ad23d71e-edf1-4c7a-a94f-ade150930620",
+      "current": "AncientDailyLife",
+      "suggested": "AncientHistory"
+    },
+    {
+      "id": "c31b671c-11cc-4b2c-8325-2afe7ca51ca8",
+      "action": "remove",
+      "current": "Apiculture"
+    },
+    {
+      "id": "206cf250-0e13-4337-889f-4ae3d070278c",
+      "action": "remove",
+      "current": "Transportation"
+    },
+    {
+      "id": "e3197394-9e70-4e5f-9d80-9e2bc7b37b21",
+      "action": "remove",
+      "current": "Combinatorics"
+    },
+    {
+      "id": "fc4b4912-e811-40d5-afdd-80c70b743ba0",
+      "action": "remove",
+      "current": "ComputerHistory"
+    },
+    {
+      "id": "1253057f-70fa-4f09-a60f-77689f6bc1f2",
+      "action": "remove",
+      "current": "Architecture"
+    },
+    {
+      "id": "6013ec80-71ad-40bc-b445-317c29085f9e",
+      "action": "remove",
+      "current": "Colonialism"
+    },
+    {
+      "id": "4523a57d-a835-4400-9b95-81d0b5a5ced3",
+      "action": "remove",
+      "current": "LegalHistory"
+    },
+    {
+      "id": "1a8665e7-2510-46f5-8b92-53cb26f5517e",
+      "action": "remove",
+      "current": "Lexicography"
+    },
+    {
+      "id": "69861928-67d9-4c6d-920f-24561e777c00",
+      "action": "remove",
+      "current": "EconomicHistory"
+    },
+    {
+      "id": "2bb0fbe9-46b7-4067-ba33-7460fbdc1bb5",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "c660d04e-34b6-41d7-bec8-539c91a59310",
+      "action": "remove",
+      "current": "MilitaryDeception"
+    },
+    {
+      "id": "8dba6e0f-5973-40e8-8b96-8b2c29376047",
+      "action": "remove",
+      "current": "DailyLife"
+    },
+    {
+      "id": "fea81553-adc3-4560-a096-5e83e471ac55",
+      "action": "remove",
+      "current": "TechnologyFear"
+    },
+    {
+      "id": "c2ea6350-622d-4c18-b36d-3821512bd8ef",
+      "action": "remove",
+      "current": "SocialHistory"
+    },
+    {
+      "id": "c74402b2-ff9a-4ee9-82b5-465d2e45280c",
+      "action": "remove",
+      "current": "Linguistics"
+    },
+    {
+      "id": "55c8fc76-85fe-47c4-ba19-c075b4ea14c6",
+      "action": "remove",
+      "current": "NuclearHistory"
+    },
+    {
+      "id": "3ab52594-0f6a-4468-8422-65ca61768a31",
+      "action": "remove",
+      "current": "Neurobiology"
+    },
+    {
+      "id": "208f2d3b-f833-4847-beae-5b6e43cca3fd",
+      "action": "remove",
+      "current": "AgriculturalHistory"
+    },
+    {
+      "id": "dde82854-2fbb-4dd0-8e68-f9fe8ab09413",
+      "action": "remove",
+      "current": "Pseudoscience"
+    },
+    {
+      "id": "59d4062c-3ed2-4d78-9f07-b15235b41ef6",
+      "action": "remove",
+      "current": "Chronology"
+    },
+    {
+      "id": "03828576-2714-4920-8ad1-d2c408258b13",
+      "action": "remove",
+      "current": "Biochemistry"
+    },
+    {
+      "id": "f1c650f2-e750-4a1d-bf58-5f406f374fd5",
+      "action": "remove",
+      "current": "SocialPolicy"
+    },
+    {
+      "id": "7fbc14e5-d560-49b5-8b9e-7fb53fae3663",
+      "action": "remove",
+      "current": "Preservation"
+    },
+    {
+      "id": "9b1595eb-679c-445d-906c-99e9238bf4f3",
+      "action": "remove",
+      "current": "EngineeringFailure"
+    },
+    {
+      "id": "40d4efd2-ea87-4c6f-9174-3c2a8942d782",
+      "action": "remove",
+      "current": "Neuroscience"
+    },
+    {
+      "id": "1908443c-3028-4565-969c-88419f425ad4",
+      "action": "remove",
+      "current": "SocialHistory"
+    },
+    {
+      "id": "7087c7df-e5db-4244-854b-5ad7d0eaf3bb",
+      "action": "remove",
+      "current": "RoyalCustoms"
+    },
+    {
+      "id": "4f7f0a9b-9ef7-4eb2-9777-3045d04de562",
+      "action": "remove",
+      "current": "Probability"
+    },
+    {
+      "id": "c0bf568b-5cb2-4fef-87d8-2920fde136ff",
+      "action": "remove",
+      "current": "MicroWars"
+    },
+    {
+      "id": "c379e7eb-822a-4362-b550-c876913a9583",
+      "action": "remove",
+      "current": "Broadcasting"
+    },
+    {
+      "id": "32e4a7cf-7aaa-43c5-bb8d-5cba27c27561",
+      "action": "remove",
+      "current": "Neurobiology"
+    },
+    {
+      "id": "9edd5dd8-f646-4194-8ea9-9eb3cf940c54",
+      "action": "remove",
+      "current": "Timekeeping"
+    },
+    {
+      "id": "6fe9f94d-7e92-42a0-92b3-ff334759188b",
+      "action": "remove",
+      "current": "Pseudoscience"
+    },
+    {
+      "id": "d30b9b19-18a7-4aa2-9c59-bf4b8aa36499",
+      "action": "remove",
+      "current": "Ethology"
+    },
+    {
+      "id": "baa64388-c318-4e33-8fdb-4b503edc6b2a",
+      "action": "remove",
+      "current": "Cartography"
+    },
+    {
+      "id": "23d7eb60-b4f0-478a-be34-d07112216b6e",
+      "current": "Astrobiology",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "82183a64-e2b6-4e5f-be8d-e9c95c999300",
+      "current": "AncientDailyLife",
+      "suggested": "AncientHistory"
+    },
+    {
+      "id": "bde482d7-cc3b-469c-bf9e-8548ed8dfa2e",
+      "action": "remove",
+      "current": "Apiculture"
+    },
+    {
+      "id": "f98b9809-3288-4eaa-922d-949b6852fc25",
+      "action": "remove",
+      "current": "Transportation"
+    },
+    {
+      "id": "5b5313b9-4a9c-4d41-84cc-e40f98c0e217",
+      "action": "remove",
+      "current": "Combinatorics"
+    },
+    {
+      "id": "4706587c-cbaf-4456-9bd0-e03c0f61bacb",
+      "action": "remove",
+      "current": "ComputerHistory"
+    },
+    {
+      "id": "931ca848-8bab-4600-98b5-f645ae4af93e",
+      "action": "remove",
+      "current": "Architecture"
+    },
+    {
+      "id": "132dbedd-7579-4bed-ac70-ae7b1731b71d",
+      "action": "remove",
+      "current": "Colonialism"
+    },
+    {
+      "id": "8288f88d-1d46-470e-ba3c-0f370c9c159c",
+      "action": "remove",
+      "current": "LegalHistory"
+    },
+    {
+      "id": "62afea55-2eab-4562-b86c-fed2ca1f5630",
+      "action": "remove",
+      "current": "Lexicography"
+    },
+    {
+      "id": "046bb0ee-bab6-4482-b88b-b904c6dc83cb",
+      "action": "remove",
+      "current": "EconomicHistory"
+    },
+    {
+      "id": "52ba4174-126c-41c3-a24b-ff13528cbdc2",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "1e231b35-a87a-468d-ad47-292451784234",
+      "action": "remove",
+      "current": "MilitaryDeception"
+    },
+    {
+      "id": "511d248b-a629-48c6-aca4-4a69e4a074f3",
+      "action": "remove",
+      "current": "DailyLife"
+    },
+    {
+      "id": "bc79d968-0148-441b-b5ad-5b22c77505a2",
+      "action": "remove",
+      "current": "TechnologyFear"
+    },
+    {
+      "id": "52c38d12-1455-453d-b96d-e03d531bea4e",
+      "action": "remove",
+      "current": "Chronology"
+    },
+    {
+      "id": "be12354d-e21d-43ad-9e01-b4ca417de856",
+      "action": "remove",
+      "current": "CorporateHistory"
+    },
+    {
+      "id": "fff05f4b-7e7d-48b8-bc85-524bc8826ca9",
+      "action": "remove",
+      "current": "Typography"
+    },
+    {
+      "id": "65c77397-8440-467b-a940-cd0e4f97098f",
+      "action": "remove",
+      "current": "Neurology"
+    },
+    {
+      "id": "f0f7f6c6-fbee-426b-b5ae-3574d9cb4a98",
+      "action": "remove",
+      "current": "FoodHistory"
+    },
+    {
+      "id": "e734c4f4-7a34-4f15-98ac-bfa7c0da1e66",
+      "action": "remove",
+      "current": "Metamorphosis"
+    },
+    {
+      "id": "0f2fe24b-daef-4a1a-a5f2-0d21b2716a56",
+      "action": "remove",
+      "current": "Neuroscience"
+    },
+    {
+      "id": "514e1b97-ddf0-495c-a188-93daa70cf355",
+      "action": "remove",
+      "current": "Combinatorics"
+    },
+    {
+      "id": "ab4dd874-a4fa-410e-b2b8-aa10b81619fb",
+      "action": "remove",
+      "current": "Genetics"
+    },
+    {
+      "id": "5365e6aa-33c7-4966-aeff-d67ed9aedb50",
+      "action": "remove",
+      "current": "Mycology"
+    },
+    {
+      "id": "8876f596-62c6-4c1f-a9e2-f715bd82351d",
+      "action": "remove",
+      "current": "Etymology"
+    },
+    {
+      "id": "3c439ac5-6210-430a-be3f-75d58d883d0b",
+      "action": "remove",
+      "current": "MilitaryDeception"
+    },
+    {
+      "id": "bfac6a4f-4f9a-4994-9d3b-bea4c1076c21",
+      "action": "remove",
+      "current": "Statistics"
+    },
+    {
+      "id": "c3550496-ad99-4ea1-ad25-57408935c858",
+      "action": "remove",
+      "current": "MilitaryCulture"
+    },
+    {
+      "id": "7b692a1b-e179-4b8e-bf19-8272f07de070",
+      "action": "remove",
+      "current": "Microbiome"
+    },
+    {
+      "id": "0b4fc5cf-260a-4346-b19c-eedda8252247",
+      "action": "remove",
+      "current": "Neuroscience"
+    },
+    {
+      "id": "290ab334-fa22-4aae-8026-33d5e0d58285",
+      "action": "remove",
+      "current": "ComputerHistory"
+    },
+    {
+      "id": "18dc1243-bd01-4846-a491-145f5ccab83e",
+      "action": "remove",
+      "current": "Vision"
+    },
+    {
+      "id": "20cce26b-f9b5-4793-aabf-6e32e6da366e",
+      "action": "remove",
+      "current": "Preservation"
+    },
+    {
+      "id": "c6a05eae-c959-443f-9678-52aa3278a7d1",
+      "action": "remove",
+      "current": "PoliticalSystems"
+    },
+    {
+      "id": "73b2f768-d760-4ba0-8747-bf9421daaab8",
+      "action": "remove",
+      "current": "UrbanCulture"
+    },
+    {
+      "id": "cd20a663-c489-4af6-9c21-4226781c4846",
+      "action": "remove",
+      "current": "EarlyAviation"
+    },
+    {
+      "id": "3a172846-15bb-4d8f-b5e4-17879772f9d2",
+      "action": "remove",
+      "current": "MedicalHistory"
+    },
+    {
+      "id": "5c4b5b92-0f8e-4ae4-bd0c-3e944d6d96d8",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "68494aa3-812f-4101-a918-3abe8848e486",
+      "action": "remove",
+      "current": "NaturalDisasters"
+    },
+    {
+      "id": "03deedb8-de68-4b52-a1d8-733267e58b6d",
+      "action": "remove",
+      "current": "Genetics"
+    },
+    {
+      "id": "a1a258fb-74f5-4bcc-b7ff-f5d7fca0a477",
+      "action": "remove",
+      "current": "BeliefSystems"
+    },
+    {
+      "id": "6ac8a704-7478-48c7-81bf-5a3125abc896",
+      "action": "remove",
+      "current": "SurvivalStories"
+    },
+    {
+      "id": "71bc72fd-45a2-4817-9094-d227d2dc0d87",
+      "action": "remove",
+      "current": "MaterialsScience"
+    },
+    {
+      "id": "c76ead43-81de-462c-9d7e-af280aa24753",
+      "action": "remove",
+      "current": "SocialCustoms"
+    },
+    {
+      "id": "17f60ca9-30fe-4c97-8b71-c11a2d174fbb",
+      "action": "remove",
+      "current": "Forensics"
+    },
+    {
+      "id": "79d8c446-2328-4df3-b100-7fe1d2b35c99",
+      "action": "remove",
+      "current": "Arachnology"
+    },
+    {
+      "id": "ed19bcd6-8deb-45ab-bd01-f5d83f829017",
+      "action": "remove",
+      "current": "Religion"
+    },
+    {
+      "id": "33adbd03-f864-4c9b-b03a-b15ce2d5e558",
+      "action": "remove",
+      "current": "StrangeLaws"
+    },
+    {
+      "id": "e7d9acf7-6d6a-4dd8-8470-21c3fb9c772c",
+      "action": "remove",
+      "current": "NuclearHistory"
+    },
+    {
+      "id": "8866a51a-550f-4d51-8469-5856944c9d90",
+      "action": "remove",
+      "current": "Neurobiology"
+    },
+    {
+      "id": "560e938d-8f5d-4d73-9731-d9798af2660f",
+      "action": "remove",
+      "current": "EconomicHistory"
+    },
+    {
+      "id": "bc851a1a-1ff3-4934-b033-b073ed9a71c8",
+      "action": "remove",
+      "current": "Ethology"
+    },
+    {
+      "id": "2cba17e4-c7ef-4e79-a970-872392babf4d",
+      "action": "remove",
+      "current": "MedicalHistory"
+    },
+    {
+      "id": "00bfa2be-215c-4125-9592-a725fca4bb91",
+      "action": "remove",
+      "current": "Superstitions"
+    },
+    {
+      "id": "b8978286-6576-4011-ad17-d5b03e9a171c",
+      "action": "remove",
+      "current": "MicroWars"
+    },
+    {
+      "id": "3fb22caa-2182-42cc-b772-b733e683c639",
+      "action": "remove",
+      "current": "DailyLife"
+    },
+    {
+      "id": "7d5ad86d-5a5f-4b40-ae1b-596becb18d6f",
+      "action": "remove",
+      "current": "Neuroscience"
+    },
+    {
+      "id": "05650a73-9c41-4124-83d1-ce78ada2ac25",
+      "action": "remove",
+      "current": "Timekeeping"
+    },
+    {
+      "id": "53a0964a-7b93-41b1-8ece-de9bb0fc31b5",
+      "action": "remove",
+      "current": "LegalHistory"
+    },
+    {
+      "id": "6ef00529-7ae4-4720-bfc4-53d2de28242c",
+      "action": "remove",
+      "current": "TechnologyHistory"
+    },
+    {
+      "id": "5b8aff7b-6e93-47ed-8946-1961f5e035e8",
+      "action": "remove",
+      "current": "TechnologyFear"
+    },
+    {
+      "id": "fb618a7f-eb82-479d-b983-470baa48d2f1",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "71205576-c831-49b3-a94e-027f927f8446",
+      "action": "remove",
+      "current": "MedicalHistory"
+    },
+    {
+      "id": "d2b730b4-1bc6-45d5-89a0-a4edb216e7d4",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "2ced7892-3398-4401-9fa4-1aa45fd7de06",
+      "action": "remove",
+      "current": "Folklore"
+    },
+    {
+      "id": "2edf779a-17a4-4820-a3d0-44c168fd0e4c",
+      "current": "AnimalCommunication",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "4d10c82a-02fd-4f8d-8fd7-43c7a2a1680e",
+      "action": "remove",
+      "current": "Pseudoscience"
+    },
+    {
+      "id": "59a6c341-ede3-4bd9-b2db-3100f231eeb3",
+      "action": "remove",
+      "current": "SportsHistory"
+    },
+    {
+      "id": "f3bd779c-a4bc-4fe1-97ba-bf1c7c467a42",
+      "action": "remove",
+      "current": "Extremophiles"
+    },
+    {
+      "id": "8fcfb6c6-3635-4353-8ff8-742577164836",
+      "action": "remove",
+      "current": "TechnologyFear"
+    },
+    {
+      "id": "09045477-7c54-4743-acd6-a0e8cce2c936",
+      "action": "remove",
+      "current": "Folklore"
+    },
+    {
+      "id": "308e9cf0-5e8a-4d0f-a246-6fa83041f777",
+      "action": "remove",
+      "current": "DefenseMechanisms"
+    },
+    {
+      "id": "2b6e1ab5-e723-4927-9ab9-4970823388fa",
+      "action": "remove",
+      "current": "MedicalHistory"
+    },
+    {
+      "id": "2f05c753-43ea-4057-8303-f23ccaaf7051",
+      "current": "Astrochemistry",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "95454334-7548-450e-b249-7111f4171ce9",
+      "action": "remove",
+      "current": "FashionHistory"
+    },
+    {
+      "id": "fdb09e4c-6835-49cd-ac0a-55e2d853d5b3",
+      "action": "remove",
+      "current": "AstronomyBeliefs"
+    },
+    {
+      "id": "edf2110f-28a0-46cc-b3ca-5cc852b4f9b6",
+      "action": "remove",
+      "current": "Electrobiology"
+    },
+    {
+      "id": "84424f76-fd7b-4b29-8d34-f5349c7d356e",
+      "action": "remove",
+      "current": "Toxicology"
+    },
+    {
+      "id": "eff3fa22-a338-4c0b-9fcb-7be236bf435a",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "d30def60-343f-419b-8580-d1955d257486",
+      "action": "remove",
+      "current": "DailyLife"
+    },
+    {
+      "id": "e62bddae-a93b-4e92-8c84-96b8a44cf8f2",
+      "action": "remove",
+      "current": "Superstitions"
+    },
+    {
+      "id": "38dc76e4-fe4b-491b-8e31-a8fb4a935b17",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "8384b19e-e6ef-48a3-87d6-200a2f14aede",
+      "action": "remove",
+      "current": "Education"
+    },
+    {
+      "id": "a776ca94-a999-4711-ad53-1eb6157942d8",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "4dd14e0c-7423-424b-a3bd-ef9bd4fc0555",
+      "action": "remove",
+      "current": "TechnologyFear"
+    },
+    {
+      "id": "5bbba652-4ba7-40d7-9b67-1bbba48dd7a3",
+      "action": "remove",
+      "current": "StellarEvolution"
+    },
+    {
+      "id": "d5f2c7c1-8c2c-49e4-b4aa-39691b4a0781",
+      "action": "remove",
+      "current": "Superstitions"
+    },
+    {
+      "id": "9eb40bf9-6055-49f9-9adc-79ce1e03b190",
+      "action": "remove",
+      "current": "Biology"
+    },
+    {
+      "id": "a8eb2489-763c-4e44-a716-022440f05028",
+      "action": "remove",
+      "current": "DailyLife"
+    },
+    {
+      "id": "3c1c5416-8c15-4339-827e-c270b3e8f2c1",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "ac51da6b-5026-4b28-86be-83651ebab22d",
+      "action": "remove",
+      "current": "MedicalHistory"
+    },
+    {
+      "id": "ce95c418-ac65-44c6-9cf0-eede3ac92644",
+      "action": "remove",
+      "current": "Neurobiology"
+    },
+    {
+      "id": "a80e347a-1f7b-480e-88fd-b7c772cf41ea",
+      "action": "remove",
+      "current": "Pseudoscience"
+    },
+    {
+      "id": "0b687ab1-da24-4b36-bf42-e267844ba117",
+      "current": "MoralJudgment",
+      "suggested": "MoralPsychology"
+    },
+    {
+      "id": "09c8632b-725d-4673-a50f-75ee96ca90e6",
+      "current": "EffortHeuristic",
+      "suggested": "EffortJustification"
+    },
+    {
+      "id": "f9afac00-b416-407c-90ba-bef1760c2fe9",
+      "action": "remove",
+      "current": "RewardProcessing"
+    },
+    {
+      "id": "46a7c48c-4c62-4d8e-ba8e-cb5056553389",
+      "action": "remove",
+      "current": "BarnumEffect"
+    },
+    {
+      "id": "21b3d408-2e0f-4af0-bc02-9681e6fea557",
+      "action": "remove",
+      "current": "UncertaintyAvoidance"
+    },
+    {
+      "id": "3e3aab35-be9a-4e48-b53a-3d278fde8815",
+      "current": "SocialThreat",
+      "suggested": "SocialNeuroscience"
+    },
+    {
+      "id": "5fe8be0a-548f-4309-857a-2470d19c0cd1",
+      "action": "remove",
+      "current": "LunarScience"
+    },
+    {
+      "id": "6be5a700-f56c-4fdf-b5c9-a06d8339d006",
+      "current": "MoralJudgment",
+      "suggested": "MoralPsychology"
+    },
+    {
+      "id": "995ce258-39e5-41d9-9888-df10c6d7ffa0",
+      "current": "EffortHeuristic",
+      "suggested": "EffortJustification"
+    },
+    {
+      "id": "56dae30a-eee8-499f-8ec4-dfd33626bdaf",
+      "action": "remove",
+      "current": "RewardProcessing"
+    },
+    {
+      "id": "445550d7-6cbf-4459-a935-389e31b7a79f",
+      "action": "remove",
+      "current": "BarnumEffect"
+    },
+    {
+      "id": "d6c6510e-4579-421f-88f6-d5b6610a3112",
+      "action": "remove",
+      "current": "Pessimism"
+    },
+    {
+      "id": "77348dcf-e342-41fc-b5aa-b4e73a9ac3ea",
+      "action": "remove",
+      "current": "MoralPhilosophy"
+    },
+    {
+      "id": "ce33b17f-be0d-4448-b79a-02f2d26d32c4",
+      "action": "remove",
+      "current": "EmbodiedCognition"
+    },
+    {
+      "id": "1a95cfa4-8420-4ed5-8f49-28dc95891c1c",
+      "action": "remove",
+      "current": "FinancialBubbles"
+    },
+    {
+      "id": "a142bd0d-1204-4175-a5b3-74d3453a5753",
+      "action": "remove",
+      "current": "FinancialHistory"
+    },
+    {
+      "id": "cf14a86d-ff74-4579-875f-f714255b4fe5",
+      "action": "remove",
+      "current": "FinancialEtymology"
+    },
+    {
+      "id": "2c0f3951-27c0-49c4-a6d6-6a6c35af2d87",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "5ca73958-45a5-4430-8b03-ebd6918f8e1a",
+      "action": "remove",
+      "current": "EconomicHistory"
+    },
+    {
+      "id": "a0fe6909-bc12-4787-bc16-f6bcd16fa040",
+      "action": "remove",
+      "current": "FinancialInstitutions"
+    },
+    {
+      "id": "c7982511-f077-45a2-a033-a911f8a2046d",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "f4b69f9b-0d2c-4827-8bc1-8a201a86b787",
+      "action": "remove",
+      "current": "MarketStructure"
+    },
+    {
+      "id": "0744c65c-8868-4cb3-a254-badacc1d51a5",
+      "action": "remove",
+      "current": "Derivatives"
+    },
+    {
+      "id": "4af5a955-b5e4-47f5-bcf5-9f8cf6486917",
+      "action": "remove",
+      "current": "MonetarySystem"
+    },
+    {
+      "id": "ef691256-a23f-4071-9dbe-c6cf8f15e028",
+      "action": "remove",
+      "current": "MonetaryHistory"
+    },
+    {
+      "id": "1bd58a63-ee18-42a9-97fb-de70de171b89",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "22a45496-43ef-40eb-afaf-432d423efb1b",
+      "action": "remove",
+      "current": "FinancialEtymology"
+    },
+    {
+      "id": "ec076dc8-185f-44d9-8772-fb63958b2b90",
+      "action": "remove",
+      "current": "MarketCrashes"
+    },
+    {
+      "id": "1873b3b6-bacb-4cec-88de-1660adbd3885",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "25759326-cd80-47fa-8874-7b6a1331d14d",
+      "action": "remove",
+      "current": "Regulation"
+    },
+    {
+      "id": "e931c39a-7466-4e78-b91b-d0f77f6febff",
+      "action": "remove",
+      "current": "FinancialEtymology"
+    },
+    {
+      "id": "74bb596c-89d1-4467-b017-7f8b07181b37",
+      "action": "remove",
+      "current": "MarketDynamics"
+    },
+    {
+      "id": "be5980c0-a994-40fc-9480-ab5a747a1cfc",
+      "action": "remove",
+      "current": "FinancialCrises"
+    },
+    {
+      "id": "1af71388-5927-46bb-b2fd-da6924f334a7",
+      "current": "CorporateStrategy",
+      "suggested": "CorporateFinance"
+    },
+    {
+      "id": "2499bc9b-9e9f-472b-994f-144a9ac59c84",
+      "action": "remove",
+      "current": "CentralBanking"
+    },
+    {
+      "id": "e864fb2f-4f81-46ca-a11b-778bd629b214",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "f13231c7-a060-4b31-a44d-b4d4bbca09d8",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "f45a97d5-c2e5-473f-a8cb-bb2e498e5c28",
+      "action": "remove",
+      "current": "FinancialEtymology"
+    },
+    {
+      "id": "c0712af4-63ce-400f-8cd1-d724efcf479b",
+      "action": "remove",
+      "current": "MarketHistory"
+    },
+    {
+      "id": "36aae1b2-5c90-4d21-a156-ef629fe31d9c",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "ea377794-5f96-4f91-8041-e46f5d33686f",
+      "action": "remove",
+      "current": "Insurance"
+    },
+    {
+      "id": "2a78a6be-9448-4971-963f-646bc59bbc08",
+      "action": "remove",
+      "current": "InstitutionalInvesting"
+    },
+    {
+      "id": "f905ce68-76ec-4d3e-8fca-724d552e9436",
+      "action": "remove",
+      "current": "FinancialEtymology"
+    },
+    {
+      "id": "5fbef828-3db3-4490-95ae-14e2dc77a054",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "1ed04bbf-1878-4e8d-8f49-75805757a9b7",
+      "action": "remove",
+      "current": "FixedIncome"
+    },
+    {
+      "id": "2fc26ec7-1bdd-41b0-817c-d385d72a2a5c",
+      "current": "InvestmentVehicles",
+      "suggested": "Investment"
+    },
+    {
+      "id": "aa36133c-5b22-4dcc-b30f-6d200ce626e3",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "cb74f06e-3818-49ed-9a99-70a05cd77a72",
+      "action": "remove",
+      "current": "ForeignExchange"
+    },
+    {
+      "id": "7a5ee409-17d0-4376-966f-61e7d0f66243",
+      "action": "remove",
+      "current": "MonetarySystem"
+    },
+    {
+      "id": "cfabfa79-c5b8-4763-862e-8506010d61be",
+      "action": "remove",
+      "current": "FinancialCrises"
+    },
+    {
+      "id": "ccade96e-3cf3-42c6-bd7d-53c1521b1404",
+      "action": "remove",
+      "current": "CentralBanking"
+    },
+    {
+      "id": "1a6de3fd-8498-4291-b2ea-753033f5e76e",
+      "action": "remove",
+      "current": "BankingHistory"
+    },
+    {
+      "id": "3a4486c1-19ad-447d-95d9-cb6d2726aa08",
+      "action": "remove",
+      "current": "Regulation"
+    },
+    {
+      "id": "579fe765-2cdb-436a-aa23-6d074331d0dd",
+      "action": "remove",
+      "current": "MonetarySystem"
+    },
+    {
+      "id": "22c27eed-dc38-4f73-a84d-dd871f47312b",
+      "action": "remove",
+      "current": "MonetaryEconomics"
+    },
+    {
+      "id": "8aff4bbd-bf96-48fb-b975-7ba905e479d8",
+      "action": "remove",
+      "current": "MarketStructure"
+    },
+    {
+      "id": "ad37c9a7-835e-4bd5-937b-27147e7395d7",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "b322c3c4-01ab-48dd-86c5-ed815d61ee6e",
+      "action": "remove",
+      "current": "FinancialCrises"
+    },
+    {
+      "id": "ab2b355c-0541-4dbe-95b7-d0626a803e80",
+      "action": "remove",
+      "current": "CreditMarkets"
+    },
+    {
+      "id": "226dfa66-9ccd-40b9-a7d7-60a7fd14aeeb",
+      "action": "remove",
+      "current": "Benchmarks"
+    },
+    {
+      "id": "c8159f34-f45e-4319-a2d3-7f418bcad0a6",
+      "action": "remove",
+      "current": "Benchmarks"
+    },
+    {
+      "id": "db14f162-eda2-48af-b220-153259408c5c",
+      "action": "remove",
+      "current": "CreditAnalysis"
+    },
+    {
+      "id": "dcc44547-faf9-441a-905c-589feebf6300",
+      "action": "remove",
+      "current": "LeveragedLoans"
+    },
+    {
+      "id": "e43a903c-0509-4496-9ea4-fd21eccdf21b",
+      "action": "remove",
+      "current": "FixedIncome"
+    },
+    {
+      "id": "e06f467f-e1e3-456a-af4f-588b4e261648",
+      "action": "remove",
+      "current": "FixedIncome"
+    },
+    {
+      "id": "2e0ff8bb-82cd-4138-885d-9aa6444f4b28",
+      "action": "remove",
+      "current": "FixedIncome"
+    },
+    {
+      "id": "1928867f-5b58-4b10-84b5-5c55aecffc10",
+      "action": "remove",
+      "current": "FixedIncome"
+    },
+    {
+      "id": "16690c14-357c-4044-bf43-bf92f0b728d9",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "2d405685-f22a-49eb-ab05-b02c6b1c82e0",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "d8234236-eded-43fe-8e8a-bca784c669e9",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "5642e38b-f51c-4598-aae8-0245951e450a",
+      "action": "remove",
+      "current": "AssetPricing"
+    },
+    {
+      "id": "bc07b6b3-c074-4d53-a50c-43986605c21d",
+      "action": "remove",
+      "current": "Valuation"
+    },
+    {
+      "id": "f47fb283-8d44-40b3-973f-694439262d48",
+      "action": "remove",
+      "current": "Valuation"
+    },
+    {
+      "id": "8bf73cf5-5d6d-4c96-9a45-6898ba527179",
+      "current": "CorporateGovernance",
+      "suggested": "CorporateFinance"
+    },
+    {
+      "id": "f93145e5-66b8-436e-b549-7cafb58ab2b9",
+      "current": "CorporateGovernance",
+      "suggested": "CorporateFinance"
+    },
+    {
+      "id": "216f2292-6ec6-4ea9-a377-547d2d7dc2ee",
+      "action": "remove",
+      "current": "Accounting"
+    },
+    {
+      "id": "8b9817bf-ef29-46d3-9015-e03617ed8d97",
+      "action": "remove",
+      "current": "AccountingAnomalies"
+    },
+    {
+      "id": "9476ac96-2725-4d32-9410-1b14e9178070",
+      "action": "remove",
+      "current": "Accounting"
+    },
+    {
+      "id": "ad79aec6-2248-4e3e-88e0-5a6082c1b79d",
+      "action": "remove",
+      "current": "Accounting"
+    },
+    {
+      "id": "8de16b7e-dda5-44f6-b9f9-94648c608023",
+      "action": "remove",
+      "current": "FinancialStatements"
+    },
+    {
+      "id": "c41d76ff-10b2-45f6-a1e3-7cfe527e8e05",
+      "action": "remove",
+      "current": "Accounting"
+    },
+    {
+      "id": "d8a81e3d-5a69-4cf0-9796-3ba30db7e024",
+      "action": "remove",
+      "current": "AccountingFraud"
+    },
+    {
+      "id": "24a37a22-adbd-4b2f-93bd-2aa04399e6bf",
+      "action": "remove",
+      "current": "Accounting"
+    },
+    {
+      "id": "dd8e0976-a135-473f-8474-94a1e567c21b",
+      "action": "remove",
+      "current": "Accounting"
+    },
+    {
+      "id": "562914a3-1d5a-4ec5-b9ef-4db819865a37",
+      "action": "remove",
+      "current": "Accounting"
+    },
+    {
+      "id": "cdb8af4d-fc58-49a8-b94c-284ed2eaa622",
+      "action": "remove",
+      "current": "BankRisk"
+    },
+    {
+      "id": "76683b3f-42c5-4115-b9fc-47d1f938f177",
+      "action": "remove",
+      "current": "BankRisk"
+    },
+    {
+      "id": "d782e723-a354-4739-9121-e9a712743009",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "7ce1d75c-8a5d-4f3c-ab88-c3a0aef4ed0b",
+      "action": "remove",
+      "current": "Regulation"
+    },
+    {
+      "id": "8d25f0e6-61c9-4acc-b412-69a68da8e5ee",
+      "action": "remove",
+      "current": "MarketStructure"
+    },
+    {
+      "id": "cbb6774a-9b80-419f-8786-9713478e82a2",
+      "action": "remove",
+      "current": "StructuredFinance"
+    },
+    {
+      "id": "c1239e44-25f0-4da2-ad94-f04ea912dd00",
+      "action": "remove",
+      "current": "StructuredFinance"
+    },
+    {
+      "id": "90c5d679-0a66-46f0-85d1-1cab72b926dd",
+      "action": "remove",
+      "current": "CreditRatings"
+    },
+    {
+      "id": "c80e0d06-0968-415f-9f2d-7d44f8766e23",
+      "action": "remove",
+      "current": "Derivatives"
+    },
+    {
+      "id": "949356fc-490e-42fb-a57e-704c226585a6",
+      "action": "remove",
+      "current": "MarketInfrastructure"
+    },
+    {
+      "id": "24562756-748f-47e2-a528-5a09afc6991f",
+      "action": "remove",
+      "current": "MarketDynamics"
+    },
+    {
+      "id": "d92e1a5e-ea19-46b5-87ad-7bf69a93db31",
+      "action": "remove",
+      "current": "QuantInvesting"
+    },
+    {
+      "id": "8afb52fb-4a7a-42c6-8409-6206485f9d28",
+      "action": "remove",
+      "current": "PortfolioConstruction"
+    },
+    {
+      "id": "86cc6787-c6c5-4b27-8d09-92a7a16ecbc1",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "b91265c2-5f20-4251-994b-46deab58efed",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "d440077d-4c73-4714-8bbd-fff604abf1b4",
+      "action": "remove",
+      "current": "MarketStatistics"
+    },
+    {
+      "id": "87f83c30-35f4-40c8-a54a-54270f43cd9b",
+      "action": "remove",
+      "current": "MarketStatistics"
+    },
+    {
+      "id": "1cf99aef-a918-4779-832f-4edea2e2714d",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "ff2e58e4-cba9-4ca4-8b5e-532903b34cf5",
+      "action": "remove",
+      "current": "MarketMicrostructure"
+    },
+    {
+      "id": "69982ddf-8a5a-41a5-ae38-8eba2458a9f1",
+      "action": "remove",
+      "current": "MarketMicrostructure"
+    },
+    {
+      "id": "5ab55b5d-0702-4e84-b840-8166022826dc",
+      "action": "remove",
+      "current": "MarketMicrostructure"
+    },
+    {
+      "id": "a4d8d770-ef75-4f19-9443-0091fe87e08d",
+      "action": "remove",
+      "current": "MarketStructure"
+    },
+    {
+      "id": "330b7c4b-5f73-4f77-a1f9-504234d7139b",
+      "action": "remove",
+      "current": "MarketStructure"
+    },
+    {
+      "id": "a052385b-b813-4ab2-a669-a50a00977107",
+      "action": "remove",
+      "current": "MarketMicrostructure"
+    },
+    {
+      "id": "7bc023ae-44fc-470f-8871-c303b33e44a7",
+      "action": "remove",
+      "current": "MarketAnomalies"
+    },
+    {
+      "id": "625f5155-e339-4a1e-87bb-bd712b5ccd00",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "8bdb4401-2e35-4e55-ac59-cdf8770795ec",
+      "action": "remove",
+      "current": "FactorInvesting"
+    },
+    {
+      "id": "4f7a9395-98aa-4ee0-a7e6-e6d8fe3ecf3c",
+      "action": "remove",
+      "current": "MarketAnomalies"
+    },
+    {
+      "id": "3b5f8a2b-f133-4928-ab49-3f7886287b2d",
+      "action": "remove",
+      "current": "CapitalMarkets"
+    },
+    {
+      "id": "2a63b54c-4c76-497b-812e-f3c1c7272b6f",
+      "action": "remove",
+      "current": "CapitalMarkets"
+    },
+    {
+      "id": "817dbcf9-3f3f-494b-a733-10de77f126c0",
+      "action": "remove",
+      "current": "CapitalMarkets"
+    },
+    {
+      "id": "60fa7e55-a8c7-4f76-9e7d-ccbe46b4a1dc",
+      "action": "remove",
+      "current": "HybridSecurities"
+    },
+    {
+      "id": "a865c315-4142-40f6-a630-5fcd8125d8b9",
+      "action": "remove",
+      "current": "HybridSecurities"
+    },
+    {
+      "id": "b63cea92-5569-4076-9fcd-1af9e904a261",
+      "action": "remove",
+      "current": "PrivateMarkets"
+    },
+    {
+      "id": "ffe52dba-7f65-417b-b760-36eb8cb7c0a8",
+      "action": "remove",
+      "current": "PrivateMarkets"
+    },
+    {
+      "id": "e8cfb3d0-29a3-4fce-aa01-429ff963f0a1",
+      "action": "remove",
+      "current": "VentureCapital"
+    },
+    {
+      "id": "3a7b4947-08c8-4b4c-af37-da083b943a92",
+      "action": "remove",
+      "current": "ForeignExchange"
+    },
+    {
+      "id": "f20fa4c5-1811-4605-a8bd-d190530bc1f4",
+      "action": "remove",
+      "current": "InternationalFinance"
+    },
+    {
+      "id": "ebd03bf1-e7dc-4f61-a722-a45513af8841",
+      "action": "remove",
+      "current": "SovereignDebt"
+    },
+    {
+      "id": "e27a4df7-83ca-4ef2-bb0b-e16f36c87544",
+      "action": "remove",
+      "current": "GlobalFinance"
+    },
+    {
+      "id": "66c14b1d-6ca1-4e4e-8d08-0d4f840fc80d",
+      "action": "remove",
+      "current": "MonetaryHistory"
+    },
+    {
+      "id": "d39b418c-4871-4d24-b574-9467a7c28f88",
+      "action": "remove",
+      "current": "CentralBanking"
+    },
+    {
+      "id": "9d24dfd8-114a-46d9-9a65-53e0459bac33",
+      "action": "remove",
+      "current": "MonetaryPolicy"
+    },
+    {
+      "id": "4e030f43-16b5-4968-b096-a634d888474a",
+      "action": "remove",
+      "current": "MonetaryPolicy"
+    },
+    {
+      "id": "363e0a17-d854-4154-abde-788482c52a3e",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "82413649-246c-466a-a19c-42e647eecabc",
+      "action": "remove",
+      "current": "FixedIncome"
+    },
+    {
+      "id": "9192c324-5cec-4dc0-8632-ddfa1722b7d3",
+      "action": "remove",
+      "current": "FixedIncome"
+    },
+    {
+      "id": "280d339e-4a08-419a-9d06-c74d0f188775",
+      "action": "remove",
+      "current": "MarketPsychology"
+    },
+    {
+      "id": "4dcacf87-0c56-4fef-9ced-a5b8f4d41c5b",
+      "action": "remove",
+      "current": "MonetaryPolicy"
+    },
+    {
+      "id": "34ac304f-7e7c-41f0-9ea5-5529f33ac3de",
+      "action": "remove",
+      "current": "MacroTools"
+    },
+    {
+      "id": "1a3fc29c-34c2-410a-ad50-34023db2632e",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "0873bd60-8c08-424b-b08f-59d3a0dd78c1",
+      "action": "remove",
+      "current": "MarketHistory"
+    },
+    {
+      "id": "fc1f6d98-1eb6-417f-8c3c-919902cca0a7",
+      "action": "remove",
+      "current": "Payments"
+    },
+    {
+      "id": "0ad48510-f67f-4971-bfb5-df782a9f4b7d",
+      "action": "remove",
+      "current": "Payments"
+    },
+    {
+      "id": "e3df8aa5-72b8-4a7f-b274-d3098d30f0a8",
+      "action": "remove",
+      "current": "Payments"
+    },
+    {
+      "id": "9c57e225-294c-41d1-9fa8-1c8570c05e96",
+      "action": "remove",
+      "current": "PaymentsHistory"
+    },
+    {
+      "id": "f1341b14-d888-4aa0-90bd-9ba970b207cb",
+      "action": "remove",
+      "current": "AccountingHistory"
+    },
+    {
+      "id": "7f8479c0-d2ed-405b-b1f3-68a7da879ee7",
+      "action": "remove",
+      "current": "FinancialHistory"
+    },
+    {
+      "id": "441fc341-f917-4165-ad3b-9da626722218",
+      "action": "remove",
+      "current": "FinancialHistory"
+    },
+    {
+      "id": "3168b8db-cb45-457f-b33f-7f5ffdc1b0b9",
+      "action": "remove",
+      "current": "BankingHistory"
+    },
+    {
+      "id": "3919beb6-5e0b-4335-96d8-5aa34bfa41b6",
+      "current": "CorporateHistory",
+      "suggested": "CorporateFinance"
+    },
+    {
+      "id": "00b80695-27da-4d32-a609-2a22d2e71f00",
+      "action": "remove",
+      "current": "FinancialBubbles"
+    },
+    {
+      "id": "b1d67843-efb8-47f8-a8a7-03cbec3ee7c0",
+      "action": "remove",
+      "current": "PublicFinance"
+    },
+    {
+      "id": "287e96af-9270-4ca8-b0d7-b2b84f6ee5db",
+      "action": "remove",
+      "current": "PublicFinance"
+    },
+    {
+      "id": "64157a7e-d96b-44ad-bb21-a397853eb757",
+      "action": "remove",
+      "current": "InternationalFinance"
+    },
+    {
+      "id": "6cd4aeb3-6567-4931-b56d-9ae9e6a619a5",
+      "action": "remove",
+      "current": "InternationalFinance"
+    },
+    {
+      "id": "f0b1fdbb-ef43-42e2-bd04-fe66b7dc5f28",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "a5d86672-8e13-4ddc-abb5-7c6621838897",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "78255d71-8434-46be-a0cd-2108aeca5d9e",
+      "action": "remove",
+      "current": "SovereignDebt"
+    },
+    {
+      "id": "ff316e17-d3ec-4a20-8062-287bfbee46fa",
+      "action": "remove",
+      "current": "PublicFinance"
+    },
+    {
+      "id": "1f2ab662-6a62-4e71-8d85-c624696f536d",
+      "action": "remove",
+      "current": "Banking"
+    },
+    {
+      "id": "6a3a9067-f4a7-4ca8-a86b-49bfabdd9f8b",
+      "action": "remove",
+      "current": "CreditRisk"
+    },
+    {
+      "id": "c798b897-c4bc-4dba-92c3-bcf243cfb0fe",
+      "action": "remove",
+      "current": "CreditCycle"
+    },
+    {
+      "id": "5153e68c-d6b6-4127-ab91-f5ba0573ec8a",
+      "action": "remove",
+      "current": "BankAccounting"
+    },
+    {
+      "id": "4c95bfc4-cf3b-43f7-ac69-b4da3a72774f",
+      "action": "remove",
+      "current": "Regulation"
+    },
+    {
+      "id": "21a2ad3c-7df0-4754-992f-3a683c929982",
+      "action": "remove",
+      "current": "Regulation"
+    },
+    {
+      "id": "f65c3225-6800-4ccb-8d15-009f44f1e4ba",
+      "action": "remove",
+      "current": "StructuredFinance"
+    },
+    {
+      "id": "06dfb39e-5b98-4020-8ec3-ac467b230746",
+      "action": "remove",
+      "current": "CreditRatings"
+    },
+    {
+      "id": "391fd0ca-8a42-4cae-b8d4-57d8cf4366f8",
+      "action": "remove",
+      "current": "Options"
+    },
+    {
+      "id": "4bf4ba91-a8b8-4379-911a-842f4fceec98",
+      "action": "remove",
+      "current": "Options"
+    },
+    {
+      "id": "1273e739-8fb7-42ba-abe1-ce5db0cd7d1d",
+      "action": "remove",
+      "current": "Options"
+    },
+    {
+      "id": "456950d3-c698-4b9e-86dc-1450e8669387",
+      "action": "remove",
+      "current": "Options"
+    },
+    {
+      "id": "e82f8dd1-1fab-4291-b1df-3ac669466324",
+      "action": "remove",
+      "current": "Options"
+    },
+    {
+      "id": "4114870f-41f5-45b9-af55-b9d66abc4799",
+      "action": "remove",
+      "current": "Options"
+    },
+    {
+      "id": "6f341c61-7db3-4ac8-b526-45b98b3ba949",
+      "action": "remove",
+      "current": "Options"
+    },
+    {
+      "id": "863b17c1-dfdd-40b2-940f-1cbaa25ae9ce",
+      "action": "remove",
+      "current": "Options"
+    },
+    {
+      "id": "46f8c6ce-eb6c-40db-9b57-3fa3c975e787",
+      "action": "remove",
+      "current": "Arbitrage"
+    },
+    {
+      "id": "3bdebf79-b6ab-4a6c-a784-2cbfb35835f8",
+      "action": "remove",
+      "current": "Arbitrage"
+    },
+    {
+      "id": "3bd0f995-1fc0-4ea8-9b21-91629e58a08e",
+      "action": "remove",
+      "current": "QuantTrading"
+    },
+    {
+      "id": "dfd80ce8-8e3a-4694-ad19-68b32961ab5c",
+      "action": "remove",
+      "current": "MarketDynamics"
+    },
+    {
+      "id": "67fccb51-d27c-42d0-bf39-a82661df9641",
+      "action": "remove",
+      "current": "ETFs"
+    },
+    {
+      "id": "ad1d3b81-6a7b-498f-a3f0-4ec26eef1bc1",
+      "action": "remove",
+      "current": "ETFs"
+    },
+    {
+      "id": "3cf0793d-6ead-4c5f-95fd-1481cb4dd480",
+      "action": "remove",
+      "current": "Indexing"
+    },
+    {
+      "id": "0297ff8a-c071-4faf-9088-341c9694a6b2",
+      "action": "remove",
+      "current": "Indexing"
+    },
+    {
+      "id": "2faf2eec-c15c-4888-bc0d-54333edda41f",
+      "action": "remove",
+      "current": "Indexing"
+    },
+    {
+      "id": "4b5bbeb0-f039-4442-a0da-67d53af075e8",
+      "action": "remove",
+      "current": "PerformanceMeasurement"
+    },
+    {
+      "id": "d2d32ae9-6f1b-4677-a2ca-85433c01cba6",
+      "action": "remove",
+      "current": "QuantResearch"
+    },
+    {
+      "id": "95b96348-e0c2-408a-b8b7-2044507ed255",
+      "action": "remove",
+      "current": "TaxFinance"
+    },
+    {
+      "id": "d8c80bee-1ca9-476a-afbf-fa9862f8ff78",
+      "action": "remove",
+      "current": "TaxFinance"
+    },
+    {
+      "id": "378100d3-22ab-4663-94fe-24499bbbd05e",
+      "action": "remove",
+      "current": "TaxFinance"
+    },
+    {
+      "id": "8c4033a6-db43-48bc-a48c-1911e5d81c0d",
+      "action": "remove",
+      "current": "WealthManagement"
+    },
+    {
+      "id": "dde384de-771c-42ee-bbb2-9cfabecfdbee",
+      "action": "remove",
+      "current": "PublicFinance"
+    },
+    {
+      "id": "f3331a14-6f9f-4f1e-8b3b-058e103663ba",
+      "action": "remove",
+      "current": "Pensions"
+    },
+    {
+      "id": "37aa8fd8-55f9-4c81-b528-f8e65aff883e",
+      "action": "remove",
+      "current": "Retirement"
+    },
+    {
+      "id": "751a348c-ff55-47ad-9152-78913ce7845c",
+      "action": "remove",
+      "current": "Retirement"
+    },
+    {
+      "id": "98581a3d-ecd9-4126-ad51-886c1ae85936",
+      "action": "remove",
+      "current": "Insurance"
+    },
+    {
+      "id": "0aaa566c-2b29-47a7-8ff8-ef1c8294002f",
+      "action": "remove",
+      "current": "Insurance"
+    },
+    {
+      "id": "2c05323a-5637-4523-839a-e961b12628ce",
+      "action": "remove",
+      "current": "Insurance"
+    },
+    {
+      "id": "05ff5931-3386-4b8c-8285-671a1c1a8142",
+      "action": "remove",
+      "current": "InsuranceLinked"
+    },
+    {
+      "id": "f1088834-8e93-484d-867d-59e9eb3725ea",
+      "action": "remove",
+      "current": "Mortgages"
+    },
+    {
+      "id": "a1c4e070-fd4a-49d8-86a0-bb43f4f7db83",
+      "action": "remove",
+      "current": "Mortgages"
+    },
+    {
+      "id": "5f5541fa-da22-4d57-abce-e60cd725cc72",
+      "action": "remove",
+      "current": "RealEstateFinance"
+    },
+    {
+      "id": "442b8dee-9ad0-454f-a627-d313b778406f",
+      "action": "remove",
+      "current": "RealEstateFinance"
+    },
+    {
+      "id": "6c852e96-a347-40c0-8a44-3a2ead132b3a",
+      "action": "remove",
+      "current": "RealEstateFinance"
+    },
+    {
+      "id": "686c7130-b250-4c12-9800-277a6778806d",
+      "action": "remove",
+      "current": "MonetarySystem"
+    },
+    {
+      "id": "a6957e40-dfa2-4860-b930-4231776564d2",
+      "action": "remove",
+      "current": "Banking"
+    },
+    {
+      "id": "05bd5641-c041-4cbb-b815-f091a0fe50d1",
+      "action": "remove",
+      "current": "Banking"
+    },
+    {
+      "id": "34a09260-efd3-4ea9-9a48-7b5c488cb6b2",
+      "action": "remove",
+      "current": "Banking"
+    },
+    {
+      "id": "e0e8e493-b7ff-4931-91d6-564449f81219",
+      "action": "remove",
+      "current": "Regulation"
+    },
+    {
+      "id": "dbc0081d-7eba-47d7-9db7-b775064bb4df",
+      "action": "remove",
+      "current": "Mortgages"
+    },
+    {
+      "id": "2571c407-4061-44ce-8602-0e5cf4d3af5f",
+      "action": "remove",
+      "current": "Mortgages"
+    },
+    {
+      "id": "914a024c-a3ae-4886-90d2-c9f04e3555c7",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "3b09b5cb-f991-45ca-b75e-fabb5cc0f097",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "68d272ed-870b-4d3c-9214-46633b4a1863",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "71aaee18-49a6-4dfc-8c75-3e69142721f1",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "50656151-6db3-46d1-887a-bbe583667723",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "ffccd25d-df12-4e4c-9ab4-1898e6190606",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "e2b1dabb-1475-4852-9bc8-8d3705563569",
+      "action": "remove",
+      "current": "AssetPricing"
+    },
+    {
+      "id": "2aa648e1-eeee-4ea5-ab68-f082bf6ee563",
+      "action": "remove",
+      "current": "Markets"
+    },
+    {
+      "id": "e5d38882-4d37-4b10-99c8-a4a956db1cd6",
+      "action": "remove",
+      "current": "MarketCrashes"
+    },
+    {
+      "id": "7e7310d8-db1d-4dc1-a4f8-856819037981",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "e1f457a4-b619-409f-ba7f-307a72a97ed5",
+      "action": "remove",
+      "current": "FinancialCrises"
+    },
+    {
+      "id": "b2a2663e-c918-44f8-83e7-2900f6ecd10f",
+      "action": "remove",
+      "current": "CreditRatings"
+    },
+    {
+      "id": "f982b281-a062-4ae9-8447-d06f5dd16e96",
+      "action": "remove",
+      "current": "CreditRatings"
+    },
+    {
+      "id": "71680349-4487-42b7-ab80-3215ebef1700",
+      "action": "remove",
+      "current": "Banking"
+    },
+    {
+      "id": "ace50951-9825-4abb-a03f-7a90fcc9e70d",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "01516c67-c6b2-435d-94cb-969963d46aec",
+      "action": "remove",
+      "current": "Accounting"
+    },
+    {
+      "id": "44369d4b-7267-447f-be70-1ed51f433ccc",
+      "current": "CorporateGovernance",
+      "suggested": "CorporateFinance"
+    },
+    {
+      "id": "5fdb039e-299a-47e0-b479-6f51eda76d72",
+      "current": "CorporateStrategy",
+      "suggested": "CorporateFinance"
+    },
+    {
+      "id": "087a876c-0f4b-4727-a3dd-5786ebb0be98",
+      "action": "remove",
+      "current": "FinancialHistory"
+    },
+    {
+      "id": "8ad0dc66-ae95-4ff1-b7ae-4a1c0b46c8e2",
+      "action": "remove",
+      "current": "FinancialHistory"
+    },
+    {
+      "id": "af3ea60e-6ef2-4c9d-9664-6ebc2cd5b5cc",
+      "current": "CorporateHistory",
+      "suggested": "CorporateFinance"
+    },
+    {
+      "id": "ecb9b36c-18ae-4dd4-b044-40c3e2ef6456",
+      "action": "remove",
+      "current": "PublicFinance"
+    },
+    {
+      "id": "92e9feaa-b9cf-4035-ab20-829e64469c96",
+      "action": "remove",
+      "current": "SovereignDebt"
+    },
+    {
+      "id": "74436717-2aab-4bfd-9fc3-116266c8bff3",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "3289be85-eebc-403a-bfcd-4ada3ed3b51c",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "b1a5f645-60a4-43db-8482-4e869265cfd4",
+      "action": "remove",
+      "current": "Macroeconomics"
+    },
+    {
+      "id": "313110fe-0892-42db-8703-34aeb106991f",
+      "action": "remove",
+      "current": "MonetaryPolicy"
+    },
+    {
+      "id": "1efe95b6-c712-4256-8677-3c2d32b32731",
+      "action": "remove",
+      "current": "MonetaryPolicy"
+    },
+    {
+      "id": "fbec4b7d-0cb4-40bc-91a1-8aa5fa41e5d5",
+      "action": "remove",
+      "current": "MonetarySystem"
+    },
+    {
+      "id": "7ca5258f-af75-4c5c-8e03-e8e3cff22e07",
+      "action": "remove",
+      "current": "MonetarySystem"
+    },
+    {
+      "id": "e4dc2eb5-4ed9-421f-a700-6f7f8bdacc4d",
+      "action": "remove",
+      "current": "MarketStructure"
+    },
+    {
+      "id": "4136d83c-a725-4c88-81a8-a45ef193ca61",
+      "action": "remove",
+      "current": "MarketMicrostructure"
+    },
+    {
+      "id": "790b4bbd-eb5d-4385-beda-d792c81bc19e",
+      "action": "remove",
+      "current": "MarketDynamics"
+    },
+    {
+      "id": "7d5b4443-f825-4533-ac2e-fe6559f20297",
+      "action": "remove",
+      "current": "MarketRegulation"
+    },
+    {
+      "id": "f8b7f974-4dcf-4112-ad56-79543dc3662e",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "765fa666-9d20-48fd-9e92-e36aa9a3e4c0",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "e3fe9ed3-4bb5-4a86-979b-5407d3ccb192",
+      "action": "remove",
+      "current": "RiskModels"
+    },
+    {
+      "id": "c92d7578-ee8f-4316-853a-158936825a71",
+      "action": "remove",
+      "current": "FinancialHistory"
+    },
+    {
+      "id": "da6a6dc3-3778-4eb4-8b97-1d508c508ba4",
+      "action": "remove",
+      "current": "FinancialStability"
+    },
+    {
+      "id": "369c0ec7-9e22-42d1-99b7-c2c94c147c2d",
+      "action": "remove",
+      "current": "FinancialCrises"
+    },
+    {
+      "id": "b527db95-bb38-4bb4-b81d-36afdca1d006",
+      "action": "remove",
+      "current": "Banking"
+    },
+    {
+      "id": "984c99d1-0cb0-49fa-8a4e-e93aa8316e49",
+      "action": "remove",
+      "current": "Accounting"
+    },
+    {
+      "id": "9f4319b6-717e-4e03-afa4-5bf7e438297d",
+      "action": "remove",
+      "current": "CreditCycle"
+    },
+    {
+      "id": "031db3a0-2e7f-4551-b993-eadf644211cb",
+      "action": "remove",
+      "current": "RealEstate"
+    },
+    {
+      "id": "f86f91c9-72fe-49d7-82d0-6bda225c2b39",
+      "action": "remove",
+      "current": "Mortgages"
+    },
+    {
+      "id": "830b0851-0cba-4a55-9cb0-818f95745237",
+      "action": "remove",
+      "current": "Insurance"
+    },
+    {
+      "id": "1c85efe3-be0b-49cb-90f0-8bd6ef90e5dc",
+      "action": "remove",
+      "current": "Insurance"
+    },
+    {
+      "id": "b9e0f630-efa4-46a2-909f-bf2d56bceb51",
+      "action": "remove",
+      "current": "Insurance"
+    },
+    {
+      "id": "a48ffba4-9388-44c8-a12e-2e8906cb2cd6",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "8232c2c9-e391-48b9-8616-583bf5e6cc4c",
+      "action": "remove",
+      "current": "MarketPsychology"
+    },
+    {
+      "id": "d4a7e55e-6978-46d4-b2e6-ccb79d9a2dc0",
+      "action": "remove",
+      "current": "MarketPsychology"
+    },
+    {
+      "id": "7dc10b3a-9fa2-4f5b-b5d4-a49b5256cb22",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "98e96e8b-b5fe-4bf5-9fd5-e508d34163d3",
+      "action": "remove",
+      "current": "MarketPsychology"
+    },
+    {
+      "id": "83bd6b3c-dfba-4434-8ffd-fa42b4b5f44c",
+      "action": "remove",
+      "current": "MarketCycles"
+    },
+    {
+      "id": "beb02d9b-d5d2-4415-a700-f7fcd7fabaf9",
+      "action": "remove",
+      "current": "MarketCycles"
+    },
+    {
+      "id": "bd41977f-0653-4069-9050-e5227aeba32b",
+      "action": "remove",
+      "current": "MarketHistory"
+    },
+    {
+      "id": "7a2bec70-ed81-48c1-96fd-179ddf039028",
+      "action": "remove",
+      "current": "MarketHistory"
+    },
+    {
+      "id": "9bd02165-7b50-42bd-8343-b1f4cca6e2f8",
+      "action": "remove",
+      "current": "RiskManagement"
+    },
+    {
+      "id": "88db92f9-4c44-4362-abf6-187bc90d9223",
+      "action": "remove",
+      "current": "MarketBehavior"
+    },
+    {
+      "id": "f990a7ed-e9bc-4ac5-b4c8-b98e0002fa1f",
+      "action": "remove",
+      "current": "MarketPsychology"
+    },
+    {
+      "id": "243ea6ad-1758-48c8-a5b8-6bf4ed1c5525",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "a4b047c0-4931-4988-bc62-7647c95209cf",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "f8c23bed-46ce-400d-9028-7091208e8ebf",
+      "current": "Investing",
+      "suggested": "Investment"
+    },
+    {
+      "id": "439be3cc-5347-44bf-a2f7-575c909e5b54",
+      "current": "AnimalCommunication",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "b7d4d155-2e07-4b90-aa08-753182aaf655",
+      "action": "remove",
+      "current": "Mammalogy"
+    },
+    {
+      "id": "24dec2eb-12f5-4c0f-8a56-ce2aab6a708f",
+      "action": "remove",
+      "current": "Entomology"
+    },
+    {
+      "id": "81662112-e7ed-482e-884c-cd441819ac02",
+      "current": "AnimalEmpathy",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "6382671d-796f-423c-b4a8-a5a3cb163cc1",
+      "action": "remove",
+      "current": "Extremophiles"
+    },
+    {
+      "id": "1a429293-6d20-43ba-8987-2768e987eb3d",
+      "action": "remove",
+      "current": "Symbiosis"
+    },
+    {
+      "id": "551c0f91-88de-4026-80e7-ba1881b0023c",
+      "action": "remove",
+      "current": "ReproductiveBiology"
+    },
+    {
+      "id": "0ebffc57-b764-4a45-a593-6dab500d11f8",
+      "action": "remove",
+      "current": "Neurobiology"
+    },
+    {
+      "id": "8c58eb20-92ef-4328-b8df-54bd0efbb4a8",
+      "current": "AnimalBehavior",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "b88db8ae-b6e3-4dfe-bab3-dd4acb3a22cd",
+      "action": "remove",
+      "current": "Entomology"
+    },
+    {
+      "id": "32844099-6c42-46cf-b4bb-cabd4235dbec",
+      "action": "remove",
+      "current": "Ecology"
+    },
+    {
+      "id": "0da503c0-9090-42cc-b2c8-42efd79a9efd",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "b49d377b-46be-4f56-b7a1-37a1f58334ee",
+      "action": "remove",
+      "current": "ReproductiveBiology"
+    },
+    {
+      "id": "bd9e0f0b-b1da-40d9-86c0-a6fbf88fd8ff",
+      "action": "remove",
+      "current": "Anatomy"
+    },
+    {
+      "id": "3e8cf8b3-f758-4c97-8342-9a63bc113f5d",
+      "action": "remove",
+      "current": "Mammalogy"
+    },
+    {
+      "id": "0681ad67-f327-4dda-91c4-5312b9293138",
+      "action": "remove",
+      "current": "Arachnology"
+    },
+    {
+      "id": "b6bd773d-3a70-4c53-bc89-2adea45ad1af",
+      "action": "remove",
+      "current": "InsectPhysiology"
+    },
+    {
+      "id": "ceb79377-fd27-4b13-93f6-ff3577da68c0",
+      "action": "remove",
+      "current": "Neurobiology"
+    },
+    {
+      "id": "37bbc0a7-deae-4056-b296-41c249c8303b",
+      "action": "remove",
+      "current": "Mammalogy"
+    },
+    {
+      "id": "61824063-4163-4250-b9db-d9932d3d7945",
+      "current": "AnimalCommunication",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "96240894-253b-4ad1-9344-022150768178",
+      "current": "AnimalBehavior",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "4be143ee-0b33-49d4-bfc7-b069d0d1ad2a",
+      "action": "remove",
+      "current": "Anatomy"
+    },
+    {
+      "id": "d9d8cbec-9a51-4ffc-8c74-d2cd2056f321",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "a2cdb6e7-32d7-4384-99fc-2d5837feefc7",
+      "action": "remove",
+      "current": "Anatomy"
+    },
+    {
+      "id": "2f1901bd-ceec-49a1-99db-3284a5370fbe",
+      "current": "AnimalCommunication",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "816dc946-0692-4c66-8a17-0f1eb0966cc8",
+      "action": "remove",
+      "current": "Anatomy"
+    },
+    {
+      "id": "0d85f1fc-07e7-4603-ad86-43c2a7940144",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "f3607955-2135-4f00-98ac-250b24cfecdd",
+      "current": "AnimalBehavior",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "027fc4ae-407a-4e7d-b282-6d9337c4d683",
+      "action": "remove",
+      "current": "Anatomy"
+    },
+    {
+      "id": "0aa6f193-50e7-4dd4-8947-cbc5b0b31b79",
+      "action": "remove",
+      "current": "Mammalogy"
+    },
+    {
+      "id": "b5dea2d2-02ed-41e4-9cad-08c95686a1ed",
+      "action": "remove",
+      "current": "Entomology"
+    },
+    {
+      "id": "e5325c5e-69db-46db-913d-e94e1fe21555",
+      "current": "AnimalBehavior",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "8cc4a427-9bb4-4107-8831-d3df0991197f",
+      "action": "remove",
+      "current": "AvianBiology"
+    },
+    {
+      "id": "5fb3a621-4bdd-489f-abf7-5401e9f422d5",
+      "current": "AnimalBehavior",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "85709eb3-4093-4296-b90b-35cc7037aab3",
+      "action": "remove",
+      "current": "Arachnology"
+    },
+    {
+      "id": "4c97c485-acf4-4b7e-b544-216b94720f1d",
+      "current": "AnimalBehavior",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "28b0731a-218f-4506-a475-5fb0bc774996",
+      "current": "AnimalEmpathy",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "8987c2d7-e8fa-4eef-b0bb-55c7383741ac",
+      "action": "remove",
+      "current": "SocialInsects"
+    },
+    {
+      "id": "e226b24d-8091-4e60-9ef7-8190895927ce",
+      "action": "remove",
+      "current": "Architecture"
+    },
+    {
+      "id": "9118ff40-6e33-460e-8416-6df7d94ba687",
+      "current": "AnimalMemory",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "7ef74ad7-a097-4d3d-a53b-ca90564f16cc",
+      "current": "AnimalMemory",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "549aaed7-67ac-40e5-a09c-4ea66c32543c",
+      "current": "AnimalBehavior",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "a9e89b6f-9a12-4803-93fe-3df51aa46837",
+      "action": "remove",
+      "current": "AvianBehavior"
+    },
+    {
+      "id": "61c55ea9-e6a5-4e69-b0dc-f1912c05c32c",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "b639dd87-a4d5-4036-8d20-d8f551aff09a",
+      "current": "AnimalMemory",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "2feeb3e6-6f75-4b7a-84d6-f1cfcb7b14d2",
+      "action": "remove",
+      "current": "ReproductiveBiology"
+    },
+    {
+      "id": "13372ff1-cc74-4b44-8818-f75e62a2ae47",
+      "action": "remove",
+      "current": "Regeneration"
+    },
+    {
+      "id": "a69f71db-19b1-41eb-8f4f-b5b818413133",
+      "action": "remove",
+      "current": "DefenseMechanisms"
+    },
+    {
+      "id": "f6f16e7d-bfde-4c30-9fb6-abec77760ae9",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "df2064b5-98f5-4e88-a646-3c0bbb003d14",
+      "action": "remove",
+      "current": "Navigation"
+    },
+    {
+      "id": "54679c6a-4642-46e2-b9d0-f07fdadd62db",
+      "action": "remove",
+      "current": "Navigation"
+    },
+    {
+      "id": "606f3edf-82ef-42a7-b0ab-6537dff4672a",
+      "action": "remove",
+      "current": "InsectPhysiology"
+    },
+    {
+      "id": "d723bbd8-d74b-463f-8cfc-fd4bb885d2ba",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "566ace15-a239-47de-95ae-7e5798153ece",
+      "action": "remove",
+      "current": "Neurobiology"
+    },
+    {
+      "id": "7909a067-4dfd-4314-862a-853ae7c9e68f",
+      "action": "remove",
+      "current": "SocialBehavior"
+    },
+    {
+      "id": "1ac0616b-9434-4d5d-bcc1-6b128f32dd56",
+      "current": "AnimalLearning",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "50f0dc6f-d77a-42d1-b12d-91acbee17fec",
+      "action": "remove",
+      "current": "CollectiveDecision"
+    },
+    {
+      "id": "5689ce8a-9068-4aef-bb46-434867c251e5",
+      "action": "remove",
+      "current": "Mammalogy"
+    },
+    {
+      "id": "23a4ac5d-681d-4fcc-84fa-0572004abf8a",
+      "action": "remove",
+      "current": "AntiPredatorBehavior"
+    },
+    {
+      "id": "a70656bb-149f-48bb-8898-d4f25bce8dfe",
+      "action": "remove",
+      "current": "Biomechanics"
+    },
+    {
+      "id": "82fcf5d1-6d64-4b12-a57f-98f12bfc01d3",
+      "action": "remove",
+      "current": "Neurobiology"
+    },
+    {
+      "id": "8171bd9f-b511-47db-af1a-a5f7a443c2f2",
+      "action": "remove",
+      "current": "CooperativeHunting"
+    },
+    {
+      "id": "9c15d9ef-1a6c-40fc-8316-d22a6c1cde53",
+      "action": "remove",
+      "current": "Biomechanics"
+    },
+    {
+      "id": "607ad817-5669-4ef8-a236-fb8534ffbcf7",
+      "action": "remove",
+      "current": "Navigation"
+    },
+    {
+      "id": "2661eb46-2e27-4296-a28f-977f831f31ae",
+      "action": "remove",
+      "current": "Symbiosis"
+    },
+    {
+      "id": "bb790a5e-9881-43fd-b3ec-b6cf333f7113",
+      "action": "remove",
+      "current": "ReproductiveBiology"
+    },
+    {
+      "id": "0e2dfe48-47d6-4d63-94c2-eb541c91c4fe",
+      "action": "remove",
+      "current": "ParentalCare"
+    },
+    {
+      "id": "354e4dc0-f3e3-4122-abdf-5ad862dfe056",
+      "action": "remove",
+      "current": "ParentalCare"
+    },
+    {
+      "id": "fc361469-4e02-49a0-819b-99aa87ee5f7b",
+      "action": "remove",
+      "current": "ReproductiveBehavior"
+    },
+    {
+      "id": "e0464b06-87f3-4a88-aee7-04d4a24b4453",
+      "action": "remove",
+      "current": "Electrophysiology"
+    },
+    {
+      "id": "3b287e1d-c403-4b79-808b-c1735273aa1e",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "ff93146f-00d0-4ff2-a8f7-7349df533c30",
+      "action": "remove",
+      "current": "CourtshipBehavior"
+    },
+    {
+      "id": "82ee2063-6f28-4246-90a7-0b5fde40dde8",
+      "action": "remove",
+      "current": "AvianBiology"
+    },
+    {
+      "id": "0651d711-5675-4fdb-91f1-65a2f282bd76",
+      "action": "remove",
+      "current": "HuntingBehavior"
+    },
+    {
+      "id": "e996b745-b2ef-427c-b2cb-127b3f05641c",
+      "action": "remove",
+      "current": "DefenseMechanisms"
+    },
+    {
+      "id": "4a3d700a-4622-45b6-b760-5d756ba9d21c",
+      "action": "remove",
+      "current": "Regeneration"
+    },
+    {
+      "id": "a98a11c6-4937-427d-a814-ea170bbcb88a",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "4913386e-4105-488e-a199-fe3a0879b75e",
+      "action": "remove",
+      "current": "Migration"
+    },
+    {
+      "id": "f224f609-31ac-4c08-be78-40702675389e",
+      "action": "remove",
+      "current": "Migration"
+    },
+    {
+      "id": "0c22cd2a-8b43-416f-a653-a907c5d3e5e5",
+      "action": "remove",
+      "current": "Symbiosis"
+    },
+    {
+      "id": "a8bb411c-8127-438a-b13a-998be7aa5487",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "78cb82dd-1f3a-4d65-b03f-82f2752fd209",
+      "action": "remove",
+      "current": "Anatomy"
+    },
+    {
+      "id": "70101ffd-c280-4b5c-b60b-6ac2abbcf361",
+      "action": "remove",
+      "current": "Electrophysiology"
+    },
+    {
+      "id": "ecb3c371-6911-49b6-af65-9ffab2d8c9ac",
+      "action": "remove",
+      "current": "AvianPhysiology"
+    },
+    {
+      "id": "eed6d04a-3447-486b-8b64-7c061d177e30",
+      "action": "remove",
+      "current": "Anatomy"
+    },
+    {
+      "id": "cf7f3ba4-e986-47cb-b3b5-a047ca0df86c",
+      "action": "remove",
+      "current": "Symbiosis"
+    },
+    {
+      "id": "82d8e566-2321-4df9-a10f-c961c3c485df",
+      "action": "remove",
+      "current": "EcosystemEngineering"
+    },
+    {
+      "id": "d7dc4b29-8a54-4fca-ae90-fe9a1ce34872",
+      "action": "remove",
+      "current": "AvianBehavior"
+    },
+    {
+      "id": "7af507d0-b8e7-4cbb-bd06-afc375783cd6",
+      "current": "AnimalCommunication",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "090ab8af-cee8-425a-88d5-c0ec00d1f9c9",
+      "action": "remove",
+      "current": "CourtshipBehavior"
+    },
+    {
+      "id": "ab58c36a-2243-4e8f-aff6-5cdeff69433d",
+      "action": "remove",
+      "current": "ChemicalDefense"
+    },
+    {
+      "id": "0859e8cc-c916-47c6-83d3-d8f280db4661",
+      "action": "remove",
+      "current": "ChemicalDefense"
+    },
+    {
+      "id": "6947ad2a-5a9a-43da-ace1-2c4629a996cf",
+      "action": "remove",
+      "current": "AntiPredatorBehavior"
+    },
+    {
+      "id": "37165395-0870-4715-a226-172a7d2b3503",
+      "current": "AnimalMemory",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "cac8f199-45a6-4091-a357-fe8220203bad",
+      "current": "AnimalInnovation",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "b0e6eecd-a9f4-4e8d-85e4-8598f822216d",
+      "current": "AnimalCommunication",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "f9516a79-e353-4c48-87e0-6bb09619de08",
+      "action": "remove",
+      "current": "SocialBehavior"
+    },
+    {
+      "id": "ef337077-d0a6-4647-957d-1eef8d0352ea",
+      "action": "remove",
+      "current": "AntiPredatorBehavior"
+    },
+    {
+      "id": "11c56350-5406-4714-a2a2-a6fd1cc9bc97",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "6b09150e-4ff9-4598-9327-d3214a2dfba0",
+      "action": "remove",
+      "current": "Symbiosis"
+    },
+    {
+      "id": "4a2835c8-22a7-4885-ab43-981cfdf710b6",
+      "current": "AnimalCommunication",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "65f76087-8f38-4c03-be9d-bfb0700b5029",
+      "action": "remove",
+      "current": "Biomechanics"
+    },
+    {
+      "id": "33cf74c5-bdcf-4f9d-9c81-8836f9bcbf13",
+      "action": "remove",
+      "current": "CourtshipBehavior"
+    },
+    {
+      "id": "2ba146ae-3e0e-4fa7-b756-d39b307838f1",
+      "action": "remove",
+      "current": "AntiPredatorBehavior"
+    },
+    {
+      "id": "bb5fd899-6ff0-4cbb-8300-5f8fad601e4a",
+      "action": "remove",
+      "current": "Biomechanics"
+    },
+    {
+      "id": "2e3f7396-f8ac-4f57-a929-7f722ae968ba",
+      "current": "AnimalBehavior",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "ee9a48d6-b729-4e82-a0b8-ddd995d0ef8f",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "1277ad79-52f7-444d-a85d-3fa6e9d76da0",
+      "action": "remove",
+      "current": "Mammalogy"
+    },
+    {
+      "id": "9a6be0e5-009d-45ac-a682-f12c226b294c",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "8e85e982-d805-45b9-b444-28d7c952f724",
+      "action": "remove",
+      "current": "Biomechanics"
+    },
+    {
+      "id": "ba88a522-488c-4f55-9fa7-7001171066df",
+      "action": "remove",
+      "current": "Symbiosis"
+    },
+    {
+      "id": "db551613-cacc-40e5-80c2-815403b4468b",
+      "action": "remove",
+      "current": "Regeneration"
+    },
+    {
+      "id": "d61fc088-e951-4515-881b-a98f7e4ee983",
+      "action": "remove",
+      "current": "PlayBehavior"
+    },
+    {
+      "id": "98b66b83-a612-4a7d-9d03-b5df229479f6",
+      "current": "AnimalMemory",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "43f6de06-38a8-4328-86fb-b180f3a573d2",
+      "action": "remove",
+      "current": "SocialBehavior"
+    },
+    {
+      "id": "2f1e07d7-7169-4a43-9c10-4ab82cfcd2c5",
+      "current": "AnimalBehavior",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "64ea6a41-b48c-4a24-9278-d0fca727bde5",
+      "current": "AnimalBehavior",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "b1acc6f4-1e41-45b7-8bfb-bdb262b3b016",
+      "action": "remove",
+      "current": "Arachnology"
+    },
+    {
+      "id": "7c10980b-a417-4361-8264-d433cd576610",
+      "action": "remove",
+      "current": "SocialBehavior"
+    },
+    {
+      "id": "6921d907-e92b-4dda-88c3-1d5efc404537",
+      "action": "remove",
+      "current": "Navigation"
+    },
+    {
+      "id": "f7214e37-5c04-49fb-bb20-295bb22dd223",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "a1091825-c819-4fc5-a938-0ec8c3a202fc",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "79bed412-363b-4f59-acef-9d03bbd7a177",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "d5d68fc2-b189-4b93-986a-1529079a3a1c",
+      "action": "remove",
+      "current": "AvianBehavior"
+    },
+    {
+      "id": "3ea5a93a-cba7-4efb-ad69-50b73925980e",
+      "action": "remove",
+      "current": "CooperativeHunting"
+    },
+    {
+      "id": "2d7d2fd3-24a1-45f3-9c7a-10a170fcce2b",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "3a84897b-1238-43bf-91d4-94258871ab81",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "fb54c3e7-90b1-471b-b328-54f5075a293a",
+      "action": "remove",
+      "current": "Migration"
+    },
+    {
+      "id": "a520ca80-1618-49a9-8f43-ed335e2e97f4",
+      "action": "remove",
+      "current": "Extremophiles"
+    },
+    {
+      "id": "006c5a79-005e-4b85-b62b-77267e280a6b",
+      "current": "AnimalCommunication",
+      "suggested": "AnimalCognition"
+    },
+    {
+      "id": "8cf2dc49-ef72-4fe4-868e-facc8138c6a3",
+      "action": "remove",
+      "current": "PrimateBehavior"
+    },
+    {
+      "id": "a5ef41f1-924a-476c-975a-d034bd93ed40",
+      "action": "remove",
+      "current": "ToolUse"
+    },
+    {
+      "id": "cf213b87-94b4-4c70-afbf-9525f8d726cb",
+      "action": "remove",
+      "current": "Neurobiology"
+    },
+    {
+      "id": "e984cafc-9781-444b-b98e-dc633f9bec9c",
+      "action": "remove",
+      "current": "ToolUse"
+    },
+    {
+      "id": "47c26464-58d6-4502-a0df-4d1c30b1f0f4",
+      "action": "remove",
+      "current": "Neurobiology"
+    },
+    {
+      "id": "3a04a30e-48e7-4a72-98e6-67923c376c67",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "cc6999af-2c93-4759-b975-fb291f6ce361",
+      "action": "remove",
+      "current": "Biomechanics"
+    },
+    {
+      "id": "c051ab4b-ef26-427d-ba2a-ce9b6bbebc79",
+      "action": "remove",
+      "current": "CollectiveBehavior"
+    },
+    {
+      "id": "a9932c02-6a62-424a-9291-85be18488bb2",
+      "action": "remove",
+      "current": "StellarPhysics"
+    },
+    {
+      "id": "5f7784cb-5b0e-4e74-8af2-7cc5f0c2938e",
+      "action": "remove",
+      "current": "Relativity"
+    },
+    {
+      "id": "4ebc83c3-c5a3-45be-9c01-d1a4e09421d4",
+      "action": "remove",
+      "current": "StellarAstronomy"
+    },
+    {
+      "id": "b765c1c8-6acd-495d-b462-a2c81ff0be8c",
+      "action": "remove",
+      "current": "SpacePhysics"
+    },
+    {
+      "id": "c81a621c-9482-4d9f-b9c2-c95c1166a5b5",
+      "action": "remove",
+      "current": "ParticleAstrophysics"
+    },
+    {
+      "id": "dbe3ec70-9d75-4cc5-a132-93882e771956",
+      "action": "remove",
+      "current": "HumanSpaceflight"
+    },
+    {
+      "id": "aeabe8f9-7d0d-4ca0-bdbf-a860f62a6644",
+      "action": "remove",
+      "current": "LunarScience"
+    },
+    {
+      "id": "d5c6a44f-ee24-457c-81eb-2b83bc41ebb0",
+      "action": "remove",
+      "current": "Scale"
+    },
+    {
+      "id": "808e03c4-fb9d-4f22-90a9-c9c0f6cd8168",
+      "current": "PlanetaryDefense",
+      "suggested": "PlanetaryScience"
+    },
+    {
+      "id": "73c40f4c-c55f-4af3-9989-410c0f6d80ec",
+      "action": "remove",
+      "current": "TheoreticalPhysics"
+    },
+    {
+      "id": "a9fa75cd-5744-4c60-9649-73d789707273",
+      "action": "remove",
+      "current": "SpacePhysics"
+    },
+    {
+      "id": "ff88448b-04bc-4ffd-9af8-75d3f285fab9",
+      "current": "PlanetaryGeology",
+      "suggested": "PlanetaryScience"
+    },
+    {
+      "id": "96a74ce2-7896-4ca1-89e3-e99fc52fb527",
+      "action": "remove",
+      "current": "GalacticAstronomy"
+    },
+    {
+      "id": "5937c7f6-5b95-4d03-a59b-df2cf01c5fae",
+      "action": "remove",
+      "current": "HumanSpaceflight"
+    },
+    {
+      "id": "5b3de2e2-40fe-4700-b7c7-1227e147be17",
+      "action": "remove",
+      "current": "LunarScience"
+    },
+    {
+      "id": "5692dcc1-bac2-4f90-b795-ca8f820787d8",
+      "action": "remove",
+      "current": "StellarAstronomy"
+    },
+    {
+      "id": "b66a3700-60c5-49d1-a55b-6868033e4943",
+      "action": "remove",
+      "current": "SolarSystem"
+    },
+    {
+      "id": "57fe0944-3aca-40b2-a3aa-34de82eaa5d9",
+      "current": "Astrochemistry",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "682edcbe-7149-4e60-993e-a6a2f2fed93c",
+      "action": "remove",
+      "current": "StellarPhysics"
+    },
+    {
+      "id": "c0d6ec72-1cfe-4e06-adba-1a6ef1e0d784",
+      "action": "remove",
+      "current": "StellarEvolution"
+    },
+    {
+      "id": "db7fb306-8bc3-4793-b56f-5426b94e920a",
+      "action": "remove",
+      "current": "StellarPhysics"
+    },
+    {
+      "id": "2a1793d5-9e71-4607-9ad3-0f8f030e44b5",
+      "current": "AstronomyHistory",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "8c0823f0-5727-4cf8-8e73-f8cc614b6cdd",
+      "action": "remove",
+      "current": "SpaceTechnology"
+    },
+    {
+      "id": "2fec35a5-d3da-42ee-84e8-02ba6d81a56d",
+      "action": "remove",
+      "current": "Relativity"
+    },
+    {
+      "id": "27020d27-59d0-48b4-9bb1-0eeed4f1d93c",
+      "action": "remove",
+      "current": "TheoreticalPhysics"
+    },
+    {
+      "id": "b698c584-203c-46f8-b67b-4fe04381dfa8",
+      "action": "remove",
+      "current": "AtmosphericScience"
+    },
+    {
+      "id": "5b752b3c-d43f-4442-a434-c9937ca1d198",
+      "action": "remove",
+      "current": "HumanSpaceflight"
+    },
+    {
+      "id": "5cc82ca3-cb48-4104-a773-be1d1f414e0f",
+      "action": "remove",
+      "current": "HumanSpaceflight"
+    },
+    {
+      "id": "fa3e339e-56f2-46f5-81f9-eb80be1e8681",
+      "current": "Astroparticles",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "d49efe30-8ad2-45bd-96da-96262fa3e06e",
+      "current": "Astrochemistry",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "91f8b9b1-4def-4601-881d-7576f433d38b",
+      "action": "remove",
+      "current": "StellarPhysics"
+    },
+    {
+      "id": "011175ce-374d-437e-a74d-96bf619f9fdb",
+      "action": "remove",
+      "current": "SpaceWeather"
+    },
+    {
+      "id": "0c43c640-b704-42ca-9298-4bf52083aca6",
+      "action": "remove",
+      "current": "SolarSystem"
+    },
+    {
+      "id": "41c23a6e-e9af-4c6a-8460-ebb62c8ae8ad",
+      "current": "PlanetaryGeology",
+      "suggested": "PlanetaryScience"
+    },
+    {
+      "id": "02671df9-7f48-4568-a40b-fee9606a8878",
+      "action": "remove",
+      "current": "StellarPhysics"
+    },
+    {
+      "id": "33e726f1-cd9f-48cd-9e44-9748faddbf13",
+      "action": "remove",
+      "current": "StellarEvolution"
+    },
+    {
+      "id": "e02f6812-1861-47a4-aaa6-d6a5df8d2fe5",
+      "action": "remove",
+      "current": "GalacticAstronomy"
+    },
+    {
+      "id": "596d3c06-e45f-47c3-a8f7-664da5877cdb",
+      "action": "remove",
+      "current": "GalacticAstronomy"
+    },
+    {
+      "id": "33b54b80-5b06-4e76-a937-5d05d5af19dc",
+      "current": "PlanetaryGeology",
+      "suggested": "PlanetaryScience"
+    },
+    {
+      "id": "ee1f4f54-672d-4dbd-9d93-1d8043342fd7",
+      "action": "remove",
+      "current": "SolarEnergy"
+    },
+    {
+      "id": "3a77f1cf-4789-425e-a8c0-3f11e80be144",
+      "action": "remove",
+      "current": "SolarPhysics"
+    },
+    {
+      "id": "2338e1a2-0e8e-4476-affa-56019ad3e6b5",
+      "action": "remove",
+      "current": "SpaceWeather"
+    },
+    {
+      "id": "d37ba12c-1f1e-481f-84e7-4e20a2b7170e",
+      "action": "remove",
+      "current": "SpaceWeather"
+    },
+    {
+      "id": "9c45cc83-7b4f-4a9b-b32d-6d70c42d3a27",
+      "action": "remove",
+      "current": "StellarEvolution"
+    },
+    {
+      "id": "c9de605d-ea87-46cf-b940-6657cb227918",
+      "action": "remove",
+      "current": "StellarEvolution"
+    },
+    {
+      "id": "8fe1ee8c-2752-4377-9c6a-db7aa9f29de0",
+      "action": "remove",
+      "current": "StellarEvolution"
+    },
+    {
+      "id": "300ef3ae-e41c-46cb-9092-9f9109ef27dc",
+      "action": "remove",
+      "current": "StellarEvolution"
+    },
+    {
+      "id": "2f2b52b9-d024-4ae5-970f-8f4d53a50415",
+      "action": "remove",
+      "current": "Relativity"
+    },
+    {
+      "id": "d0220a80-5d3b-4159-a802-fe5afd881a28",
+      "action": "remove",
+      "current": "SpaceTechnology"
+    },
+    {
+      "id": "730ef81e-74bc-442a-bf55-214ba4c403c4",
+      "action": "remove",
+      "current": "Relativity"
+    },
+    {
+      "id": "aaabb1c4-1e4c-4ff4-8cc6-9068a1c8395e",
+      "action": "remove",
+      "current": "Relativity"
+    },
+    {
+      "id": "4ca2c5c6-4fa6-4da8-a9f6-d5857aa8b68e",
+      "action": "remove",
+      "current": "GalacticAstronomy"
+    },
+    {
+      "id": "11ac1506-7597-4295-bdcf-1b72261aa546",
+      "action": "remove",
+      "current": "GalacticAstronomy"
+    },
+    {
+      "id": "6ff52cc5-5e4e-4281-930d-b858b5d7acf8",
+      "action": "remove",
+      "current": "Relativity"
+    },
+    {
+      "id": "a44b3be9-b001-4c20-88e0-39f4f6aeff63",
+      "action": "remove",
+      "current": "GalacticAstronomy"
+    },
+    {
+      "id": "b42dc612-f1fa-4b2c-a436-5195b5755bf0",
+      "action": "remove",
+      "current": "GalacticAstronomy"
+    },
+    {
+      "id": "526cc4f3-c216-459b-a5e8-33791a08d92c",
+      "action": "remove",
+      "current": "SpaceTechnology"
+    },
+    {
+      "id": "1c013590-c22a-4b72-8830-6160074a6c49",
+      "action": "remove",
+      "current": "LunarScience"
+    },
+    {
+      "id": "17673562-5743-4afd-92bf-69ee5087e917",
+      "action": "remove",
+      "current": "LunarScience"
+    },
+    {
+      "id": "d6dfdc91-6fe8-43ac-8931-f28be5677d92",
+      "action": "remove",
+      "current": "LunarScience"
+    },
+    {
+      "id": "f06d87f7-8f6f-4ff6-87b8-dd3b3e3ddee4",
+      "current": "PlanetaryDefense",
+      "suggested": "PlanetaryScience"
+    },
+    {
+      "id": "bae4dc75-0f35-446e-9784-c620875e6e8d",
+      "current": "PlanetaryDefense",
+      "suggested": "PlanetaryScience"
+    },
+    {
+      "id": "4d77bc8a-97b8-4c69-a365-69960b0f58d2",
+      "action": "remove",
+      "current": "HighEnergyAstrophysics"
+    },
+    {
+      "id": "a9c7b98b-63a1-4c3d-af6f-dabd895e740b",
+      "action": "remove",
+      "current": "HighEnergyAstrophysics"
+    },
+    {
+      "id": "d44b6947-aa8f-43be-9531-d61d161d22b3",
+      "action": "remove",
+      "current": "StellarPhysics"
+    },
+    {
+      "id": "ab4f6e3c-5935-4dfb-9dda-a3412e5860d0",
+      "action": "remove",
+      "current": "Relativity"
+    },
+    {
+      "id": "bcb61b61-b5e1-445b-89f9-1ff417d2627e",
+      "action": "remove",
+      "current": "StellarPhysics"
+    },
+    {
+      "id": "fcbbd47e-db43-4797-bbc5-55238037e911",
+      "action": "remove",
+      "current": "StellarPhysics"
+    },
+    {
+      "id": "a59799f5-45ba-4c03-9c8d-18f165a4a7be",
+      "action": "remove",
+      "current": "QuantumPhysics"
+    },
+    {
+      "id": "16c8e48a-8548-422f-8e31-c58ba707809c",
+      "action": "remove",
+      "current": "QuantumPhysics"
+    },
+    {
+      "id": "282af4f5-76c6-4dc8-89a4-703397563f36",
+      "action": "remove",
+      "current": "GalacticAstronomy"
+    },
+    {
+      "id": "7bb75984-fbba-48b1-b31e-d430e59f6420",
+      "action": "remove",
+      "current": "GalacticAstronomy"
+    },
+    {
+      "id": "33faf3be-c61d-4192-b0a0-12f3c5996097",
+      "action": "remove",
+      "current": "StellarDynamics"
+    },
+    {
+      "id": "ea5d485d-c01e-4441-b7e8-6daaba6f2b5f",
+      "action": "remove",
+      "current": "StellarDynamics"
+    },
+    {
+      "id": "dff95717-6e4b-47c1-9086-7df8e428276a",
+      "action": "remove",
+      "current": "StellarEvolution"
+    },
+    {
+      "id": "221d1962-9a1a-45c4-ae34-ebef42032ede",
+      "current": "Astrochemistry",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "3e267b84-4dd6-4283-9e2e-0529406013a5",
+      "current": "Astrochemistry",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "fddd79c5-e34e-4aff-b970-7874518979d7",
+      "action": "remove",
+      "current": "StellarAstronomy"
+    },
+    {
+      "id": "f2fbf1bd-5cf2-410d-bbfc-bc7708f5a003",
+      "action": "remove",
+      "current": "StellarAstronomy"
+    },
+    {
+      "id": "d5d9bc74-3b0a-4750-ab0c-e74513d1f6e3",
+      "current": "Astrobiology",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "0b1ae82f-8df5-42e1-8ef1-186264f4906a",
+      "current": "Astrobiology",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "6fb82ef1-f8d7-49b8-afd8-aa5b22a90dbd",
+      "current": "Astrobiology",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "a1cf9c47-2f26-4168-bdbe-1c7b59ac628c",
+      "current": "Astrobiology",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "680dab20-3a78-4bdc-8e87-ce80a4b2af71",
+      "current": "Astrobiology",
+      "suggested": "Astronomy"
+    },
+    {
+      "id": "b6a792f6-9752-4ce0-8a0f-59deccd1ddb0",
+      "action": "remove",
+      "current": "AncientTexts"
+    },
+    {
+      "id": "3913733d-0390-47ad-9338-32b06291d02b",
+      "action": "remove",
+      "current": "ManuscriptHistory"
+    },
+    {
+      "id": "b54b240b-6142-42e6-affc-6380bb0acd89",
+      "action": "remove",
+      "current": "ManuscriptHistory"
+    },
+    {
+      "id": "7760f242-c317-4b5a-ac3b-1da00d01fecc",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "28935bd3-d283-486d-8560-fd197c279953",
+      "action": "remove",
+      "current": "Misattribution"
+    },
+    {
+      "id": "ecc98e7f-86f4-44aa-b705-1bd907a366b2",
+      "action": "remove",
+      "current": "AncientReception"
+    },
+    {
+      "id": "56595ee1-7995-4500-84e9-5219f026775a",
+      "action": "remove",
+      "current": "AncientPoetry"
+    },
+    {
+      "id": "25ca641f-3eb7-43c3-beb9-5905aeb30170",
+      "action": "remove",
+      "current": "CulturalHistory"
+    },
+    {
+      "id": "3c88b2f0-b09c-4e84-b92a-14bd76e2d744",
+      "action": "remove",
+      "current": "ManuscriptCulture"
+    },
+    {
+      "id": "ca84c2c1-e869-4d94-a9a3-4b527f9df0dc",
+      "action": "remove",
+      "current": "ManuscriptCulture"
+    },
+    {
+      "id": "3e0d0736-7946-4643-8dd0-912efb7e06e7",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "8cb24c4a-84d8-4db3-b442-8e61dba91be6",
+      "action": "remove",
+      "current": "NovelHistory"
+    },
+    {
+      "id": "7e553378-8f95-4ed3-b5f8-999b4e7d5506",
+      "action": "remove",
+      "current": "ReceptionHistory"
+    },
+    {
+      "id": "764e4e93-1377-4bec-be87-1d295420f489",
+      "action": "remove",
+      "current": "Folklore"
+    },
+    {
+      "id": "cc6ac9df-1159-4cb3-9b89-a76a4e9522bb",
+      "action": "remove",
+      "current": "Folklore"
+    },
+    {
+      "id": "e5d45750-3e8d-4838-b079-5208ccd2cf8a",
+      "action": "remove",
+      "current": "GenreHistory"
+    },
+    {
+      "id": "889bff38-55c3-4236-a97d-c0e042ac78ad",
+      "action": "remove",
+      "current": "GenreHistory"
+    },
+    {
+      "id": "6fcaaac8-dac1-467e-9278-a205ecd35f48",
+      "action": "remove",
+      "current": "NovelHistory"
+    },
+    {
+      "id": "ab8666f2-7550-4e66-b8da-a0f788e2bc44",
+      "action": "remove",
+      "current": "CulturalHistory"
+    },
+    {
+      "id": "5a81b078-44bf-441f-9079-db00a514b131",
+      "action": "remove",
+      "current": "LanguageHistory"
+    },
+    {
+      "id": "d9c9bb49-8a3d-4a3a-98c8-9bf71f6fafe2",
+      "action": "remove",
+      "current": "LanguageHistory"
+    },
+    {
+      "id": "ce49094e-6253-40d5-a1a3-ebc6839abc43",
+      "action": "remove",
+      "current": "Lexicography"
+    },
+    {
+      "id": "86611d7c-91f3-420e-93d6-5efcaa947e15",
+      "action": "remove",
+      "current": "ReceptionHistory"
+    },
+    {
+      "id": "736cf974-21bc-4f1a-9535-decea0ae9667",
+      "action": "remove",
+      "current": "Etymology"
+    },
+    {
+      "id": "0d91705c-0d04-43de-b3c7-145f04320396",
+      "action": "remove",
+      "current": "Etymology"
+    },
+    {
+      "id": "14c1ae76-8447-41b0-8a46-12cf8e44a4e3",
+      "current": "NarrativeTraditions",
+      "suggested": "NarrativeForms"
+    },
+    {
+      "id": "3760c55f-5790-46fd-b94b-ba81896f4648",
+      "action": "remove",
+      "current": "MythCycles"
+    },
+    {
+      "id": "43a93113-4462-4494-b06d-e1312570aa5f",
+      "action": "remove",
+      "current": "EpicPoetry"
+    },
+    {
+      "id": "ab0de8f2-f18c-43f9-80e2-b9df7ae9a5c2",
+      "action": "remove",
+      "current": "Allegory"
+    },
+    {
+      "id": "ce16f7bb-4df9-4cc8-a91b-6c73a35b5232",
+      "current": "NarrativeStructure",
+      "suggested": "NarrativeForms"
+    },
+    {
+      "id": "c981801d-8ee7-42df-b602-c822ddfc6c5f",
+      "action": "remove",
+      "current": "FrameNarratives"
+    },
+    {
+      "id": "f1668cf4-5e90-40cc-994e-086662da1eeb",
+      "action": "remove",
+      "current": "Poetics"
+    },
+    {
+      "id": "c3907b17-4d48-4a51-933b-1ac593a71048",
+      "action": "remove",
+      "current": "UndergroundPublishing"
+    },
+    {
+      "id": "e32de17a-206f-4082-b3be-272915954fce",
+      "action": "remove",
+      "current": "Modernism"
+    },
+    {
+      "id": "20a1b56f-75ab-4cec-9f48-da226f321d7a",
+      "action": "remove",
+      "current": "Intertextuality"
+    },
+    {
+      "id": "6ebf839c-78bd-4898-982f-1340947b2f99",
+      "action": "remove",
+      "current": "Modernism"
+    },
+    {
+      "id": "69f534cb-ded9-485e-93f0-5e0b42f1bb31",
+      "current": "NarrativeCraft",
+      "suggested": "NarrativeForms"
+    },
+    {
+      "id": "903afeb8-49e0-497a-b439-5d6a327a14f8",
+      "current": "LiteraryHistory",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "5b577120-c91a-4b24-9c0b-a20f748e3eb1",
+      "action": "remove",
+      "current": "Etymology"
+    },
+    {
+      "id": "1c85d597-d1af-4e36-94e0-f139e39cedc5",
+      "action": "remove",
+      "current": "GenreTheory"
+    },
+    {
+      "id": "5cda6950-424f-44f7-933f-32174898160c",
+      "action": "remove",
+      "current": "CrimeFiction"
+    },
+    {
+      "id": "594482b6-691e-4670-8310-2b5bd7cb847d",
+      "action": "remove",
+      "current": "Poetics"
+    },
+    {
+      "id": "143f5ecc-feeb-42db-bfae-ffa03830e050",
+      "action": "remove",
+      "current": "Poetics"
+    },
+    {
+      "id": "3f5ab472-755c-4353-9956-7a4321aa6f0a",
+      "action": "remove",
+      "current": "Poetics"
+    },
+    {
+      "id": "23521af1-86f0-475e-a152-e7d5fa3b8fcc",
+      "action": "remove",
+      "current": "ClassicNovels"
+    },
+    {
+      "id": "1ce1a5e0-de16-4ac3-92dd-d060e3014be5",
+      "current": "LiteraryHistory",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "3d316080-d4ed-4d74-8fae-07ba71a6b00d",
+      "current": "PoetryTraditions",
+      "suggested": "Poetry"
+    },
+    {
+      "id": "5824436d-5860-4e2d-82cf-b20c69ef1a98",
+      "current": "TextualTransmission",
+      "suggested": "TextualHistory"
+    },
+    {
+      "id": "31a16f72-a00c-4774-b2a2-2c09d32fee2f",
+      "current": "LiteraryEconomics",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "2e75e211-48c9-4b1a-a9ea-ac9193165344",
+      "action": "remove",
+      "current": "Folklore"
+    },
+    {
+      "id": "a26a3489-92d8-4e7d-aa8a-86c90db01fa1",
+      "action": "remove",
+      "current": "Folklore"
+    },
+    {
+      "id": "26d20719-f37f-4356-9e21-ceb4cd9a34a7",
+      "action": "remove",
+      "current": "Materials"
+    },
+    {
+      "id": "dd400fdf-e94f-47be-aafd-f201611fc66b",
+      "current": "NonfictionHistory",
+      "suggested": "Nonfiction"
+    },
+    {
+      "id": "83db6c45-574b-4a48-9239-96d7f4749b75",
+      "action": "remove",
+      "current": "TravelLiterature"
+    },
+    {
+      "id": "6f7390ef-5881-4350-8682-4120bcf0c105",
+      "action": "remove",
+      "current": "GenreHistory"
+    },
+    {
+      "id": "bf32cb2b-ba92-41a9-9933-d16dc457fc82",
+      "action": "remove",
+      "current": "ScienceFiction"
+    },
+    {
+      "id": "49042bc3-b36f-4297-9f7e-be2662b3a254",
+      "action": "remove",
+      "current": "ScienceFiction"
+    },
+    {
+      "id": "19036630-4d7f-4701-8ce3-2d732ed1d632",
+      "action": "remove",
+      "current": "Etymology"
+    },
+    {
+      "id": "ddc30635-988f-444e-88cf-2e8ebcdf7108",
+      "action": "remove",
+      "current": "Neologisms"
+    },
+    {
+      "id": "2099f930-832b-42da-8431-1fce5f567ef4",
+      "action": "remove",
+      "current": "DystopianFiction"
+    },
+    {
+      "id": "807751cc-b332-4394-b2bd-8aa647c6a995",
+      "current": "LiteraryThemes",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "89f404cc-da75-458e-a189-9ceb07e394fa",
+      "action": "remove",
+      "current": "LegalHistory"
+    },
+    {
+      "id": "828ab999-0c8f-4718-9fee-97f39f7d1301",
+      "action": "remove",
+      "current": "ExperimentalWriting"
+    },
+    {
+      "id": "8390a5b3-61db-4ed8-a96b-373a46c1fb10",
+      "action": "remove",
+      "current": "ExperimentalWriting"
+    },
+    {
+      "id": "5ae90f3d-af3d-4d79-b300-378fe7a67dab",
+      "action": "remove",
+      "current": "Poetics"
+    },
+    {
+      "id": "7a3ffb0a-8459-41a4-88ea-99bae5ff9cb3",
+      "action": "remove",
+      "current": "ReceptionHistory"
+    },
+    {
+      "id": "8abeeb52-d5f1-42c9-8931-d02f0d579aa1",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "5aa822e4-4dfc-4f7d-921f-e4a76e39c6c1",
+      "action": "remove",
+      "current": "GenreHistory"
+    },
+    {
+      "id": "7b2bacca-fa5c-4046-89e8-3539bdad6a92",
+      "action": "remove",
+      "current": "GenreHistory"
+    },
+    {
+      "id": "df47b6ea-a2aa-4ad8-9549-89db7a71145f",
+      "current": "NarrativeTheory",
+      "suggested": "NarrativeForms"
+    },
+    {
+      "id": "69b0d712-7bbe-43b5-9266-2d4596a6687a",
+      "action": "remove",
+      "current": "LifeWriting"
+    },
+    {
+      "id": "a9ab5e01-e38a-40b7-a3f4-8d1fd2effdfb",
+      "action": "remove",
+      "current": "LifeWriting"
+    },
+    {
+      "id": "64be646e-781a-45a8-8f11-6c3a3ff61c4b",
+      "action": "remove",
+      "current": "EditorialHistory"
+    },
+    {
+      "id": "e3abafb9-cd8b-4e25-b4cf-be49c838dfcf",
+      "action": "remove",
+      "current": "Biography"
+    },
+    {
+      "id": "2c940e69-a0ec-44ec-8c43-bb72168a55a5",
+      "action": "remove",
+      "current": "Biography"
+    },
+    {
+      "id": "d251c312-04f3-454b-ba38-f11db5e139f3",
+      "action": "remove",
+      "current": "Hagiography"
+    },
+    {
+      "id": "92493892-aa50-495e-8561-205b4b7957d1",
+      "action": "remove",
+      "current": "Memoir"
+    },
+    {
+      "id": "a26872a6-3cc5-4fc7-8d0f-5a2c51b0f073",
+      "action": "remove",
+      "current": "AncientPoetry"
+    },
+    {
+      "id": "f786675f-8f64-498c-b3ee-a9dac38b7444",
+      "action": "remove",
+      "current": "WritingHistory"
+    },
+    {
+      "id": "5f6d78c5-14de-42d8-aaa3-95481fd85a7a",
+      "action": "remove",
+      "current": "WritingHistory"
+    },
+    {
+      "id": "3ca57d78-dff9-4335-9dc3-98594117b3ce",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "8e118de0-4983-485e-8449-5d28b0e99cfa",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "042104aa-a467-4fbe-9e94-69b2d93f9b02",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "90cd7e94-d41e-45de-ae4c-1e1a1217eb8b",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "fe83800b-ec17-42f7-8168-8188ec2e4acf",
+      "action": "remove",
+      "current": "EditorialHistory"
+    },
+    {
+      "id": "fa292e89-723c-4622-9564-a14f8bb5460b",
+      "current": "TranslationStudies",
+      "suggested": "TranslationHistory"
+    },
+    {
+      "id": "18596404-355c-43de-a2d7-cb5e50240269",
+      "current": "TranslationStudies",
+      "suggested": "TranslationHistory"
+    },
+    {
+      "id": "6404c607-3486-40df-a5cf-68dfdfb99450",
+      "action": "remove",
+      "current": "QuotationHistory"
+    },
+    {
+      "id": "3aba4b56-5be2-4e43-9e94-da12f24f5c1f",
+      "action": "remove",
+      "current": "Misquotation"
+    },
+    {
+      "id": "5a94ef78-e4d9-4165-8053-afb5387f7ae5",
+      "action": "remove",
+      "current": "Misquotation"
+    },
+    {
+      "id": "8409f276-2558-4e10-bf54-c649bbb009c7",
+      "action": "remove",
+      "current": "Misattribution"
+    },
+    {
+      "id": "6f9fa166-be08-431a-af42-c9dbcabfd37b",
+      "current": "LiteraryForgery",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "324aabe0-331f-4bcd-8149-6ae3364c04e4",
+      "action": "remove",
+      "current": "NationBuilding"
+    },
+    {
+      "id": "4fae84fd-0288-427e-9139-e7094df1783f",
+      "action": "remove",
+      "current": "NationBuilding"
+    },
+    {
+      "id": "bcdd26a0-d14b-49be-81cf-d532a87d5a04",
+      "action": "remove",
+      "current": "LanguagePolitics"
+    },
+    {
+      "id": "dae00889-15d3-4ff6-b2e7-916d3b4da0d8",
+      "action": "remove",
+      "current": "LanguageHistory"
+    },
+    {
+      "id": "29f65828-5b30-4977-8e41-27f626cb1a0c",
+      "action": "remove",
+      "current": "Rhetoric"
+    },
+    {
+      "id": "848d7941-9da7-4c3a-b11d-56a6fd98f1e8",
+      "action": "remove",
+      "current": "PoeticDialogue"
+    },
+    {
+      "id": "0d3b64b9-96d9-47aa-a856-b36682d71123",
+      "action": "remove",
+      "current": "Poetics"
+    },
+    {
+      "id": "7a550a06-9ad9-4a6a-bb54-e80421ef5641",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "2904dad0-8d13-4e47-b516-2d552f45ea41",
+      "action": "remove",
+      "current": "GenreHistory"
+    },
+    {
+      "id": "99ed7952-3067-40d8-80d1-f9459841e535",
+      "current": "LiteraryMathematics",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "effb7aa3-1036-47f2-b446-90c47e00b48d",
+      "action": "remove",
+      "current": "Linguistics"
+    },
+    {
+      "id": "e505c3a7-4990-471e-8911-48bad272675b",
+      "action": "remove",
+      "current": "ChildrenLiterature"
+    },
+    {
+      "id": "8ee0a1d2-5c48-4ad7-b87f-ccb1164f5041",
+      "action": "remove",
+      "current": "EditorialProcess"
+    },
+    {
+      "id": "5db198fb-29bf-4777-a2d3-06534e774e44",
+      "current": "LiteraryInstitutions",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "5f0d52d3-a30f-4624-b9da-2639af03739e",
+      "current": "LiteraryInstitutions",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "c18f9957-3b92-4918-aa6d-54ee945b42cc",
+      "current": "LiteraryMovements",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "1064f91a-ae38-4bbf-828d-254a78568b8e",
+      "action": "remove",
+      "current": "Surrealism"
+    },
+    {
+      "id": "33f9ab34-d23f-4f02-94d9-4e0a0828327a",
+      "action": "remove",
+      "current": "AvantGarde"
+    },
+    {
+      "id": "3eaebb35-3f0f-4089-8315-f051d549d8de",
+      "action": "remove",
+      "current": "Postmodernism"
+    },
+    {
+      "id": "1afa0a0e-3090-43e5-92f0-78c5a367d5a4",
+      "action": "remove",
+      "current": "Postmodernism"
+    },
+    {
+      "id": "569b311d-f81f-40a8-bd73-a3082bf266d8",
+      "current": "LiteraryMovements",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "7f0d0387-e4a2-4e4d-b21c-fc3f4b431ba8",
+      "action": "remove",
+      "current": "PoliticalFiction"
+    },
+    {
+      "id": "25a46194-5c5e-4a93-be21-9e586c2deecc",
+      "action": "remove",
+      "current": "CulturalMemes"
+    },
+    {
+      "id": "96472904-d99e-4977-bbb0-6af87a01c435",
+      "action": "remove",
+      "current": "AncientPoetry"
+    },
+    {
+      "id": "108b3b7d-2d5e-4a30-8023-d5f45d22c38f",
+      "action": "remove",
+      "current": "ManuscriptCulture"
+    },
+    {
+      "id": "a3978573-ba06-4145-9fef-2241cfcd979e",
+      "action": "remove",
+      "current": "ManuscriptCulture"
+    },
+    {
+      "id": "4ee474ee-3c16-424f-b338-fcd1919ac5c2",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "80ee897a-8f95-4b7a-a0b0-a17185d30a72",
+      "action": "remove",
+      "current": "ReaderBehavior"
+    },
+    {
+      "id": "be974366-d317-4e06-9f65-6ab44e2a5001",
+      "current": "NarrativeStructure",
+      "suggested": "NarrativeForms"
+    },
+    {
+      "id": "25689724-2de7-4eb7-90c0-ae0da86e5043",
+      "action": "remove",
+      "current": "FrameNarratives"
+    },
+    {
+      "id": "0a1a3a8c-54c1-404f-aeb5-7203a6974bc4",
+      "current": "LiteraryThemes",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "68e5c7fa-0e62-4039-ad1d-bbde1e96e58b",
+      "action": "remove",
+      "current": "EpicPoetry"
+    },
+    {
+      "id": "a38486b5-82d6-4444-be96-9e2389ba7d7f",
+      "current": "NetworkingHistory",
+      "suggested": "Networking"
+    },
+    {
+      "id": "aafd08b2-058d-4567-b03f-fc0a4fef3af9",
+      "action": "remove",
+      "current": "ReceptionHistory"
+    },
+    {
+      "id": "11fcc131-cdc2-4c08-8ffa-e1b06c9cd8ca",
+      "action": "remove",
+      "current": "Satire"
+    },
+    {
+      "id": "af1614b3-d4f1-4f18-978a-f56ab4d6351c",
+      "action": "remove",
+      "current": "Satire"
+    },
+    {
+      "id": "79dbf3d2-c371-43f4-a6cc-1a51ab088192",
+      "action": "remove",
+      "current": "Satire"
+    },
+    {
+      "id": "e9b55f47-406c-4bba-bfa1-f94ca317bc36",
+      "action": "remove",
+      "current": "ExperimentalPoetry"
+    },
+    {
+      "id": "b21b3bfe-b5bf-42b5-9c76-ca66ea7f457b",
+      "action": "remove",
+      "current": "ExperimentalPoetry"
+    },
+    {
+      "id": "f6619106-ffb2-4965-b632-6df4dcd9d6c4",
+      "action": "remove",
+      "current": "ExperimentalWriting"
+    },
+    {
+      "id": "496b3340-52fc-42c8-a7ad-7fc5f935164c",
+      "action": "remove",
+      "current": "ExperimentalFiction"
+    },
+    {
+      "id": "08c2dff2-bd3b-4a05-ae65-ed90461cd99d",
+      "current": "NarrativeHistory",
+      "suggested": "NarrativeForms"
+    },
+    {
+      "id": "b21ea5b2-9ff1-418c-a0d3-94181bae8e15",
+      "current": "ReadingTechnology",
+      "suggested": "ReadingCulture"
+    },
+    {
+      "id": "56286586-ec67-460f-b25d-c655efe286a4",
+      "current": "TranslationIndustry",
+      "suggested": "TranslationHistory"
+    },
+    {
+      "id": "13d68878-c380-40fc-a601-d1e1817bf7ad",
+      "current": "PublishingLaw",
+      "suggested": "PublishingHistory"
+    },
+    {
+      "id": "e9476926-31d4-41c5-a303-59e114adbf91",
+      "action": "remove",
+      "current": "AdaptationStudies"
+    },
+    {
+      "id": "e5260a50-72a6-4f25-bf58-fc90db072b50",
+      "action": "remove",
+      "current": "AdaptationStudies"
+    },
+    {
+      "id": "515185a5-7951-43db-8f96-2e0363f066c1",
+      "current": "LiteraryInstitutions",
+      "suggested": "LiteraryTheory"
+    },
+    {
+      "id": "31b87f19-5199-4211-931f-c3083ab758b5",
+      "action": "remove",
+      "current": "EducationHistory"
+    },
+    {
+      "id": "acf714ce-a56c-446a-b925-f23e02b5c9ec",
+      "action": "remove",
+      "current": "EducationHistory"
+    },
+    {
+      "id": "dc8c72c0-7467-418f-a6f8-9dbf7a5a28f3",
+      "action": "remove",
+      "current": "Preservation"
+    },
+    {
+      "id": "b62b9325-54ab-46bf-8e32-85d3c32d1d59",
+      "action": "remove",
+      "current": "Preservation"
+    },
+    {
+      "id": "ab3b03d0-2fbe-44d6-9a1d-e685d05ca986",
+      "action": "remove",
+      "current": "Preservation"
+    },
+    {
+      "id": "4f75040f-4fd9-4527-911a-65583003eb5c",
+      "action": "remove",
+      "current": "BookHistory"
+    },
+    {
+      "id": "0ef3a1f2-396c-4b27-847b-4dc07fbd5eb4",
+      "action": "remove",
+      "current": "ComputingHistory"
+    },
+    {
+      "id": "42fb1393-767f-4ccc-9255-1cd7fef0747b",
+      "action": "remove",
+      "current": "Communications"
+    },
+    {
+      "id": "1a6bea18-717d-4f42-874c-bc81fa561372",
+      "action": "remove",
+      "current": "HumanComputerInteraction"
+    },
+    {
+      "id": "80dac1ab-6795-4e74-b395-7c6367a2dba5",
+      "action": "remove",
+      "current": "Interfaces"
+    },
+    {
+      "id": "63d46a2b-7217-4c71-8f18-72221c13443c",
+      "action": "remove",
+      "current": "Interfaces"
+    },
+    {
+      "id": "7bc28c83-922d-4747-8e48-a7a7d90f2f0c",
+      "current": "HardwareHistory",
+      "suggested": "Hardware"
+    },
+    {
+      "id": "967c98bf-4289-4d4f-9099-eba764a64a55",
+      "action": "remove",
+      "current": "InterfaceDesign"
+    },
+    {
+      "id": "3150188a-f60c-4e30-964a-4d6f0609b518",
+      "action": "remove",
+      "current": "InterfaceDesign"
+    },
+    {
+      "id": "9533d2ed-07ce-4f3d-b784-466ae1070ad3",
+      "action": "remove",
+      "current": "MobileComputing"
+    },
+    {
+      "id": "287d1bde-d4f9-4428-8a72-1b9ea65068f9",
+      "action": "remove",
+      "current": "EnergyStorage"
+    },
+    {
+      "id": "32d0104f-ef97-4b79-b29d-0d0fecd1c74e",
+      "action": "remove",
+      "current": "Sensors"
+    },
+    {
+      "id": "af96cc5c-077c-4f98-b1ec-ec97c1e55ee0",
+      "action": "remove",
+      "current": "Sensors"
+    },
+    {
+      "id": "bfa14513-4c1c-4e93-956a-3ffe86069f18",
+      "action": "remove",
+      "current": "Navigation"
+    },
+    {
+      "id": "6b323fa3-7bdc-4756-ae3d-71aa8f07aff5",
+      "action": "remove",
+      "current": "Timekeeping"
+    },
+    {
+      "id": "e4ba9e57-2857-4daa-82c3-2e7db0d0c88d",
+      "current": "NetworkingHistory",
+      "suggested": "Networking"
+    },
+    {
+      "id": "b807caa5-4ee8-4e89-8c04-a0bd0c973fd3",
+      "action": "remove",
+      "current": "InterfaceHistory"
+    },
+    {
+      "id": "6028d198-d5c5-43a2-b47f-449ccf27683c",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "ee1a391e-357e-4299-8afd-204e8dbee28a",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "de777277-2ad9-4659-a47e-47e3c75b1e78",
+      "action": "remove",
+      "current": "CybersecurityHistory"
+    },
+    {
+      "id": "b8887d5a-3621-47e2-9731-051cd105563f",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "6d829678-652e-4c80-b426-4b49fcdb84bf",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "39b01ac4-8124-41d6-b179-628fbe1881ba",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "e5a9a41f-9200-45a0-9d5d-5a046092af7c",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "a723a8bf-425f-4982-8373-4d2d96e18829",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "73a09ba6-91fa-4c1b-90ad-ac4721a71302",
+      "action": "remove",
+      "current": "Cryptography"
+    },
+    {
+      "id": "ed189c12-334c-4aca-9d96-105eace01455",
+      "action": "remove",
+      "current": "Cryptography"
+    },
+    {
+      "id": "d2166043-68ad-4652-9f82-9e47562c3ec3",
+      "action": "remove",
+      "current": "Cryptography"
+    },
+    {
+      "id": "27205615-5317-4cd8-aa7d-4e9195e17da4",
+      "action": "remove",
+      "current": "QuantumComputing"
+    },
+    {
+      "id": "6e292369-713a-4b6b-872f-8ace0862737a",
+      "action": "remove",
+      "current": "Cryptography"
+    },
+    {
+      "id": "a6b162fe-caff-431f-9af0-d135a08cb307",
+      "action": "remove",
+      "current": "WirelessHistory"
+    },
+    {
+      "id": "a11d99bc-20b8-44eb-ba20-ee9cfa3ec4c9",
+      "action": "remove",
+      "current": "WirelessNetworking"
+    },
+    {
+      "id": "b64217ff-86e2-485e-aa67-141daa2dbf69",
+      "action": "remove",
+      "current": "ConsumerTech"
+    },
+    {
+      "id": "0dbe48fa-b936-478b-82e5-bc3ab3ee478b",
+      "action": "remove",
+      "current": "MilitaryTechTransfer"
+    },
+    {
+      "id": "a0369897-a1db-464d-8295-02cb424674c2",
+      "action": "remove",
+      "current": "InternetHistory"
+    },
+    {
+      "id": "928c595f-097f-466a-a4e4-d04f2d533ab9",
+      "action": "remove",
+      "current": "InternetHistory"
+    },
+    {
+      "id": "bfeb6202-b15f-4e64-9ca7-da07ebd55c6e",
+      "action": "remove",
+      "current": "SecurityEconomics"
+    },
+    {
+      "id": "45b7333d-1502-4e25-afc6-f81b825d27b4",
+      "action": "remove",
+      "current": "ComputingHistory"
+    },
+    {
+      "id": "5765e93a-e501-44fe-a2c8-b8690da53815",
+      "action": "remove",
+      "current": "Infrastructure"
+    },
+    {
+      "id": "35d49229-3b43-4816-ae0c-b1f094e77f05",
+      "current": "NetworkingSecurity",
+      "suggested": "Networking"
+    },
+    {
+      "id": "43e86b75-a49f-4df2-815a-6ca9296b7093",
+      "action": "remove",
+      "current": "Infrastructure"
+    },
+    {
+      "id": "9947e39d-5cff-4d04-b995-b6698f4dc3ad",
+      "action": "remove",
+      "current": "InfrastructureHistory"
+    },
+    {
+      "id": "8632a936-9e4f-4faa-9337-99f394e68f2e",
+      "action": "remove",
+      "current": "CommunicationsHistory"
+    },
+    {
+      "id": "0970def1-2ca8-4688-ba30-ba0f2b195bc4",
+      "action": "remove",
+      "current": "Telecommunications"
+    },
+    {
+      "id": "b739f50f-9a70-4f17-b5d4-a1c52423c3ce",
+      "action": "remove",
+      "current": "Telecommunications"
+    },
+    {
+      "id": "b6f34c39-884d-4ccc-8fac-e41fffca724f",
+      "action": "remove",
+      "current": "Imaging"
+    },
+    {
+      "id": "3aa5df7e-f444-424c-8c43-183b241d0236",
+      "action": "remove",
+      "current": "DataCompression"
+    },
+    {
+      "id": "be2d8feb-737b-4ce3-97b8-c317066cbc7a",
+      "action": "remove",
+      "current": "AudioTech"
+    },
+    {
+      "id": "81c0b077-e69b-4db0-8faa-8580f7d60b5b",
+      "action": "remove",
+      "current": "MediaStreaming"
+    },
+    {
+      "id": "1019440e-9eee-4398-84cb-80b269022a61",
+      "current": "NetworkingPhysics",
+      "suggested": "Networking"
+    },
+    {
+      "id": "1c805713-7a01-4ee2-b2b0-d11229e2ff4f",
+      "action": "remove",
+      "current": "FinancialTech"
+    },
+    {
+      "id": "64b9064c-cb13-4259-853c-bd42da231659",
+      "action": "remove",
+      "current": "DataCenters"
+    },
+    {
+      "id": "2306f965-8286-419e-a391-4cb9708927fa",
+      "action": "remove",
+      "current": "Infrastructure"
+    },
+    {
+      "id": "9109cbdb-6da5-4be2-b43e-234204c9b221",
+      "action": "remove",
+      "current": "DataCenters"
+    },
+    {
+      "id": "151447b0-92c8-467c-91dc-24591bf73e31",
+      "action": "remove",
+      "current": "ComputingArchitecture"
+    },
+    {
+      "id": "8172c243-60f3-43d4-880a-309de2eae5b2",
+      "action": "remove",
+      "current": "ComputingArchitecture"
+    },
+    {
+      "id": "a8061731-3a0b-4c90-9036-65b52690c324",
+      "action": "remove",
+      "current": "ComputingArchitecture"
+    },
+    {
+      "id": "4b2a72b1-50b6-47a0-9e17-9a6ebfbbbe3b",
+      "action": "remove",
+      "current": "ComputingArchitecture"
+    },
+    {
+      "id": "fb14d194-fd9d-4458-8439-7cdf965c4693",
+      "action": "remove",
+      "current": "ComputingArchitecture"
+    },
+    {
+      "id": "70604b01-8d0a-45c4-9cdf-765e15a5399f",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "d4c980f1-d083-442c-8fa1-877f26c75ea5",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "37c3f2fc-ff86-48bc-a61e-cfab27b1c1b1",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "91e2cd3a-cea2-441b-8c52-1c175f225e1a",
+      "action": "remove",
+      "current": "SecurityBehavior"
+    },
+    {
+      "id": "9a19b2ca-fc3b-47b8-bf80-4b867b7b86eb",
+      "action": "remove",
+      "current": "CybersecurityHistory"
+    },
+    {
+      "id": "45915cfb-1fc1-4ded-9d5d-ceaac94e45b1",
+      "action": "remove",
+      "current": "ComputingHistory"
+    },
+    {
+      "id": "a40cd98d-9fde-42e4-b817-102ce71f7402",
+      "action": "remove",
+      "current": "AutomationHistory"
+    },
+    {
+      "id": "03f13f46-f672-4240-a6cf-33775071ba1d",
+      "action": "remove",
+      "current": "DataProcessing"
+    },
+    {
+      "id": "48114cf5-44db-49b7-ab49-c49f4157d613",
+      "action": "remove",
+      "current": "ComputingHistory"
+    },
+    {
+      "id": "9fbf7366-6d93-410b-b0be-08b7e088df85",
+      "action": "remove",
+      "current": "ComputingHistory"
+    },
+    {
+      "id": "593732bd-6fa6-44aa-96b1-5a7a35104047",
+      "action": "remove",
+      "current": "Encoding"
+    },
+    {
+      "id": "23faf483-4034-469b-a83d-c5b66084a84e",
+      "action": "remove",
+      "current": "Encoding"
+    },
+    {
+      "id": "e6cb679b-8285-4a11-a10d-ed291fa3849d",
+      "action": "remove",
+      "current": "DigitalCommunication"
+    },
+    {
+      "id": "04bfb708-8a8f-4cea-8e4c-a2b5f0f10487",
+      "action": "remove",
+      "current": "AudioTech"
+    },
+    {
+      "id": "4cad8bfe-b00f-4118-9f7d-fe86954b6e11",
+      "action": "remove",
+      "current": "Standards"
+    },
+    {
+      "id": "be6d9368-625a-4c7d-8977-bae1b7add18f",
+      "action": "remove",
+      "current": "WirelessNetworking"
+    },
+    {
+      "id": "301ce45a-6ace-4fcf-8df4-85050b9b741f",
+      "action": "remove",
+      "current": "TelecommunicationsPolicy"
+    },
+    {
+      "id": "93ccbbb2-0e51-408f-8ef6-6a5b11f1185b",
+      "action": "remove",
+      "current": "MobileNetworks"
+    },
+    {
+      "id": "7e22ddbf-235e-41cb-839b-139d6a866cab",
+      "action": "remove",
+      "current": "MobileNetworks"
+    },
+    {
+      "id": "2cc8e05b-170e-4b16-8b9c-7f8189cc4fc8",
+      "action": "remove",
+      "current": "MobileNetworks"
+    },
+    {
+      "id": "a883feef-0713-48dc-940b-6ea485070c0b",
+      "action": "remove",
+      "current": "Sensors"
+    },
+    {
+      "id": "b338ee06-e8aa-4003-9cad-29ebdd2f8633",
+      "action": "remove",
+      "current": "PrivacyTech"
+    },
+    {
+      "id": "b3bffaea-afd4-4a9b-8fdd-c839fa298a9a",
+      "action": "remove",
+      "current": "Cybersecurity"
+    },
+    {
+      "id": "1e5341fc-b61d-4e72-8eae-0a5ff2e6c8d1",
+      "action": "remove",
+      "current": "Biometrics"
+    },
+    {
+      "id": "cea31c76-cf34-429c-a4cd-db6c20f7bf7f",
+      "action": "remove",
+      "current": "Algorithms"
+    },
+    {
+      "id": "34ffc43a-c2b8-489d-bf87-17db4c679a25",
+      "action": "remove",
+      "current": "ProductEngineering"
+    },
+    {
+      "id": "468986cb-025d-4c87-bb2d-9fdf18c48cb4",
+      "action": "remove",
+      "current": "UXDesign"
+    },
+    {
+      "id": "6c7af42b-6ba4-4217-ba28-e0c2bc9b6529",
+      "action": "remove",
+      "current": "Privacy"
+    },
+    {
+      "id": "67e430be-faaa-4a9e-8264-676a0d53279d",
+      "action": "remove",
+      "current": "Privacy"
+    },
+    {
+      "id": "09534d07-17ad-4331-b695-12f2b9097191",
+      "action": "remove",
+      "current": "Privacy"
+    },
+    {
+      "id": "9ebc04aa-ccd7-463f-a7af-5188eeb19daf",
+      "action": "remove",
+      "current": "Privacy"
+    },
+    {
+      "id": "74f98a76-3af7-4aca-b0c8-624746b9d324",
+      "action": "remove",
+      "current": "Cryptography"
+    },
+    {
+      "id": "5399542d-6605-4b81-aec2-e68818622966",
+      "action": "remove",
+      "current": "Privacy"
+    },
+    {
+      "id": "a44ca764-8026-46c2-bdc3-4eb34da9c6b8",
+      "action": "remove",
+      "current": "Algorithms"
+    },
+    {
+      "id": "acc92bbe-0ced-4338-9760-656374f89ad1",
+      "action": "remove",
+      "current": "Automation"
+    },
+    {
+      "id": "f14048a7-4660-4b8c-a2a8-0206d869c9d4",
+      "action": "remove",
+      "current": "RetailTech"
+    },
+    {
+      "id": "ee9a8136-93b2-4d61-a053-d3b0493cb53f",
+      "action": "remove",
+      "current": "RetailTech"
+    },
+    {
+      "id": "fc05b6f9-2f77-4510-87e6-9275d34d4dc8",
+      "action": "remove",
+      "current": "IdentificationTech"
+    },
+    {
+      "id": "0cfa99aa-ce78-428b-9af5-72628bdf200b",
+      "action": "remove",
+      "current": "PaymentsTech"
+    },
+    {
+      "id": "8f9f211d-4fd7-449f-b753-0db6197e6da9",
+      "action": "remove",
+      "current": "SecurityEconomics"
+    },
+    {
+      "id": "d1a6faae-857b-4e08-a93c-d144b28e823f",
+      "action": "remove",
+      "current": "PaymentsTech"
+    },
+    {
+      "id": "6a8d369c-320e-452c-91a3-a755415bcb3a",
+      "current": "SoftwareEngineering",
+      "suggested": "Software"
+    },
+    {
+      "id": "95a39b6f-f7a7-4ec7-bb6e-d893ff631914",
+      "action": "remove",
+      "current": "SurveillanceTech"
+    },
+    {
+      "id": "384bf918-34c9-4fbc-b581-c228a0a52473",
+      "action": "remove",
+      "current": "SecurityPolicy"
+    },
+    {
+      "id": "34ea7d46-794c-4cf7-b77b-a2de6385c243",
+      "action": "remove",
+      "current": "Privacy"
+    },
+    {
+      "id": "95738255-d406-4ae0-8b85-3cd4d204d5fc",
+      "action": "remove",
+      "current": "Privacy"
+    },
+    {
+      "id": "ad6bdacf-9c21-462f-9658-0955fc55ba76",
+      "action": "remove",
+      "current": "DigitalForensics"
+    },
+    {
+      "id": "baada7e7-69fe-4c63-8749-79adbf9e6fed",
+      "action": "remove",
+      "current": "Manufacturing"
+    },
+    {
+      "id": "9b129a74-1e9e-432c-890c-5e7493865015",
+      "action": "remove",
+      "current": "Manufacturing"
+    },
+    {
+      "id": "0e2f6a38-afef-4cda-9222-3e5daefa84df",
+      "action": "remove",
+      "current": "InnovationHistory"
+    },
+    {
+      "id": "b5d90076-6662-4ac6-937d-726996ea7fb3",
+      "action": "remove",
+      "current": "InnovationHistory"
+    },
+    {
+      "id": "552cb647-4a63-4b0b-bb52-b29c164a499e",
+      "action": "remove",
+      "current": "Semiconductors"
+    },
+    {
+      "id": "6331bdd3-5be0-4db6-b881-99d73c68ab6d",
+      "action": "remove",
+      "current": "Semiconductors"
+    },
+    {
+      "id": "c5e82610-23d9-4e19-b90c-366f3abb4aea",
+      "action": "remove",
+      "current": "ElectronicsHistory"
+    },
+    {
+      "id": "2a1a5916-0db7-4e79-bfcc-2af30847fa2a",
+      "action": "remove",
+      "current": "Electronics"
+    },
+    {
+      "id": "01b43f6a-80a6-4398-9074-a6a54501e028",
+      "action": "remove",
+      "current": "IndustryHistory"
+    },
+    {
+      "id": "91a33dba-6382-4a00-8fe7-86a9f57faf9a",
+      "action": "remove",
+      "current": "Semiconductors"
+    },
+    {
+      "id": "10d5c13b-99d3-442d-90c2-faadd2897df4",
+      "action": "remove",
+      "current": "Semiconductors"
+    },
+    {
+      "id": "961ed8a8-0baa-43bd-9436-6f898659aaa7",
+      "action": "remove",
+      "current": "Semiconductors"
+    },
+    {
+      "id": "19ce1a44-1343-47a5-89a3-3ae094b2224f",
+      "action": "remove",
+      "current": "Reliability"
+    },
+    {
+      "id": "6572553d-c2f9-415a-b262-e41d80663415",
+      "action": "remove",
+      "current": "Reliability"
+    },
+    {
+      "id": "5b265fbd-6b42-4eb6-bc09-e30880e94e15",
+      "action": "remove",
+      "current": "SpaceComputing"
+    },
+    {
+      "id": "14330828-a63c-487f-8a35-9b5b794585ad",
+      "action": "remove",
+      "current": "EngineeringFailures"
+    },
+    {
+      "id": "c0f99970-1a58-4b6d-afdf-ecb1b8ff0f10",
+      "action": "remove",
+      "current": "EngineeringFailures"
+    },
+    {
+      "id": "e3399649-3c5d-4369-badf-f612b1006665",
+      "action": "remove",
+      "current": "ReliabilityEngineering"
+    },
+    {
+      "id": "226ab99e-3f53-4ca1-96fc-24bc326c5c46",
+      "action": "remove",
+      "current": "ReliabilityEngineering"
+    },
+    {
+      "id": "6b8f0a8d-7c2e-4a19-ac3b-c8ec543ba579",
+      "current": "SoftwareEngineering",
+      "suggested": "Software"
+    },
+    {
+      "id": "eee45328-0718-4a7b-b20c-542f8b1259b1",
+      "current": "SoftwareEngineering",
+      "suggested": "Software"
+    },
+    {
+      "id": "b76ea834-2225-48e9-ac9e-4ba13df55b5f",
+      "current": "SoftwareEcosystems",
+      "suggested": "Software"
+    },
+    {
+      "id": "992a9da2-03bd-4020-8b9b-50d35c12ffb0",
+      "current": "SoftwareEcosystems",
+      "suggested": "Software"
+    },
+    {
+      "id": "a0a03242-bab7-4a87-a778-df085af19e61",
+      "current": "SoftwareSupplyChain",
+      "suggested": "Software"
+    },
+    {
+      "id": "418bc5c7-be45-4d57-82c0-caabf609a6b4",
+      "action": "remove",
+      "current": "Privacy"
+    },
+    {
+      "id": "91514ed7-7625-40ff-9877-63dcf5168859",
+      "action": "remove",
+      "current": "Privacy"
+    },
+    {
+      "id": "d04ab97c-6f8c-497d-bff7-79e2de6af7dd",
+      "action": "remove",
+      "current": "Privacy"
+    },
+    {
+      "id": "31362869-e969-4e01-b71f-1a6b9ffbcee4",
+      "action": "remove",
+      "current": "EarthScience"
+    },
+    {
+      "id": "5bfac643-8e53-43f6-a6e8-d80b32e73761",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "9d5e7a3c-de8d-4007-b604-1d5453c9a349",
+      "action": "remove",
+      "current": "ClimateScience"
+    },
+    {
+      "id": "45426cfd-d6a9-4364-ba83-d200389f1402",
+      "action": "remove",
+      "current": "EarthScience"
+    },
+    {
+      "id": "2c681ee5-e665-4b56-9e03-f0bc82d1d3c8",
+      "action": "remove",
+      "current": "Volcanology"
+    },
+    {
+      "id": "787c8539-fdbb-44ba-85e3-3410c7530e91",
+      "action": "remove",
+      "current": "Volcanology"
+    },
+    {
+      "id": "30d10585-d011-4a9c-89ae-3a42f91655f9",
+      "action": "remove",
+      "current": "Volcanology"
+    },
+    {
+      "id": "68815135-a6a1-448e-bcd9-4d175e32d90e",
+      "action": "remove",
+      "current": "Volcanology"
+    },
+    {
+      "id": "355120af-17eb-44f8-ae18-3119bc4f098f",
+      "action": "remove",
+      "current": "Glaciology"
+    },
+    {
+      "id": "9ea61da6-cdac-44c0-b54b-ff7cf683d170",
+      "action": "remove",
+      "current": "ClimateScience"
+    },
+    {
+      "id": "87b8ac07-04d0-4d6d-97b9-470dafc14973",
+      "action": "remove",
+      "current": "Glaciology"
+    },
+    {
+      "id": "57f66402-93c6-4316-8ae4-06c464512db5",
+      "action": "remove",
+      "current": "ClimateScience"
+    },
+    {
+      "id": "6233d7c2-7670-4080-a1a5-6d5d9b8e8326",
+      "action": "remove",
+      "current": "SpaceWeather"
+    },
+    {
+      "id": "31f99121-a212-4d05-9712-a3eb75f2e07b",
+      "action": "remove",
+      "current": "AtmosphericScience"
+    },
+    {
+      "id": "cb2accf8-f03c-4839-98c7-cda22488bcfb",
+      "action": "remove",
+      "current": "AtmosphericScience"
+    },
+    {
+      "id": "5aeb9a9e-8264-4da1-abde-c4f9702fdac8",
+      "action": "remove",
+      "current": "AtmosphericScience"
+    },
+    {
+      "id": "e0287aff-bef0-4ead-bf72-7eaba32c83de",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "ec7c938d-cd3f-4e48-9d1b-70f0cc0adbe2",
+      "action": "remove",
+      "current": "PlantEcology"
+    },
+    {
+      "id": "73e40cd2-ed7a-4dfb-b44c-603ec8bc3fd9",
+      "action": "remove",
+      "current": "Mycology"
+    },
+    {
+      "id": "dac20714-2103-4833-8ee2-f0c2a5b7e503",
+      "action": "remove",
+      "current": "PlantBiology"
+    },
+    {
+      "id": "853c2901-4c48-4c1c-9258-3fddc561348c",
+      "action": "remove",
+      "current": "Evolution"
+    },
+    {
+      "id": "384ba0cb-4edc-463f-94d4-be015dc19f34",
+      "action": "remove",
+      "current": "PlantBiology"
+    },
+    {
+      "id": "ae0b95a7-c445-4684-b104-404177c17c5e",
+      "action": "remove",
+      "current": "PlantEcology"
+    },
+    {
+      "id": "769fac29-f737-405d-901d-bd9bbbb85472",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "81037d6a-9e47-444f-8dc5-b7e112794ebb",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "7b8084ab-1ebd-4c06-bae5-8210301c876d",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "c0aa4ace-4ba5-428e-b0f3-68de8596637d",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "ddd16d2f-ff6f-47fc-a037-852c88da13d1",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "5b26110f-bfb6-4296-8d61-7a32e81b65e8",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "d8b86e76-c7f0-48cd-8b10-d403909fefa1",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "b94543a3-a5d9-49f1-bfd9-c5a1a829b1d0",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "0596e488-3be1-4119-ad6a-9e42fac6a5c7",
+      "action": "remove",
+      "current": "CoastalEcology"
+    },
+    {
+      "id": "fd8771c7-3846-46f5-983d-ad1533696f71",
+      "action": "remove",
+      "current": "Paleontology"
+    },
+    {
+      "id": "01398051-b5fa-4072-8cb5-9a7cc46446a8",
+      "action": "remove",
+      "current": "Dendrochronology"
+    },
+    {
+      "id": "2d09747b-b357-4d75-88d0-4c6855922274",
+      "action": "remove",
+      "current": "ClimateScience"
+    },
+    {
+      "id": "c6bc9aee-2ec5-4577-853b-3f60ec857c9b",
+      "action": "remove",
+      "current": "Geophysics"
+    },
+    {
+      "id": "686deba5-6336-4384-82d6-63d4680376ea",
+      "action": "remove",
+      "current": "Geophysics"
+    },
+    {
+      "id": "8cc1394e-5944-4a71-8c34-71ea6cfc9d23",
+      "action": "remove",
+      "current": "Geophysics"
+    },
+    {
+      "id": "bfe6ac51-e2d1-4d4f-9a6f-44ce52f18d92",
+      "action": "remove",
+      "current": "Geomorphology"
+    },
+    {
+      "id": "e504163f-5621-41c2-9c5c-d9f264efdb89",
+      "action": "remove",
+      "current": "Geomorphology"
+    },
+    {
+      "id": "2a1d7d53-e6b3-4131-a4e8-57ba26a64827",
+      "action": "remove",
+      "current": "Geomorphology"
+    },
+    {
+      "id": "47c615f5-adb5-407d-a88a-d58e2f522857",
+      "action": "remove",
+      "current": "Geomorphology"
+    },
+    {
+      "id": "427c964d-b8b3-41e2-b417-98d83a8e5ded",
+      "action": "remove",
+      "current": "AtmosphericScience"
+    },
+    {
+      "id": "a6141b03-f7e6-4e14-9eb9-f3368af2dd0e",
+      "action": "remove",
+      "current": "Astrochemistry"
+    },
+    {
+      "id": "c0c3630c-4dd7-488d-80df-7dd3ebcbf3e4",
+      "action": "remove",
+      "current": "Hydrology"
+    },
+    {
+      "id": "95933b0e-6d86-4cf5-89c2-185f8e3221aa",
+      "action": "remove",
+      "current": "Hydrology"
+    },
+    {
+      "id": "a5542777-ef94-439d-aac8-6d7a10791759",
+      "action": "remove",
+      "current": "Hydrology"
+    },
+    {
+      "id": "38096b86-ae0e-4154-a2a4-31699628b92d",
+      "action": "remove",
+      "current": "Geomicrobiology"
+    },
+    {
+      "id": "43add9fb-5dfb-4e3c-943e-e7558c72d791",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "92b97600-b375-425f-a23c-c45f3442e4c6",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "204de8b5-acae-4145-99e4-91d37c88fffb",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "aa146818-29d4-4039-a0ff-c947c8d18a31",
+      "action": "remove",
+      "current": "Symbiosis"
+    },
+    {
+      "id": "08a0975a-59c1-45f0-8b90-b106a8282d75",
+      "action": "remove",
+      "current": "Mycology"
+    },
+    {
+      "id": "c904d1db-a2bf-42e1-b16d-86e44fc44318",
+      "action": "remove",
+      "current": "Evolution"
+    },
+    {
+      "id": "0f4186b2-c27f-44db-8b3b-e22be3a5bc51",
+      "action": "remove",
+      "current": "Evolution"
+    },
+    {
+      "id": "547c5a04-2060-4189-bb5e-8332ad0a6a87",
+      "action": "remove",
+      "current": "Physiology"
+    },
+    {
+      "id": "1d27b825-3939-463f-a442-537423a47bf4",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "81734593-23ba-4bb4-9098-e234a330d2e6",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "676ebb08-895f-47d0-9305-07b43893ae7c",
+      "action": "remove",
+      "current": "AtmosphericOptics"
+    },
+    {
+      "id": "7a47b785-fb0b-4ff1-9f28-cb34aaa71ea3",
+      "action": "remove",
+      "current": "AtmosphericOptics"
+    },
+    {
+      "id": "6188608e-233c-42c2-a0d1-1c6edf7f8113",
+      "action": "remove",
+      "current": "AtmosphericOptics"
+    },
+    {
+      "id": "94fbe9ef-2f0b-4bc1-8b5a-1a090ae29103",
+      "action": "remove",
+      "current": "AtmosphericScience"
+    },
+    {
+      "id": "5813b9cd-afff-46c3-85e6-070cb55adf47",
+      "action": "remove",
+      "current": "Geomicrobiology"
+    },
+    {
+      "id": "e3ae604b-7ccc-4b19-88fc-c371eac9b03d",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "103ca8fa-acde-48ea-821c-a84ea02186aa",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "b15b5b6d-5c60-4433-b839-024e0bc5db17",
+      "action": "remove",
+      "current": "Glaciology"
+    },
+    {
+      "id": "bd48d3ee-d34f-40d4-b300-3ca94d289c60",
+      "action": "remove",
+      "current": "Glaciology"
+    },
+    {
+      "id": "483459c9-ba4b-456d-b9ce-b5664884b9e1",
+      "action": "remove",
+      "current": "PhysicsInNature"
+    },
+    {
+      "id": "a26b5ad2-d44f-4e04-a76a-72585c95a682",
+      "action": "remove",
+      "current": "PhysicsInNature"
+    },
+    {
+      "id": "f0927f2d-757f-471e-82d5-b5c486adfe25",
+      "action": "remove",
+      "current": "PhysicsInNature"
+    },
+    {
+      "id": "82960b38-709c-4821-bc2f-dbccdd0d83a0",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "a2c046f7-9374-4fa5-b4d9-af2f8f9bc2c9",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "2ff7e0fc-75fe-415f-bcb1-4849ecf710cd",
+      "action": "remove",
+      "current": "Biomimicry"
+    },
+    {
+      "id": "dd91f791-561c-4fed-83f1-998325a7a09e",
+      "action": "remove",
+      "current": "Biomimicry"
+    },
+    {
+      "id": "ccaf8328-49b8-43ac-a6c0-0afa7eac8d9e",
+      "action": "remove",
+      "current": "PhysicsInNature"
+    },
+    {
+      "id": "0e2cdab1-b946-439b-8a08-d316b19bf8b4",
+      "action": "remove",
+      "current": "PhysicsInNature"
+    },
+    {
+      "id": "9deb5b37-d9cd-4635-b0d2-d2e4ab6ba1b4",
+      "action": "remove",
+      "current": "PhysicsInNature"
+    },
+    {
+      "id": "5958f826-668e-412e-9268-dec918299e30",
+      "action": "remove",
+      "current": "AtmosphericOptics"
+    },
+    {
+      "id": "211e734c-d4a8-4103-afec-27bec5dd17e4",
+      "action": "remove",
+      "current": "AtmosphericOptics"
+    },
+    {
+      "id": "b925ddc5-6008-4e36-8990-c53d97663b68",
+      "action": "remove",
+      "current": "AtmosphericOptics"
+    },
+    {
+      "id": "d9fe590d-226d-4222-8ab9-1c983907d8ad",
+      "action": "remove",
+      "current": "AtmosphericOptics"
+    },
+    {
+      "id": "46b2bc8f-ee2e-42e3-87c1-55e7d1e1f5f6",
+      "action": "remove",
+      "current": "Hydrology"
+    },
+    {
+      "id": "8aceb3d1-f4be-4dea-94d0-54ea4309a445",
+      "action": "remove",
+      "current": "ChemistryInNature"
+    },
+    {
+      "id": "cceb757b-1b64-4386-9bba-e3112db2230b",
+      "action": "remove",
+      "current": "Cryosphere"
+    },
+    {
+      "id": "0759df0a-7af7-4f7c-86dc-03579e938cdf",
+      "action": "remove",
+      "current": "Geochemistry"
+    },
+    {
+      "id": "8fd8ad38-2adc-41ed-8aa7-aa44840a6a4a",
+      "action": "remove",
+      "current": "Hydrology"
+    },
+    {
+      "id": "af89f81d-09f7-417c-94ad-89503d4a666a",
+      "action": "remove",
+      "current": "Geomorphology"
+    },
+    {
+      "id": "c48ecc5e-4006-494b-b4ef-9b9006f6d817",
+      "action": "remove",
+      "current": "Geomorphology"
+    },
+    {
+      "id": "646b247c-248d-4063-a483-05bee96c4998",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "02d8c2df-09eb-4e02-abc1-34813fb47a67",
+      "action": "remove",
+      "current": "Mycology"
+    },
+    {
+      "id": "ec9088b7-effb-456a-947a-29a5db410b54",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "f1a18bd1-a57c-472d-901a-1b9ccd0d4a2d",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "6f93f5db-3b63-46dc-aeff-52e348374cde",
+      "action": "remove",
+      "current": "Hydrology"
+    },
+    {
+      "id": "d02a3655-1ceb-4bd3-9e88-a5014233072d",
+      "action": "remove",
+      "current": "Hydrology"
+    },
+    {
+      "id": "25c467be-2f77-4504-8a9b-88e5f32dcca2",
+      "action": "remove",
+      "current": "EarthSystemScience"
+    },
+    {
+      "id": "72d90803-47d3-499f-8f66-a7420e661277",
+      "action": "remove",
+      "current": "AtmosphericScience"
+    },
+    {
+      "id": "0339a2c2-c419-4cbc-b12a-4b45d30da9f8",
+      "action": "remove",
+      "current": "EarthSystemScience"
+    },
+    {
+      "id": "e3862527-d1db-48d5-9324-925d85272f62",
+      "action": "remove",
+      "current": "AtmosphericScience"
+    },
+    {
+      "id": "3f8f15a4-9dc3-41a9-a488-46b9665b0d0c",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "062148af-0855-4dba-9707-71cbcb0c36d8",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "cf5be8a7-a970-48df-9416-334fa008a8c1",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "b04e861d-0674-42df-aeea-0d45b0a713f1",
+      "action": "remove",
+      "current": "Microbiology"
+    },
+    {
+      "id": "dea2622b-42d4-4574-b7c8-40a63025bc00",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "7e43738e-3c78-493a-8a6a-d5031c9e6810",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "274c56f7-bb76-4102-a53f-2664f1e0e98c",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "d1145080-8071-4bfb-8583-2c71952787f0",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "1045ef62-847a-48fd-ac20-601b9d5c93a5",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "d70e9d39-2bec-46ae-bcec-ccc92be14fde",
+      "action": "remove",
+      "current": "Evolution"
+    },
+    {
+      "id": "7af7a83c-27ff-46dd-9a66-f7a37f106a62",
+      "action": "remove",
+      "current": "Evolution"
+    },
+    {
+      "id": "f86f7fe2-4480-49ae-9289-1e2a3ec25628",
+      "action": "remove",
+      "current": "Evolution"
+    },
+    {
+      "id": "df9fbe3f-c081-40c3-8d1f-98b3b3d1847f",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "dcb2878b-40f9-4d68-97ea-5ac816f8230e",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "1f05faf9-0849-427a-9aeb-94ed5809935a",
+      "action": "remove",
+      "current": "MarineBiology"
+    },
+    {
+      "id": "806a893b-15f6-4113-a9fd-d5fe010d4b7f",
+      "action": "remove",
+      "current": "PatternsInNature"
+    },
+    {
+      "id": "18f5d315-165a-4934-8064-9184c76d6378",
+      "action": "remove",
+      "current": "PatternsInNature"
+    },
+    {
+      "id": "191acd4d-92e9-441c-8eb8-90d112ba9bed",
+      "action": "remove",
+      "current": "PatternsInNature"
+    },
+    {
+      "id": "17529358-4ce3-44ef-9dc3-b91d5fb841b6",
+      "action": "remove",
+      "current": "ClimateScience"
+    },
+    {
+      "id": "5cbb9d70-df79-4b79-beb0-e7ab5afb5340",
+      "action": "remove",
+      "current": "ClimateScience"
+    },
+    {
+      "id": "a62c72e3-cbb8-4a0d-b24a-e29e64dfd849",
+      "action": "remove",
+      "current": "ClimateScience"
+    },
+    {
+      "id": "c294a54a-4cb2-4ba2-a7cd-488d279df74d",
+      "action": "remove",
+      "current": "Limnology"
+    },
+    {
+      "id": "d934d616-cbc7-4f90-b3b5-49b808f6a064",
+      "action": "remove",
+      "current": "Limnology"
+    },
+    {
+      "id": "6bff4085-f1a3-4050-b147-6ce83357b672",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "0acb9488-b4a3-440c-add7-f0f072d5585d",
+      "action": "remove",
+      "current": "Hydrology"
+    },
+    {
+      "id": "4151aacc-ed84-47ec-a394-2486cb12db53",
+      "action": "remove",
+      "current": "CoastalScience"
+    },
+    {
+      "id": "6ab29d33-47de-4c19-90ce-0d74df52b6ba",
+      "action": "remove",
+      "current": "CoastalScience"
+    },
+    {
+      "id": "331e2fc5-ef09-44ab-9f73-6d53e2a6d0d5",
+      "action": "remove",
+      "current": "CoastalScience"
+    },
+    {
+      "id": "282537d7-32db-492b-a166-957a6290ca87",
+      "action": "remove",
+      "current": "PhysicsInNature"
+    },
+    {
+      "id": "c193ff8e-0d1a-484d-989e-a776835c354c",
+      "action": "remove",
+      "current": "PhysicsInNature"
+    },
+    {
+      "id": "921bef5a-2a94-438b-b617-d412627200f7",
+      "action": "remove",
+      "current": "Limnology"
+    },
+    {
+      "id": "aef2c04f-aabe-477f-b21b-533522c17066",
+      "action": "remove",
+      "current": "Limnology"
+    },
+    {
+      "id": "7a7bbce2-4d6e-49c7-b4ce-65384d15cfbf",
+      "action": "remove",
+      "current": "EarthScience"
+    },
+    {
+      "id": "fd66ae8a-6037-4be4-8a5d-13944cf2dd4d",
+      "action": "remove",
+      "current": "Hydrology"
+    },
+    {
+      "id": "67489895-0238-411f-b1e0-ccd6452845e8",
+      "action": "remove",
+      "current": "MarineEcology"
+    },
+    {
+      "id": "e2606bb0-eb5e-4bb6-a2f2-8520599667ca",
+      "action": "remove",
+      "current": "Geochemistry"
+    },
+    {
+      "id": "5c1cb028-448b-4c02-8dd6-1556d84c9c66",
+      "action": "remove",
+      "current": "AtmosphericOptics"
+    },
+    {
+      "id": "0d12a66b-27ae-45e8-a0ec-1de09b568a1f",
+      "action": "remove",
+      "current": "Speleology"
+    },
+    {
+      "id": "19e185c1-736a-46b8-ae9d-466f1a684ead",
+      "action": "remove",
+      "current": "Evolution"
+    },
+    {
+      "id": "011baae0-c865-4f20-845d-cba9ba47fc8b",
+      "action": "remove",
+      "current": "Evolution"
+    },
+    {
+      "id": "876b2162-d9c5-4479-9b61-01ea1fba46fd",
+      "action": "remove",
+      "current": "Geobiology"
+    },
+    {
+      "id": "6a98a281-2de5-4368-97f9-e17f1747206d",
+      "action": "remove",
+      "current": "Geobiology"
+    },
+    {
+      "id": "254af3e9-9c22-41bf-bfad-269809678bf0",
+      "action": "remove",
+      "current": "Geobiology"
+    },
+    {
+      "id": "cd0e3cb5-cfce-4086-bb13-dd1cd7744344",
+      "action": "remove",
+      "current": "Geochemistry"
+    },
+    {
+      "id": "981606bd-1b7a-4f02-9d22-69ab0e14e1d7",
+      "action": "remove",
+      "current": "ClimateScience"
+    },
+    {
+      "id": "b947500d-f851-48d9-b996-d3e6851f84dc",
+      "action": "remove",
+      "current": "MarineEcology"
+    },
+    {
+      "id": "99e7a367-d30d-483f-a03d-967f5f537413",
+      "action": "remove",
+      "current": "MarineEcology"
+    },
+    {
+      "id": "2381c3b1-ac4c-4485-8774-aa85fca60c85",
+      "action": "remove",
+      "current": "MarineEcology"
+    },
+    {
+      "id": "8de5fd2c-4dc9-4119-9468-9d11b8ed1ce1",
+      "action": "remove",
+      "current": "CoastalEcology"
+    },
+    {
+      "id": "f596fe2c-7766-400a-9c95-bc18f2ea9ad6",
+      "action": "remove",
+      "current": "AtmosphericOptics"
+    },
+    {
+      "id": "479e03d2-3fd5-4ab3-9e99-c7e0d62e8f9b",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "a647f516-04e8-4269-945e-da0f82b75b05",
+      "action": "remove",
+      "current": "AtmosphericScience"
+    },
+    {
+      "id": "45202686-2893-4673-a166-d700d9928365",
+      "action": "remove",
+      "current": "PatternsInNature"
+    },
+    {
+      "id": "7991d690-ccfc-48f2-a715-6de16ab7d50c",
+      "action": "remove",
+      "current": "PhysicsInNature"
+    },
+    {
+      "id": "660be907-eb1e-45a6-ae7d-37764fa62313",
+      "action": "remove",
+      "current": "Geomorphology"
+    },
+    {
+      "id": "38aa6d3f-29c7-41c2-8957-0b67fa337e31",
+      "action": "remove",
+      "current": "PatternsInNature"
+    },
+    {
+      "id": "6f9e0d88-bcfa-4f1b-ab84-535681916fcb",
+      "action": "remove",
+      "current": "Geomorphology"
+    },
+    {
+      "id": "a47d7fdf-f23c-4ca7-9198-3199b7ca4d40",
+      "action": "remove",
+      "current": "Hydrology"
+    },
+    {
+      "id": "f1370688-9f0e-4d08-badc-09af8ae92837",
+      "action": "remove",
+      "current": "Cryosphere"
+    },
+    {
+      "id": "14e35e8f-aebe-4729-9b8c-914263b12ddc",
+      "action": "remove",
+      "current": "Glaciology"
+    },
+    {
+      "id": "c3be7420-feea-40af-a27e-8ad91332aeee",
+      "current": "OceanEcology",
+      "suggested": "Oceanography"
+    },
+    {
+      "id": "93d5efd8-48d1-4f79-8226-e42522bc46ce",
+      "action": "remove",
+      "current": "MarineEcology"
+    },
+    {
+      "id": "b7321496-5248-4c85-aca2-88ef57cc02a1",
+      "action": "remove",
+      "current": "PlantBiology"
+    },
+    {
+      "id": "c96313a9-e824-45fe-b01b-ba09234b917d",
+      "action": "remove",
+      "current": "PlantBiology"
+    },
+    {
+      "id": "744ed91c-3e90-4383-976e-472f00a09491",
+      "action": "remove",
+      "current": "PlantPhysiology"
+    },
+    {
+      "id": "0b4436f9-8a59-4898-97e3-1a781f112136",
+      "action": "remove",
+      "current": "PlantPhysiology"
+    },
+    {
+      "id": "1334abd9-5a03-4b5f-9768-c299976426da",
+      "action": "remove",
+      "current": "Mycology"
+    },
+    {
+      "id": "f483130b-470e-4942-b10a-7d68bd87fc00",
+      "action": "remove",
+      "current": "Mycology"
+    },
+    {
+      "id": "9daebb07-5554-4b70-a84d-7ccb2dbc0897",
+      "action": "remove",
+      "current": "TimeGeography"
+    },
+    {
+      "id": "edb7dba7-3bd8-4669-b7f0-d31ff51be338",
+      "action": "remove",
+      "current": "TimeGeography"
+    },
+    {
+      "id": "29687d5a-28be-4415-9f59-f1c4097f3b91",
+      "action": "remove",
+      "current": "TimeGeography"
+    },
+    {
+      "id": "ed7e8f61-faa4-44c7-8be3-16ec03577746",
+      "action": "remove",
+      "current": "TimeGeography"
+    },
+    {
+      "id": "611c685f-8d0e-4ce8-a526-a1895f153376",
+      "action": "remove",
+      "current": "Cartography"
+    },
+    {
+      "id": "ea88e959-2496-457d-a68c-3fe060c267a9",
+      "action": "remove",
+      "current": "Cartography"
+    },
+    {
+      "id": "33480261-ac08-4b3a-8be5-ac04240658b1",
+      "action": "remove",
+      "current": "Cartography"
+    },
+    {
+      "id": "e00a908d-6b91-4922-989f-29a1eb33f424",
+      "action": "remove",
+      "current": "Geodesy"
+    },
+    {
+      "id": "a2facc16-f73a-4d00-a9cb-ad9a40a2b99d",
+      "action": "remove",
+      "current": "Geodesy"
+    },
+    {
+      "id": "75eb2dbe-1ff0-49d1-a033-46df1dcc59f9",
+      "action": "remove",
+      "current": "Geodesy"
+    },
+    {
+      "id": "ad2fdf48-2962-4fc9-885f-58727de7601c",
+      "action": "remove",
+      "current": "Geodesy"
+    },
+    {
+      "id": "fd7a53eb-3668-496e-8ac1-12b632f95024",
+      "action": "remove",
+      "current": "Biogeography"
+    },
+    {
+      "id": "58830484-af1b-40f6-9b94-5e08b5da370e",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "0e86ea75-0a9b-4d25-9e59-155b764dc9a9",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "50db3e2d-775e-42e8-9c60-23d5b86d5622",
+      "action": "remove",
+      "current": "CoastalGeography"
+    },
+    {
+      "id": "c5b57eb7-131a-45c8-b2ac-00a23ae966ff",
+      "action": "remove",
+      "current": "CoastalEngineering"
+    },
+    {
+      "id": "0c5d4e18-0724-4fb0-b62e-78b63e02e2b1",
+      "action": "remove",
+      "current": "Limnology"
+    },
+    {
+      "id": "fc93b215-4f79-43a9-a8ea-03c288c895da",
+      "action": "remove",
+      "current": "Limnology"
+    },
+    {
+      "id": "3a45c2fe-abe4-48bd-a87e-27d0a5463c18",
+      "action": "remove",
+      "current": "Geology"
+    },
+    {
+      "id": "737157e5-2634-45ee-b42c-64819df1525c",
+      "action": "remove",
+      "current": "Geology"
+    },
+    {
+      "id": "578a634f-9bb8-4267-ae01-dd6de5f59433",
+      "action": "remove",
+      "current": "CulturalGeography"
+    },
+    {
+      "id": "153b7125-9159-4aa7-8d28-210dd70d482e",
+      "action": "remove",
+      "current": "Cartography"
+    },
+    {
+      "id": "6f3697a5-9e6a-453b-823c-997d67ba6c8b",
+      "action": "remove",
+      "current": "Cartography"
+    },
+    {
+      "id": "830e1c52-ee82-48bb-a073-30b5279a8ad4",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "fe2fc350-3893-4c4b-9202-70d173d8dc2f",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "1d5a1403-36be-40b2-8256-21812bb1ec10",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "8bfc6219-551f-417e-b96a-2f56abf21b64",
+      "action": "remove",
+      "current": "Biogeography"
+    },
+    {
+      "id": "ef6ffac3-200f-4aef-b332-2fd5e7cc8eaf",
+      "action": "remove",
+      "current": "Oceanography"
+    },
+    {
+      "id": "645c840b-f75d-4443-8c2d-ca381bc2b94f",
+      "action": "remove",
+      "current": "Oceanography"
+    },
+    {
+      "id": "33356c12-d825-4d71-ab82-08cf5fefe369",
+      "action": "remove",
+      "current": "Oceanography"
+    },
+    {
+      "id": "01f11956-7e1a-4993-a661-b17aa353f87e",
+      "action": "remove",
+      "current": "EconomicGeography"
+    },
+    {
+      "id": "b3e85f04-ab6a-4a9b-a5a9-2c7f56de389f",
+      "action": "remove",
+      "current": "EconomicGeography"
+    },
+    {
+      "id": "cf120ad4-e4bd-4a89-874a-92dda0b93af6",
+      "action": "remove",
+      "current": "UrbanGeography"
+    },
+    {
+      "id": "5ee60136-c3f1-4fdb-8ca8-a7e3975231f4",
+      "action": "remove",
+      "current": "CulturalGeography"
+    },
+    {
+      "id": "afb85657-73bf-4c98-b186-1ec1b0115ed1",
+      "action": "remove",
+      "current": "UrbanGeography"
+    },
+    {
+      "id": "1ddc55e7-d80a-4aaf-ba84-2d1fde5fd41e",
+      "action": "remove",
+      "current": "Oceanography"
+    },
+    {
+      "id": "3d310383-b569-4e4b-9d55-861377bfec8c",
+      "action": "remove",
+      "current": "EconomicGeography"
+    },
+    {
+      "id": "42869ad6-112b-49c0-8258-8a8b28040e3e",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "aeeba804-2cbd-490a-933f-6ee2e9ac0269",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "d163c9df-40e4-4a89-9b59-a8835d9d0239",
+      "action": "remove",
+      "current": "Cartography"
+    },
+    {
+      "id": "478601a2-a857-4310-8d82-8aa33866234f",
+      "action": "remove",
+      "current": "Cartography"
+    },
+    {
+      "id": "35fa1902-eeb5-4652-860e-15b16bca97d9",
+      "action": "remove",
+      "current": "Geology"
+    },
+    {
+      "id": "4cd3b1f4-a720-4173-8bfe-40c80874fdfe",
+      "action": "remove",
+      "current": "Geology"
+    },
+    {
+      "id": "ec74dff7-8755-44ba-80a6-dd0ed64975c3",
+      "action": "remove",
+      "current": "Geology"
+    },
+    {
+      "id": "0441b681-dc97-4769-9a9e-64dceb21c571",
+      "action": "remove",
+      "current": "UrbanGeography"
+    },
+    {
+      "id": "dc2ee27c-8d51-471a-b8be-fe0d5d4a2201",
+      "action": "remove",
+      "current": "EconomicGeography"
+    },
+    {
+      "id": "9fab603a-e1ff-4f42-af1d-b6572b58ec22",
+      "action": "remove",
+      "current": "EconomicGeography"
+    },
+    {
+      "id": "273a088e-cbd7-49ce-9fa7-a038ade8abd0",
+      "action": "remove",
+      "current": "HistoricalGeography"
+    },
+    {
+      "id": "69667350-29cc-4d00-979e-d48a5bc2c787",
+      "action": "remove",
+      "current": "UrbanGeography"
+    },
+    {
+      "id": "a5fad7e7-07f7-47d8-ad72-95e1ac6566f9",
+      "action": "remove",
+      "current": "EconomicGeography"
+    },
+    {
+      "id": "7cf0967f-d14c-4b0f-a730-a675bc5338bc",
+      "action": "remove",
+      "current": "Climatology"
+    },
+    {
+      "id": "d55dd73e-251b-4014-8405-00ceb64a4aac",
+      "action": "remove",
+      "current": "CulturalGeography"
+    },
+    {
+      "id": "a45375c7-ea08-42f0-b904-2f56b9610c6d",
+      "action": "remove",
+      "current": "UrbanGeography"
+    },
+    {
+      "id": "4487c7b5-2007-418e-9b47-5f33924d61db",
+      "action": "remove",
+      "current": "UrbanGeography"
+    },
+    {
+      "id": "2bdf1e73-026c-401b-a856-8cd574634533",
+      "action": "remove",
+      "current": "UrbanGeography"
+    },
+    {
+      "id": "ddc99413-7a2d-4c2f-a439-dd0cb75deea1",
+      "current": "FoodCulture",
+      "suggested": "FoodChemistry"
+    },
+    {
+      "id": "08f4ccc7-71f2-4e73-8be7-2c7fa2c96572",
+      "action": "remove",
+      "current": "FoodBiology"
+    },
+    {
+      "id": "e01cfdd1-f74e-459c-93e2-12438e28c7be",
+      "action": "remove",
+      "current": "EvolutionaryFood"
+    },
+    {
+      "id": "87cb3cf1-3490-434b-8452-fe4812a77312",
+      "current": "FoodCulture",
+      "suggested": "FoodChemistry"
+    },
+    {
+      "id": "dcb7aec2-2e41-43b2-9afa-972b893e39bc",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "a35aee85-6e31-4fcc-b68e-c380b9f91b10",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "780d8b59-5555-4cda-a995-23856f79a60d",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "001fce53-563b-412c-9120-53d1a3b3fc97",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "a14ef92c-2adf-4fb5-9df3-fecf76077f5e",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "accf6392-aa97-4d97-937e-5b3bee5eec3f",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "20bf3d0a-2ab8-4e85-8d6a-d858bf1085d2",
+      "action": "remove",
+      "current": "Mycology"
+    },
+    {
+      "id": "6865a0a7-e5e6-4690-ae8d-c44864a14399",
+      "action": "remove",
+      "current": "FoodIndustry"
+    },
+    {
+      "id": "83e2a9a6-e82f-4cc6-aa07-87556a9dc8ef",
+      "action": "remove",
+      "current": "AgriculturalScience"
+    },
+    {
+      "id": "2b19e318-3611-4a17-b987-7a95b763b7b6",
+      "action": "remove",
+      "current": "Botany"
+    },
+    {
+      "id": "89635018-2f5b-4e52-b890-2d1c3d162fb1",
+      "current": "FoodCulture",
+      "suggested": "FoodChemistry"
+    },
+    {
+      "id": "9aa9c50c-182b-4b4f-8716-1f92c3b51673",
+      "action": "remove",
+      "current": "FoodEconomics"
+    },
+    {
+      "id": "5d6aa53e-6ece-4977-9e5c-ee36fe1895f0",
+      "current": "FoodToxicology",
+      "suggested": "FoodTechnology"
+    },
+    {
+      "id": "bfc77887-7beb-4554-94da-02e07acba9ff",
+      "current": "FoodToxicology",
+      "suggested": "FoodTechnology"
+    },
+    {
+      "id": "81be6979-a091-4084-80b9-a7835aafa54f",
+      "current": "FoodToxicology",
+      "suggested": "FoodTechnology"
+    },
+    {
+      "id": "0c05ddb2-a18b-446b-b9b3-7829f9226029",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "b2611adf-4283-4d9f-a0d7-583cf5a9e9b9",
+      "current": "FoodToxicology",
+      "suggested": "FoodTechnology"
+    },
+    {
+      "id": "f2090d72-6ff0-4911-aa6f-68112b764c9c",
+      "action": "remove",
+      "current": "FoodDrugInteractions"
+    },
+    {
+      "id": "7a012071-ecdd-43f7-8ade-51727fc11081",
+      "action": "remove",
+      "current": "EvolutionaryFood"
+    },
+    {
+      "id": "30f072dd-bc0c-4af5-bb2d-260df02924bd",
+      "action": "remove",
+      "current": "EvolutionaryFood"
+    },
+    {
+      "id": "a30b96ef-4211-4a3b-bd42-f4dfd0d8396e",
+      "action": "remove",
+      "current": "FoodEconomics"
+    },
+    {
+      "id": "1712fb6e-2cc5-4d3f-bede-785b07510883",
+      "current": "FoodCulture",
+      "suggested": "FoodChemistry"
+    },
+    {
+      "id": "6bd8eb93-d2eb-48de-b187-f2a6e7b380c0",
+      "action": "remove",
+      "current": "FoodIndustry"
+    },
+    {
+      "id": "117ede85-3af3-4444-be29-1840ced82951",
+      "action": "remove",
+      "current": "Agriculture"
+    },
+    {
+      "id": "39277608-af49-481e-9d4b-cb8cff93a552",
+      "action": "remove",
+      "current": "Agriculture"
+    },
+    {
+      "id": "ce6adebc-4127-4912-bde0-d310f69c8228",
+      "action": "remove",
+      "current": "FoodPolicy"
+    },
+    {
+      "id": "e5d95ee8-ac3b-4f37-b5f7-dd1f616f4104",
+      "action": "remove",
+      "current": "FlavorScience"
+    },
+    {
+      "id": "5a780bd1-ea6c-4f7d-ace2-d9e59f18638d",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "126bf4be-a74a-4d4e-8a6a-503826a606c5",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "fdd6a75c-be8e-4f3c-8987-f87acf20f8fb",
+      "action": "remove",
+      "current": "NeuroFood"
+    },
+    {
+      "id": "444fdbd7-ec68-4b88-81cb-d1ae8656d84d",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "a40ae8b4-f645-433e-83de-c596f89a84b2",
+      "action": "remove",
+      "current": "NutritionScience"
+    },
+    {
+      "id": "4f71b9c8-e393-4407-a7cf-526491787d6f",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "e649d7b7-73cf-4682-8ec9-3e828be51967",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "f2d7b8b7-792f-49c0-9b28-dd5d906639dc",
+      "action": "remove",
+      "current": "FoodIndustry"
+    },
+    {
+      "id": "c4d149a8-5e8f-4c41-a9f1-9ac242b30a9e",
+      "action": "remove",
+      "current": "FoodPolicy"
+    },
+    {
+      "id": "cc5eb16a-ceb3-4e39-a258-700c4ebfe53e",
+      "current": "FoodCulture",
+      "suggested": "FoodChemistry"
+    },
+    {
+      "id": "7ff1002e-37de-456a-bac9-f343f01adebf",
+      "action": "remove",
+      "current": "FoodIndustry"
+    },
+    {
+      "id": "bc03f7fa-4293-4798-9d86-1487bd5929e3",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "aff972cc-7efe-405e-888f-ba0b60e0d18f",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "aa7375fd-ba24-4e0c-86a9-40339c45d8c2",
+      "action": "remove",
+      "current": "FoodFraud"
+    },
+    {
+      "id": "0e7ec300-b17c-4e73-bbb6-1a7de38b941c",
+      "action": "remove",
+      "current": "FoodFraud"
+    },
+    {
+      "id": "ca45b79f-3621-4a13-926f-22b030056973",
+      "action": "remove",
+      "current": "FoodFraud"
+    },
+    {
+      "id": "894e22a4-0fe9-48dc-862b-b3970c769240",
+      "current": "FoodCulture",
+      "suggested": "FoodChemistry"
+    },
+    {
+      "id": "62b65110-8e77-4906-b6ac-28fb1fd772a6",
+      "action": "remove",
+      "current": "FoodIndustry"
+    },
+    {
+      "id": "f3cd2e20-88b1-456b-bf19-14a6bfa21d17",
+      "action": "remove",
+      "current": "FlavorChemistry"
+    },
+    {
+      "id": "3932d424-4cf3-43cf-8268-4dcab2551b5a",
+      "action": "remove",
+      "current": "FlavorScience"
+    },
+    {
+      "id": "45c1570a-a1e9-4674-9046-044e22020abe",
+      "action": "remove",
+      "current": "NeuroFood"
+    },
+    {
+      "id": "d12267ad-6d32-4002-b7d0-47eaaa49bfaa",
+      "action": "remove",
+      "current": "FlavorScience"
+    },
+    {
+      "id": "e1f27bbb-ef57-4af0-ab1b-903758d2d033",
+      "action": "remove",
+      "current": "Botany"
+    },
+    {
+      "id": "6c124379-d4aa-4d91-bca2-fbd3f0a008f9",
+      "action": "remove",
+      "current": "FlavorScience"
+    },
+    {
+      "id": "1e50838d-29bf-439f-8aa1-3e8f53cba3f3",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "04ce8a20-6648-44d5-bb3f-0cc08a445559",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "0619dbb4-296a-427c-98ef-7ba9e6eee8c2",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "1229d73b-0374-47d6-b777-2527aebabc8d",
+      "current": "FoodToxicology",
+      "suggested": "FoodTechnology"
+    },
+    {
+      "id": "b651dca4-33d5-465c-8922-cd691f85bf48",
+      "action": "remove",
+      "current": "FoodDrugInteractions"
+    },
+    {
+      "id": "30c41df5-f799-4845-aa0b-7244bb680a0c",
+      "action": "remove",
+      "current": "FlavorScience"
+    },
+    {
+      "id": "5297b1f1-c5ba-4f29-9f88-647eb749d40a",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "cf618556-09c0-475d-b012-2d5785c75822",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "8ddd5a3d-0128-450f-af12-4df15277f716",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "c1967f65-0c70-4731-93a0-b5bf1b65ad1f",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "e58c8cfb-0d42-4443-884a-be505269fac9",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "fcf99054-b01a-4100-9c09-365398258886",
+      "action": "remove",
+      "current": "FoodPsychology"
+    },
+    {
+      "id": "72549171-3423-4bec-af71-8b2063bb4198",
+      "action": "remove",
+      "current": "FoodEconomics"
+    },
+    {
+      "id": "394fdfee-0ca7-4c40-9a9d-c31f8c816c53",
+      "action": "remove",
+      "current": "FoodIndustry"
+    },
+    {
+      "id": "2d0faec9-d8f8-44fa-8442-49c3d5341dfe",
+      "action": "remove",
+      "current": "FoodPolicy"
+    },
+    {
+      "id": "dbfec965-45d5-4ecd-a3f3-0de49c4382fc",
+      "action": "remove",
+      "current": "BeverageScience"
+    },
+    {
+      "id": "d15edcda-6d35-448e-885f-09fd1af15ee0",
+      "action": "remove",
+      "current": "FoodIndustry"
+    },
+    {
+      "id": "d336f80c-dcd9-4743-8f0f-a4a3c3fc80c3",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "c2119047-b0e8-4c3f-ab1c-f5535cbf7413",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "988548d4-8d59-4a59-a14a-264ea2cc61ea",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "1238e92c-86dd-4ef2-aa34-bf69981a72d1",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "e8dfa434-e0d1-4eda-b3e8-ce683bc679ca",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "6c0f9415-90d8-44a9-8c8b-092d1e43c11d",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "4987e764-3691-4bdd-b9d5-c7eaa1f91973",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "fbc12588-a75a-4895-9590-b33a1d6e67f6",
+      "action": "remove",
+      "current": "FoodProcessing"
+    },
+    {
+      "id": "fda7f61d-4c4c-495b-bc46-27abc48362ee",
+      "action": "remove",
+      "current": "FoodIndustry"
+    },
+    {
+      "id": "09278b1b-8712-4cdc-9899-787a20caa430",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "161e546b-03a0-4039-b9bc-9169839223c3",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "5007f900-4aa4-4b75-ac18-18f9e8b10efe",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "aa8e4f54-1af2-40b8-8e77-1f9c57f188d9",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "8449ac12-c544-4944-afc7-6e88f49a00f5",
+      "action": "remove",
+      "current": "FoodProcessing"
+    },
+    {
+      "id": "56c468d6-c78a-4a1f-a9db-f50e8bb3f147",
+      "action": "remove",
+      "current": "FoodBiology"
+    },
+    {
+      "id": "57a505d4-6729-4426-bee7-5d0c5c0c77c2",
+      "action": "remove",
+      "current": "Ingredients"
+    },
+    {
+      "id": "1b9f0f36-1697-4d52-bc37-a691d80eeda8",
+      "action": "remove",
+      "current": "Ingredients"
+    },
+    {
+      "id": "5482f8fe-7e85-4c24-8c77-5145b736fcaa",
+      "action": "remove",
+      "current": "Ingredients"
+    },
+    {
+      "id": "fb1ccd49-42bc-4790-b0d2-6004f898b8c8",
+      "action": "remove",
+      "current": "Ingredients"
+    },
+    {
+      "id": "879c315d-6477-4131-a6c8-7b29bd36eca7",
+      "action": "remove",
+      "current": "Ingredients"
+    },
+    {
+      "id": "dde731a8-3e73-4cda-83e3-79d34e07c29a",
+      "action": "remove",
+      "current": "FoodFraud"
+    },
+    {
+      "id": "7e1b7a8d-9ffb-4ebd-ac62-a21998e13687",
+      "action": "remove",
+      "current": "FoodFraud"
+    },
+    {
+      "id": "a8d553b7-715d-4725-8618-e64444541657",
+      "action": "remove",
+      "current": "FoodEconomics"
+    },
+    {
+      "id": "ac927e0c-9141-437f-bb98-f57f33be6ded",
+      "action": "remove",
+      "current": "FoodIndustry"
+    },
+    {
+      "id": "9b829e81-89fc-4060-9028-c579b2851d84",
+      "current": "FoodToxicology",
+      "suggested": "FoodTechnology"
+    },
+    {
+      "id": "052cc76f-a897-444e-9af5-004af59dba7b",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "1c6afd1e-e398-48d7-b6dc-bacd31e26398",
+      "current": "FoodToxicology",
+      "suggested": "FoodTechnology"
+    },
+    {
+      "id": "b1656d5c-d729-4d94-b96b-509f0f79c3b4",
+      "current": "FoodToxicology",
+      "suggested": "FoodTechnology"
+    },
+    {
+      "id": "a269de88-f408-4d27-8273-79ab334593d2",
+      "current": "FoodToxicology",
+      "suggested": "FoodTechnology"
+    },
+    {
+      "id": "83ee1ed3-adc0-47f2-bdb8-320ba3a80b6b",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "8610c47f-0fca-4f28-87ee-ef6f9b8386d1",
+      "current": "FoodSafety",
+      "suggested": "FoodScience"
+    },
+    {
+      "id": "11e2b99f-f9c9-4eb9-8ce2-c359802448c4",
+      "action": "remove",
+      "current": "FoodPolicy"
+    },
+    {
+      "id": "4651982e-a7dd-4d02-8d31-d1b1943b577d",
+      "action": "remove",
+      "current": "FoodMyths"
+    },
+    {
+      "id": "dfb100c3-d8a2-4ed8-91b9-3660c17a9266",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "d4918e1b-f372-460a-ad63-bd731c5a51d7",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "d94d56d7-55c9-4448-a39a-974e92cf043b",
+      "action": "remove",
+      "current": "BakingScience"
+    },
+    {
+      "id": "6912c169-623b-45e2-b54e-9b0fc10a5760",
+      "action": "remove",
+      "current": "Materials"
+    },
+    {
+      "id": "b9bc12f3-31b2-42df-a322-fd21e5c5b607",
+      "action": "remove",
+      "current": "ConservationScience"
+    },
+    {
+      "id": "2dc4bb3c-80e8-4ba0-98a1-3ef946947b12",
+      "action": "remove",
+      "current": "Materials"
+    },
+    {
+      "id": "affe5ce8-d2d3-4090-b14b-0416d65626ab",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "805e18c4-f65e-43a9-a948-41a3f05e1bbf",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "2ecf0b82-6e7a-4057-b919-5fdd25c8fa5e",
+      "action": "remove",
+      "current": "Conservation"
+    },
+    {
+      "id": "7fb3c8f7-8bc9-40d4-bc19-cf5bb6353ce4",
+      "action": "remove",
+      "current": "Materials"
+    },
+    {
+      "id": "56897ffc-deff-477d-8207-88639e30c53b",
+      "action": "remove",
+      "current": "Manuscripts"
+    },
+    {
+      "id": "db2e3281-6f83-46ce-8258-53f226a122b2",
+      "action": "remove",
+      "current": "ConservationScience"
+    },
+    {
+      "id": "8c66783c-7d23-4b14-abc9-7092075c6f22",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "266a1e6f-35b9-47d9-aa66-397e999a6a53",
+      "action": "remove",
+      "current": "ConservationScience"
+    },
+    {
+      "id": "7fdbb95c-df85-4c7e-9fb5-15e609009501",
+      "action": "remove",
+      "current": "Forensics"
+    },
+    {
+      "id": "66136577-de46-4a81-8686-8597c0383828",
+      "action": "remove",
+      "current": "Forensics"
+    },
+    {
+      "id": "ef01d05e-beb7-4c6f-8f3d-0e05d61caa52",
+      "action": "remove",
+      "current": "ForgeryDetection"
+    },
+    {
+      "id": "c99deec7-35fc-4276-8b2c-713861e401fe",
+      "action": "remove",
+      "current": "ForgeryDetection"
+    },
+    {
+      "id": "706f748a-f99b-444a-9cdb-18e0ec6532a0",
+      "action": "remove",
+      "current": "ForgeryDetection"
+    },
+    {
+      "id": "3d9402bb-4f65-427e-a57e-23efbcbced3a",
+      "action": "remove",
+      "current": "ForgeryDetection"
+    },
+    {
+      "id": "8ac9853f-6f32-44dc-b3f6-89b260abdfb6",
+      "action": "remove",
+      "current": "ConservationScience"
+    },
+    {
+      "id": "5b6bf0c6-5ee7-4d6b-a90a-f285143b2168",
+      "action": "remove",
+      "current": "CulturalHeritage"
+    },
+    {
+      "id": "27bc3d7a-21b2-4b82-9e97-151cfa2e0a02",
+      "action": "remove",
+      "current": "CulturalHeritage"
+    },
+    {
+      "id": "853e2ac8-c9ce-481e-9841-a1ef38e6ca6e",
+      "action": "remove",
+      "current": "ConservationScience"
+    },
+    {
+      "id": "0c065283-1ef8-41b2-baa0-9e0fc2cd8a57",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "dc2385f8-6a71-4de3-9ed5-66428b1d2f4b",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "ad590899-a33d-44b8-a8b3-7f30929ae77b",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "d6c853e3-930d-464f-bbfb-9a42c9cefd79",
+      "action": "remove",
+      "current": "Tools"
+    },
+    {
+      "id": "70ede52a-e758-4add-a7f7-86e68d3900a2",
+      "action": "remove",
+      "current": "Interdisciplinary"
+    },
+    {
+      "id": "897c9ef0-e854-4b08-947b-2c20ac8ac32f",
+      "action": "remove",
+      "current": "Iconography"
+    },
+    {
+      "id": "df6de2c4-06b6-4e6a-bfa8-50c420024bdc",
+      "action": "remove",
+      "current": "Iconography"
+    },
+    {
+      "id": "05efdf38-9b73-4454-8c81-18c316435f16",
+      "action": "remove",
+      "current": "Pigments"
+    },
+    {
+      "id": "f57d59a2-e83f-4405-a736-832f868e7df8",
+      "action": "remove",
+      "current": "CulturalHistory"
+    },
+    {
+      "id": "7c8f4fe3-cf43-4ca9-971e-6c800c5c0b80",
+      "action": "remove",
+      "current": "Printmaking"
+    },
+    {
+      "id": "1ec0ba18-e35a-467f-85f9-ae96360b3a2c",
+      "action": "remove",
+      "current": "Printmaking"
+    },
+    {
+      "id": "490022a2-d1be-41e3-beb9-b0ddd2c30fcf",
+      "action": "remove",
+      "current": "Materials"
+    },
+    {
+      "id": "300834e2-1e61-4e2b-8570-8bf6252c6731",
+      "action": "remove",
+      "current": "Calligraphy"
+    },
+    {
+      "id": "0d00a3fa-bb3f-4aed-ae2f-2fbae9543d73",
+      "action": "remove",
+      "current": "PatternDesign"
+    },
+    {
+      "id": "b4e155dc-260f-451c-8446-9df0b6bb892c",
+      "action": "remove",
+      "current": "PatternDesign"
+    },
+    {
+      "id": "1b3c4946-425b-49f7-a4e2-0f9805cfa95d",
+      "action": "remove",
+      "current": "Architecture"
+    },
+    {
+      "id": "5e1ec64c-12c4-482a-8d6d-ffd4a380733f",
+      "action": "remove",
+      "current": "Materials"
+    },
+    {
+      "id": "c5eb9e42-3262-4a3e-a55d-11517dd7eabb",
+      "action": "remove",
+      "current": "Conservation"
+    },
+    {
+      "id": "343b0cfb-718d-44ea-87b4-a75607497e90",
+      "action": "remove",
+      "current": "Materials"
+    },
+    {
+      "id": "4645b646-d459-4276-9da3-263d30f8f42e",
+      "action": "remove",
+      "current": "ConservationEthics"
+    },
+    {
+      "id": "2601110d-abce-4e35-945e-9f463a600f31",
+      "action": "remove",
+      "current": "Conservation"
+    },
+    {
+      "id": "c6fcedf4-2b07-4d1a-87dc-72158834dc44",
+      "action": "remove",
+      "current": "ForgeryDetection"
+    },
+    {
+      "id": "bbba69fc-12fa-4458-82e7-31b8c9e2a124",
+      "action": "remove",
+      "current": "ForgeryDetection"
+    },
+    {
+      "id": "05aea482-38ee-42a7-8ba2-24eb8f7dc1b1",
+      "action": "remove",
+      "current": "ConservationScience"
+    },
+    {
+      "id": "d154b276-9cd4-472b-a3be-c58cf847a0a0",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "de1822cf-c4d5-41bc-92b4-59bfbcb07f30",
+      "action": "remove",
+      "current": "Architecture"
+    },
+    {
+      "id": "c690ce71-8cb6-42f7-917b-67918d99fbb8",
+      "action": "remove",
+      "current": "Materials"
+    },
+    {
+      "id": "982d58e9-9f05-45ab-8b2d-386fedbfa12d",
+      "action": "remove",
+      "current": "Materials"
+    },
+    {
+      "id": "a159fd65-4d5b-4cce-8e74-009259b07910",
+      "action": "remove",
+      "current": "Pigments"
+    },
+    {
+      "id": "4b0becc3-491f-493f-91a1-f39f8425ca65",
+      "action": "remove",
+      "current": "Pigments"
+    },
+    {
+      "id": "72a66fcc-27fa-4a5f-a016-77dc65026488",
+      "action": "remove",
+      "current": "Pigments"
+    },
+    {
+      "id": "9fdc0714-4b76-420f-8ce9-3eb2a1c19f46",
+      "action": "remove",
+      "current": "Pigments"
+    },
+    {
+      "id": "cf14ddc0-809f-4e88-80e2-4fb803b3b2f2",
+      "action": "remove",
+      "current": "Materials"
+    },
+    {
+      "id": "bd79fa6d-87bf-40f6-86a7-aa81b07241a1",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "74324b35-84e0-4bc3-af28-5f5b12947644",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "bdc4832d-0760-4ecc-9c90-5f72f6695302",
+      "action": "remove",
+      "current": "Conservation"
+    },
+    {
+      "id": "21a22c45-e574-4506-aef1-bcfe30dd2e83",
+      "action": "remove",
+      "current": "ConservationScience"
+    },
+    {
+      "id": "0a7f7d22-62a2-4c3c-89de-fac9a4cd54b9",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "30751431-a779-4605-9fc6-4222282c62c2",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "80353c15-3f57-41aa-9620-b532ef009d50",
+      "action": "remove",
+      "current": "ColorTheory"
+    },
+    {
+      "id": "ec6ee2e2-d560-4d4d-a7ef-a7ec4307ba5d",
+      "action": "remove",
+      "current": "Tools"
+    },
+    {
+      "id": "8b099e96-9a26-4216-b047-3e14804e45ea",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "11f45d55-8cc0-4f6b-a20f-c46d31420bff",
+      "action": "remove",
+      "current": "StreetArt"
+    },
+    {
+      "id": "5642a156-61df-45d4-9601-6d5a1214a4e1",
+      "action": "remove",
+      "current": "Technique"
+    },
+    {
+      "id": "ae8c3a7a-b290-4e00-80a1-a90e7ab3c8d8",
+      "action": "remove",
+      "current": "MuseumPractice"
+    },
+    {
+      "id": "c5618302-cca4-4dc2-8e3c-d4ccb9d0f69a",
+      "action": "remove",
+      "current": "ConservationScience"
+    },
+    {
+      "id": "348a1802-e223-4d42-8ac5-9a36977ec940",
+      "action": "remove",
+      "current": "Conservation"
+    },
+    {
+      "id": "55a1920a-25ee-4341-97ee-19ea78e42df0",
+      "action": "remove",
+      "current": "Conservation"
+    },
+    {
+      "id": "303eed3d-157c-40fd-9244-ed43443866ac",
+      "action": "remove",
+      "current": "Conservation"
+    },
+    {
+      "id": "5add8203-e161-4518-ad1a-99d9f4f199a4",
+      "action": "remove",
+      "current": "CulturalHistory"
+    },
+    {
+      "id": "69b8d16f-b5d8-4854-a4eb-707be6a2eae8",
+      "action": "remove",
+      "current": "CulturalHistory"
+    },
+    {
+      "id": "4d0155b0-53df-4f0d-8b4b-0781df3ae294",
+      "action": "remove",
+      "current": "ModernArt"
+    },
+    {
+      "id": "adafdf01-3b03-429a-9954-1153d36f0ef7",
+      "action": "remove",
+      "current": "ContemporaryArt"
+    },
+    {
+      "id": "0929ad7c-a615-47fe-9c8c-61cb6751bc73",
+      "action": "remove",
+      "current": "ContemporaryArt"
+    },
+    {
+      "id": "cf90a110-f582-4129-b90d-4b67b53c45b1",
+      "action": "remove",
+      "current": "ContemporaryArt"
+    },
+    {
+      "id": "48efc016-6eeb-45c6-8f56-10b393ce4be3",
+      "current": "DigitalConservation",
+      "suggested": "DigitalArt"
+    },
+    {
+      "id": "e292c1ca-05bb-4f1d-99ea-fcd20a459aaa",
+      "current": "DigitalConservation",
+      "suggested": "DigitalArt"
+    },
+    {
+      "id": "4278d3c4-0945-4919-b34c-eaab5e9546fa",
+      "action": "remove",
+      "current": "Printmaking"
+    },
+    {
+      "id": "59b2ca31-92a9-484c-b8b6-15a0a2a57a5e",
+      "action": "remove",
+      "current": "Printmaking"
+    },
+    {
+      "id": "2be4a833-cafd-41f7-85b9-07bebc469e78",
+      "action": "remove",
+      "current": "Printmaking"
+    },
+    {
+      "id": "b7b26c1f-0da6-465f-a6e3-244762bf6339",
+      "action": "remove",
+      "current": "Printmaking"
+    },
+    {
+      "id": "66a2b2f3-b39d-4e70-aa6d-4b152eb8cbb2",
+      "action": "remove",
+      "current": "Printmaking"
+    },
+    {
+      "id": "ca56ea00-312e-439f-af92-6bfafe7bad59",
+      "action": "remove",
+      "current": "Calligraphy"
+    },
+    {
+      "id": "82e042e9-d889-4d30-acd8-8b35d35d1441",
+      "action": "remove",
+      "current": "PatternDesign"
+    },
+    {
+      "id": "0dce1b12-658f-4b45-8c84-b78aad1b170d",
+      "action": "remove",
+      "current": "PatternDesign"
+    },
+    {
+      "id": "01ccbdf7-65c2-44e3-9483-946cee0032f0",
+      "action": "remove",
+      "current": "DecorativeArts"
+    }
+  ]
+}

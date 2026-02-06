@@ -11,9 +11,41 @@ final class FeedViewModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
     private var seenIDs: Set<String> = []
     
+    /// Home deck and index saved when user switches to a category; restored when switching back to home.
+    private var savedHomeDeck: (items: [FeedItem], currentIndex: Int)?
+    /// Last selectedTopicID to detect home vs category transitions. nil = home.
+    private var lastSelectedTopicID: String?
+    private var hasReceivedFilterAtLeastOnce = false
+    
     init(factManager: FactManager = .shared, appState: AppState? = nil) {
         self.factManager = factManager
         self.appState = appState
+        
+        // Observe FactManager's facts immediately - this will reload when Supabase facts load
+        factManager.$facts
+            .dropFirst() // Skip initial empty array
+            .debounce(for: .milliseconds(100), scheduler: RunLoop.main) // Debounce rapid changes
+            .sink { [weak self] facts in
+                guard let self = self else { return }
+                print("🔄 FeedViewModel: FactManager facts changed, now has \(facts.count) facts")
+                // Try to load even if appState isn't set yet (it will be set in start/updateAppState)
+                if self.appState != nil {
+                    self.loadFacts()
+                }
+            }
+            .store(in: &cancellables)
+        
+        // Also listen for factsLoaded notification (more immediate)
+        NotificationCenter.default.publisher(for: .factsLoaded)
+            .sink { [weak self] _ in
+                guard let self = self else { return }
+                print("🔄 FeedViewModel: Received .factsLoaded notification")
+                // Try to load even if appState isn't set yet
+                if self.appState != nil {
+                    self.loadFacts(repo: FactRepository.shared)
+                }
+            }
+            .store(in: &cancellables)
         
         // Load initial facts
         loadFacts()
@@ -31,10 +63,45 @@ final class FeedViewModel: ObservableObject {
 
     func next() {
         guard !items.isEmpty else { return }
+        guard let appState = appState else {
+            currentIndex = min(currentIndex + 1, items.count - 1)
+            return
+        }
+        let isHome = (appState.selectedTopicID == nil)
+        let isPremiumMultiTopic = isHome && appState.isPremium && appState.selectedInterestTopicIDs.count > 1
+        
         if let current = currentItem {
             seenIDs.insert(current.id)
+            if isHome {
+                if isPremiumMultiTopic, let topicID = current.topicID {
+                    var topicSeen = LocalPersistence.loadStringSet(key: LocalKeys.homeFeedSeenFactIDsPrefix + topicID) ?? Set<String>()
+                    topicSeen.insert(current.id)
+                    LocalPersistence.saveStringSet(topicSeen, key: LocalKeys.homeFeedSeenFactIDsPrefix + topicID)
+                } else {
+                    var homeSeen = LocalPersistence.loadStringSet(key: LocalKeys.homeFeedSeenFactIDs) ?? Set<String>()
+                    homeSeen.insert(current.id)
+                    LocalPersistence.saveStringSet(homeSeen, key: LocalKeys.homeFeedSeenFactIDs)
+                }
+            }
         }
-        currentIndex = (currentIndex + 1) % items.count
+        
+        if currentIndex + 1 >= items.count {
+            if isPremiumMultiTopic {
+                loadFacts(repo: FactRepository.shared)
+            } else {
+                items.shuffle()
+                currentIndex = 0
+            }
+        } else {
+            currentIndex += 1
+        }
+    }
+    
+    func previous() {
+        guard !items.isEmpty else { return }
+        if currentIndex > 0 {
+            currentIndex -= 1
+        }
     }
     
     /// Sets the current fact by finding it in the items array
@@ -70,31 +137,10 @@ final class FeedViewModel: ObservableObject {
     }
     
     func refresh(appState: AppState, repo: FactRepository) {
-        // Clear seen IDs
         seenIDs.removeAll()
-        
-        // Update appState reference
         self.appState = appState
-        
-        // Reload facts with new filtering
         loadFacts(repo: repo)
-        
-        // Pick a new current fact (reset to first item or random if available)
-        if !items.isEmpty {
-            // Try to find an unseen fact
-            if let unseenItem = items.first(where: { !seenIDs.contains($0.id) }) {
-                if let index = items.firstIndex(where: { $0.id == unseenItem.id }) {
-                    currentIndex = index
-                } else {
-                    currentIndex = 0
-                }
-            } else {
-                // All facts seen, reset and start from beginning
-                currentIndex = 0
-            }
-        } else {
-            currentIndex = 0
-        }
+        currentIndex = 0
     }
     
     func start(appState: AppState, repo: FactRepository) {
@@ -117,14 +163,15 @@ final class FeedViewModel: ObservableObject {
     
     private func observeAppState(_ appState: AppState) {
         // Listen for facts reload notification
-        NotificationCenter.default.publisher(for: NSNotification.Name("ReloadFacts"))
+        NotificationCenter.default.publisher(for: .reloadFacts)
             .sink { [weak self] _ in
                 guard let self = self, self.appState != nil else { return }
                 // Refresh facts when reload notification is received
                 self.loadFacts(repo: FactRepository.shared)
             }
             .store(in: &cancellables)
-        // Reload facts when filtering state changes
+        
+        // Reload facts when filtering state changes; save/restore home deck on category switch
         Publishers.CombineLatest4(
             appState.$selectedTopicID,
             appState.$selectedSubtopicID,
@@ -132,49 +179,187 @@ final class FeedViewModel: ObservableObject {
             appState.$userFacts
         )
         .debounce(for: .milliseconds(100), scheduler: RunLoop.main)
-        .sink { [weak self] _ in
-            self?.loadFacts()
+        .sink { [weak self] _, _, _, _ in
+            guard let self = self, let appState = self.appState else { return }
+            let nowTopic = appState.selectedTopicID
+            let nowHome = (nowTopic == nil)
+            
+            if !self.hasReceivedFilterAtLeastOnce {
+                self.hasReceivedFilterAtLeastOnce = true
+                self.lastSelectedTopicID = nowTopic
+                self.loadFacts(repo: FactRepository.shared)
+                return
+            }
+            
+            let wasHome = (self.lastSelectedTopicID == nil)
+            
+            if nowHome && !wasHome {
+                // Switched to home: restore saved deck if we have it
+                if let saved = self.savedHomeDeck {
+                    self.items = saved.items
+                    self.currentIndex = saved.currentIndex
+                } else {
+                    self.loadFacts(repo: FactRepository.shared)
+                }
+            } else if !nowHome && wasHome {
+                // Switched to category: save home deck then load category
+                if !self.items.isEmpty {
+                    self.savedHomeDeck = (self.items, self.currentIndex)
+                }
+                self.loadFacts(repo: FactRepository.shared)
+            } else {
+                // Same kind (both home or both category) or different category
+                self.loadFacts(repo: FactRepository.shared)
+            }
+            self.lastSelectedTopicID = nowTopic
         }
         .store(in: &cancellables)
     }
     
+    private static let multiTopicMinDeckSize = 50
+    
     private func loadFacts(repo: FactRepository = FactRepository.shared) {
         guard let appState = appState else {
-            // Fallback to sample data if no appState
-            items = FeedSamples.all
+            items = []
             currentIndex = 0
             return
         }
         
-        // Get filtered facts from repository
+        print("📊 FeedViewModel: Loading facts. FactManager has \(factManager.facts.count) facts")
+        
+        let isHome = (appState.selectedTopicID == nil)
+        let isPremiumMultiTopic = isHome && appState.isPremium && appState.selectedInterestTopicIDs.count > 1
+        
+        if isPremiumMultiTopic {
+            loadFactsMultiTopic(repo: repo, appState: appState)
+            return
+        }
+        
+        // Get filtered facts from repository (single-topic or non-premium)
         let filteredFacts = repo.getHomeFeedFacts(
             facts: factManager.facts,
             appState: appState
         )
         
-        // Convert Fact to FeedItem
-        items = filteredFacts.map { fact in
-            // Map category to Topic enum (fallback to funFacts if not found)
+        print("📊 FeedViewModel: After filtering, have \(filteredFacts.count) facts")
+        
+        let factsToUse: [Fact]
+        if isHome {
+            var homeSeen = LocalPersistence.loadStringSet(key: LocalKeys.homeFeedSeenFactIDs) ?? Set<String>()
+            let unseen = filteredFacts.filter { !homeSeen.contains($0.id) }
+            if unseen.isEmpty {
+                homeSeen.removeAll()
+                LocalPersistence.saveStringSet(homeSeen, key: LocalKeys.homeFeedSeenFactIDs)
+                factsToUse = filteredFacts
+            } else {
+                factsToUse = unseen
+            }
+        } else {
+            factsToUse = filteredFacts
+        }
+        
+        // Convert Fact to FeedItem; only include items with a displayable category (non-premium = General only from repo)
+        let mapped = factsToUse.map { fact in
             let topic: Topic = mapCategoryToTopic(fact.category)
-            // Get topicID from category for debugging
             let topicID = mapCategoryToTopicID(fact.category)
-            
             return FeedItem(
                 id: fact.id,
                 text: fact.text,
                 topic: topic,
-                author: fact.author,
                 source: fact.source,
-                topicID: topicID
+                topicID: topicID,
+                category: fact.category
             )
         }
-        
-        // If no filtered facts, use samples as fallback
-        if items.isEmpty {
-            items = FeedSamples.all
+        // Remove any item without a category icon (topicID or category required)
+        items = mapped.filter { item in
+            let hasCategory = (item.topicID != nil) || (item.category != nil && !item.category!.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            if !hasCategory {
+                print("⚠️ FeedViewModel: Excluding fact (no category): '\(item.text.prefix(40))...'")
+            }
+            return hasCategory
         }
         
-        // Reset index if current index is out of bounds
+        if items.isEmpty {
+            if !factManager.facts.isEmpty {
+                print("⚠️ FeedViewModel: Have \(factManager.facts.count) Supabase facts but filtering resulted in 0 items (General-only for non-premium)")
+            }
+        }
+        
+        items.shuffle()
+        print("📊 FeedViewModel: Final items count: \(items.count)")
+        if currentIndex >= items.count {
+            currentIndex = 0
+        }
+    }
+    
+    /// Builds an interleaved deck for premium home feed with multiple interests: random topic, then random unseen fact per topic; per-topic exhaust-before-repeat.
+    private func loadFactsMultiTopic(repo: FactRepository, appState: AppState) {
+        let grouped = repo.getHomeFeedFactsGroupedByTopic(facts: factManager.facts, appState: appState)
+        let topicIDs = Array(appState.selectedInterestTopicIDs)
+        
+        var topicSeen: [String: Set<String>] = [:]
+        for topicID in topicIDs {
+            let key = LocalKeys.homeFeedSeenFactIDsPrefix + topicID
+            topicSeen[topicID] = LocalPersistence.loadStringSet(key: key) ?? Set<String>()
+        }
+        
+        var deck: [Fact] = []
+        var attemptsWithoutProgress = 0
+        let maxAttempts = 1000
+        
+        while deck.count < Self.multiTopicMinDeckSize && attemptsWithoutProgress < maxAttempts {
+            var topicsWithUnseen: [String] = []
+            for topicID in topicIDs {
+                guard let facts = grouped[topicID], !facts.isEmpty else { continue }
+                let seen = topicSeen[topicID] ?? []
+                let unseen = facts.filter { !seen.contains($0.id) }
+                if !unseen.isEmpty {
+                    topicsWithUnseen.append(topicID)
+                }
+            }
+            
+            if topicsWithUnseen.isEmpty {
+                for topicID in topicIDs {
+                    topicSeen[topicID] = []
+                    LocalPersistence.saveStringSet([], key: LocalKeys.homeFeedSeenFactIDsPrefix + topicID)
+                }
+                attemptsWithoutProgress += 1
+                continue
+            }
+            
+            let chosenTopicID = topicsWithUnseen.randomElement()!
+            let factsInTopic = grouped[chosenTopicID]!
+            let seen = topicSeen[chosenTopicID] ?? []
+            let unseen = factsInTopic.filter { !seen.contains($0.id) }
+            guard let fact = unseen.randomElement() else {
+                attemptsWithoutProgress += 1
+                continue
+            }
+            
+            deck.append(fact)
+            topicSeen[chosenTopicID, default: []].insert(fact.id)
+            LocalPersistence.saveStringSet(topicSeen[chosenTopicID]!, key: LocalKeys.homeFeedSeenFactIDsPrefix + chosenTopicID)
+            attemptsWithoutProgress = 0
+        }
+        
+        let mapped = deck.map { fact in
+            let topic: Topic = mapCategoryToTopic(fact.category)
+            let topicID = mapCategoryToTopicID(fact.category)
+            return FeedItem(
+                id: fact.id,
+                text: fact.text,
+                topic: topic,
+                source: fact.source,
+                topicID: topicID,
+                category: fact.category
+            )
+        }
+        items = mapped.filter { item in
+            (item.topicID != nil) || (item.category != nil && !item.category!.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        }
+        
+        print("📊 FeedViewModel: Multi-topic deck count: \(items.count)")
         if currentIndex >= items.count {
             currentIndex = 0
         }
@@ -203,54 +388,7 @@ final class FeedViewModel: ObservableObject {
     }
     
     private func mapCategoryToTopicID(_ category: String) -> String? {
-        let normalized = category.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
-        
-        // Map common category names to topic IDs (matching FactRepository logic)
-        let categoryMap: [String: String] = [
-            "animals": "animals", "animal": "animals",
-            "science": "science", "math": "science", "mathematics": "science",
-            "space": "space",
-            "technology": "technology", "tech": "technology",
-            "human body": "human-body", "humanbody": "human-body", "body": "human-body",
-            "psychology": "psychology", "mind": "psychology",
-            "ocean": "ocean", "sea": "ocean",
-            "dinosaurs": "dinosaurs", "dinosaur": "dinosaurs",
-            "nature": "nature",
-            "weather": "weather",
-            "history": "history",
-            "ancient civilizations": "ancient-civilizations", "ancient": "ancient-civilizations",
-            "geography": "geography",
-            "countries": "countries-cultures", "cultures": "countries-cultures",
-            "money": "money", "finance": "money",
-            "business": "business",
-            "economics": "economics",
-            "cars": "cars", "car": "cars",
-            "aviation": "aviation",
-            "sports": "sports",
-            "food": "food",
-            "art": "art-design", "design": "art-design",
-            "music": "music",
-            "movies": "movies", "film": "movies",
-            "religion": "religion-belief", "belief": "religion-belief", "faith": "religion-belief",
-            "philosophy": "philosophy",
-            "weird": "weird-facts", "weird facts": "weird-facts",
-            "did you know": "did-you-know", "didyouknow": "did-you-know",
-            "general": "did-you-know", "trivia": "did-you-know"
-        ]
-        
-        // Direct match
-        if let topicID = categoryMap[normalized] {
-            return topicID
-        }
-        
-        // Partial match
-        for (key, topicID) in categoryMap {
-            if normalized.contains(key) || key.contains(normalized) {
-                return topicID
-            }
-        }
-        
-        // Default
-        return "did-you-know"
+        // Use DynamicCategoryManager exclusively
+        return DynamicCategoryManager.shared.getTopicID(for: category)
     }
 }

@@ -1,24 +1,15 @@
-//
-//  ContentView.swift
-//  GoatApp
-//
-//  Created by Carson Hill on 12/28/25.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var appState = AppState()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        HomeFeedView()
+            .environmentObject(appState)
     }
 }
 
 #Preview {
     ContentView()
 }
+

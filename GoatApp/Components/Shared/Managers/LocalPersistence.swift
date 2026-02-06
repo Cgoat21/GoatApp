@@ -32,6 +32,13 @@ enum LocalKeys {
     static let profileBackgroundAssetName = "profileBackgroundAssetName"
     static let appBackgroundAssetName = "appBackgroundAssetName"
     static let premiumBackgroundAssetName = "premiumBackgroundAssetName"
+    static let previewedCategoryIDs = "previewedCategoryIDs"
+    static let clickedNewPillIDs = "clickedNewPillIDs"
+    static let homeFeedSeenFactIDs = "homeFeedSeenFactIDs"
+    /// Prefix for per-topic home feed seen fact IDs. Key = homeFeedSeenFactIDsPrefix + topicID.
+    static let homeFeedSeenFactIDsPrefix = "homeFeedSeen_"
+    /// Set to true after showing the first-share hint so we only show it once.
+    static let hasShownFirstShareHint = "hasShownFirstShareHint"
 }
 
 /// Helper for persisting data to UserDefaults
@@ -217,7 +224,10 @@ enum LocalPersistence {
             LocalKeys.lastStreakCompletionDate,
             LocalKeys.profileBackgroundAssetName,
             LocalKeys.appBackgroundAssetName,
-            LocalKeys.premiumBackgroundAssetName
+            LocalKeys.premiumBackgroundAssetName,
+            LocalKeys.previewedCategoryIDs,
+            LocalKeys.clickedNewPillIDs,
+            LocalKeys.homeFeedSeenFactIDs
         ]
         
         for key in keys {

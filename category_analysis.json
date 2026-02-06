@@ -1,0 +1,22 @@
+{
+  "total_facts": 2443,
+  "categories": {
+    "Science": 60,
+    "Technology": 154,
+    "Nature": 318,
+    "Mathematics": 5,
+    "History": 70,
+    "Space": 192,
+    "Language": 3,
+    "Animals": 218,
+    "Food": 316,
+    "Art": 102,
+    "Literature": 246,
+    "Psychology": 196,
+    "Geography": 122,
+    "Philosophy": 95,
+    "Finance": 346
+  },
+  "subcategory_candidates": {},
+  "tag_candidates": {}
+}

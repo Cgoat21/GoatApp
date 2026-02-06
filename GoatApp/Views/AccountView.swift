@@ -10,148 +10,151 @@ struct AccountView: View {
     @State private var showResetConfirmation = false
 
     var body: some View {
-        List {
-            Section("Profile") {
-                HStack(spacing: 12) {
-                    Image(systemName: "person.crop.circle.fill")
-                        .font(.system(size: 40))
-                        .foregroundStyle(.secondary)
-                    VStack(alignment: .leading) {
-                        Text("Guest User").font(.headline)
-                        Text("No account linked").foregroundStyle(.secondary)
-                    }
-                }
-            }
-            
-            Section("Cloud Sync") {
-                if !supabase.isAvailable {
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundStyle(.orange)
-                            Text("Supabase not configured")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                        }
-                        Text("Cloud sync is unavailable. Add SUPABASE_URL and SUPABASE_ANON_KEY to Info.plist to enable sync.")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                } else if supabase.sessionUserID == nil {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Sign in with Apple to sync across devices")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                        
-                        SignInWithAppleButton(
-                            onRequest: { request in
-                                appleAuthVM.configureAppleRequest(request)
-                            },
-                            onCompletion: { result in
-                                Task {
-                                    await appleAuthVM.handleAppleCompletion(
-                                        result: result,
-                                        supabase: supabase,
-                                        syncEngine: syncEngine,
-                                        appState: appState
-                                    )
-                                }
-                            }
-                        )
-                        .signInWithAppleButtonStyle(.black)
-                        .frame(height: 50)
-                        .cornerRadius(8)
-                        .disabled(appleAuthVM.isAuthorizing)
-                    }
-                } else {
-                    HStack {
-                        Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
-                        Text("Connected")
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                    }
-                    
-                    if let userID = supabase.sessionUserID {
-                        HStack {
-                            Text("User ID:")
-                                .foregroundStyle(.secondary)
-                            Spacer()
-                            Text(userID.uuidString.prefix(8))
-                                .foregroundStyle(.secondary)
-                                .font(.caption)
-                                .monospaced()
-                        }
-                    }
-                    
-                    Button {
-                        Task {
-                            await syncEngine.sync(appState: appState, supabase: supabase)
-                        }
-                    } label: {
-                        HStack {
-                            Image(systemName: "arrow.clockwise")
-                            Text("Sync now")
-                        }
-                    }
-                    .disabled(syncEngine.syncStatus == .syncing)
-                    
-                    if let lastSync = syncEngine.lastSyncDate {
-                        HStack {
-                            Text("Last synced:")
-                                .foregroundStyle(.secondary)
-                            Spacer()
-                            Text(lastSync, style: .relative)
-                                .foregroundStyle(.secondary)
-                                .font(.caption)
-                        }
-                    }
-                    
-                    // Show sync status
-                    HStack {
-                        Text("Status:")
-                            .foregroundStyle(.secondary)
-                        Spacer()
-                        syncStatusView
-                    }
-                }
-            }
-            
-            Section("Settings") {
-                Toggle("Notifications", isOn: .constant(false))
-                Button("Manage Interests") {
-                    router.push(.manageInterests)
-                }
-                Button("Restore Purchases") {}
-            }
-            Section("About") {
-                Text("Premium: \(appState.isPremium ? "Enabled" : "Not Active")")
-            }
-            
-            Section("Developer") {
+        ScrollView {
+            VStack(spacing: 16) {
+                // Premium Banner
                 Button {
-                    FactRepository.shared.reloadFromBundle()
-                    // Trigger feed refresh by updating a flag or calling refresh
-                    // The feed will refresh on next interaction or we can use NotificationCenter
-                    NotificationCenter.default.post(name: NSNotification.Name("ReloadFacts"), object: nil)
+                    router.push(.premium)
                 } label: {
                     HStack {
-                        Image(systemName: "arrow.clockwise")
-                        Text("Reload Facts")
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Unlock all")
+                                .font(.headline)
+                                .foregroundColor(.primary)
+                            Text("Access all categories and remove ads")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "crown.fill")
+                            .foregroundColor(.yellow)
+                    }
+                    .padding(16)
+                    .background(Color(.systemGray6))
+                    .cornerRadius(12)
+                }
+                .buttonStyle(.plain)
+                
+                // Streak Card
+                HStack {
+                    Image(systemName: "flame.fill")
+                        .foregroundColor(.orange)
+                    Text("Your streak: \(appState.streakCount) days")
+                        .font(.headline)
+                    Spacer()
+                }
+                .padding(16)
+                .background(Color(.systemGray6))
+                .cornerRadius(12)
+                
+                // Customize Section
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Customize the app")
+                        .font(.title3)
+                        .bold()
+                    
+                    LazyVGrid(columns: [
+                        GridItem(.flexible(), spacing: 12),
+                        GridItem(.flexible(), spacing: 12)
+                    ], spacing: 12) {
+                        profileButton(title: "Topics you follow", icon: "square.stack.3d.up") {
+                            router.push(.manageInterests)
+                        }
+                        
+                        profileButton(title: "Reminders", icon: "bell.badge") {
+                            router.push(.reminders)
+                        }
+                        
+                        profileButton(title: "App icon", icon: "app.badge") {
+                            router.push(.appIcon)
+                        }
+                        
+                        profileButton(title: "Watch", icon: "applewatch") {
+                            // Placeholder
+                        }
                     }
                 }
                 
-                Button(role: .destructive) {
-                    showResetConfirmation = true
-                } label: {
-                    HStack {
-                        Image(systemName: "arrow.counterclockwise")
-                        Text("Reset App Data")
+                // Your Library Section
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Your library")
+                        .font(.title3)
+                        .bold()
+                    
+                    LazyVGrid(columns: [
+                        GridItem(.flexible(), spacing: 12),
+                        GridItem(.flexible(), spacing: 12)
+                    ], spacing: 12) {
+                        profileButton(title: "Liked Facts", icon: "heart.fill") {
+                            router.push(.likedFacts)
+                        }
+                        
+                        profileButton(title: "Recent Facts", icon: "clock.arrow.circlepath") {
+                            router.push(.recentQuotes)
+                        }
+                        
+                        profileButton(title: "My Facts", icon: "plus.square.on.square") {
+                            router.push(.myFacts)
+                        }
+                        
+                        profileButton(title: "Collections", icon: "rectangle.stack") {
+                            router.push(.collections)
+                        }
                     }
+                }
+                
+                // Cloud Sync Section
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Cloud Sync")
+                        .font(.title3)
+                        .bold()
+                    
+                    cloudSyncCard
+                }
+                
+                // Developer Section
+                #if DEBUG
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Developer")
+                        .font(.title3)
+                        .bold()
+                    
+                    developerCard
+                }
+                #endif
+                
+                Spacer(minLength: 32)
+            }
+            .padding(16)
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text("Account")
+                    .font(.headline)
+            }
+            
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button {
+                    router.pop()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(.black)
+                        .frame(width: 36, height: 36)
+                        .background(Color.white)
+                        .clipShape(Circle())
+                }
+            }
+            
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    router.push(.settings)
+                } label: {
+                    Image(systemName: "gearshape")
                 }
             }
         }
-        .navigationTitle("Account")
         .confirmationDialog("Reset App Data?", isPresented: $showResetConfirmation, titleVisibility: .visible) {
             Button("Reset", role: .destructive) {
                 resetAppData()
@@ -174,43 +177,206 @@ struct AccountView: View {
         }
     }
     
+    // MARK: - Profile Button
+    
+    private func profileButton(title: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: {
+            print("\(title) tapped")
+            action()
+        }) {
+            VStack(spacing: 8) {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .foregroundColor(.blue)
+                Text(title)
+                    .font(.caption)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 16)
+            .background(Color(.systemGray6))
+            .cornerRadius(12)
+        }
+        .buttonStyle(.plain)
+    }
+    
+    // MARK: - Cloud Sync Card
+    
+    private var cloudSyncCard: some View {
+        VStack(spacing: 16) {
+            if !supabase.isAvailable {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundColor(.orange)
+                        Text("Supabase not configured")
+                            .font(.headline)
+                    }
+                    
+                    Text("Cloud sync is unavailable. Add SUPABASE_URL and SUPABASE_ANON_KEY to Info.plist to enable sync.")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+            } else if supabase.sessionUserID == nil {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Sign in with Apple to sync across devices")
+                        .font(.subheadline)
+                    
+                    SignInWithAppleButton(
+                        onRequest: { request in
+                            appleAuthVM.configureAppleRequest(request)
+                        },
+                        onCompletion: { result in
+                            Task {
+                                await appleAuthVM.handleAppleCompletion(
+                                    result: result,
+                                    supabase: supabase,
+                                    syncEngine: syncEngine,
+                                    appState: appState
+                                )
+                            }
+                        }
+                    )
+                    .signInWithAppleButtonStyle(.white)
+                    .frame(height: 50)
+                    .cornerRadius(12)
+                    .disabled(appleAuthVM.isAuthorizing)
+                }
+            } else {
+                VStack(spacing: 16) {
+                    HStack {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundColor(.green)
+                        Text("Connected")
+                            .font(.headline)
+                        Spacer()
+                    }
+                    
+                    if let userID = supabase.sessionUserID {
+                        HStack {
+                            Text("User ID:")
+                                .font(.caption)
+                            Spacer()
+                            Text(userID.uuidString.prefix(8))
+                                .font(.caption)
+                                .fontDesign(.monospaced)
+                        }
+                    }
+                    
+                    Button {
+                        Task {
+                            await syncEngine.sync(appState: appState, supabase: supabase)
+                        }
+                    } label: {
+                        HStack {
+                            Image(systemName: "arrow.clockwise")
+                            Text("Sync now")
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(Color.blue)
+                        .foregroundColor(.white)
+                        .cornerRadius(12)
+                    }
+                    .disabled(syncEngine.syncStatus == .syncing)
+                    
+                    if let lastSync = syncEngine.lastSyncDate {
+                        HStack {
+                            Text("Last synced:")
+                                .font(.caption)
+                            Spacer()
+                            Text(lastSync, style: .relative)
+                                .font(.caption)
+                        }
+                    }
+                    
+                    HStack {
+                        Text("Status:")
+                            .font(.caption)
+                        Spacer()
+                        syncStatusView
+                    }
+                }
+            }
+        }
+        .padding(20)
+        .background(Color(.systemGray6))
+        .cornerRadius(12)
+    }
+    
+    // MARK: - Developer Card
+    
+    #if DEBUG
+    private var developerCard: some View {
+        VStack(spacing: 16) {
+            Button {
+                FactManager.shared.loadFacts()
+                NotificationCenter.default.post(name: .reloadFacts, object: nil)
+            } label: {
+                HStack {
+                    Image(systemName: "arrow.clockwise")
+                    Text("Reload Facts")
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(Color.blue)
+                .foregroundColor(.white)
+                .cornerRadius(12)
+            }
+            
+            Button {
+                showResetConfirmation = true
+            } label: {
+                HStack {
+                    Image(systemName: "arrow.counterclockwise")
+                    Text("Reset App Data")
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(Color.red.opacity(0.2))
+                .foregroundColor(.red)
+                .cornerRadius(12)
+            }
+        }
+        .padding(20)
+        .background(Color(.systemGray6))
+        .cornerRadius(12)
+    }
+    #endif
+    
     @ViewBuilder
     private var syncStatusView: some View {
         switch syncEngine.syncStatus {
         case .idle:
             Text("Idle")
-                .foregroundStyle(.secondary)
                 .font(.caption)
         case .syncing:
             HStack(spacing: 4) {
                 ProgressView()
                     .scaleEffect(0.7)
                 Text("Syncing...")
-                    .foregroundStyle(.secondary)
                     .font(.caption)
             }
         case .success:
             Text("Success")
-                .foregroundStyle(.green)
+                .foregroundColor(.green)
                 .font(.caption)
         case .error(let message):
             Text("Error: \(message)")
-                .foregroundStyle(.red)
+                .foregroundColor(.red)
                 .font(.caption)
         }
     }
     
     // MARK: - Debug Reset
     
-    /// Resets all app data to defaults
     private func resetAppData() {
-        // Clear all persisted data from UserDefaults
         LocalPersistence.resetAll()
         
-        // Reset AppState fields to defaults
         appState.hasCompletedOnboarding = false
         appState.selectedInterestTopicIDs = []
-        appState.selectedWallpaper = "wallpaper_default"
+        appState.selectedWallpaper = "wallpaper_abstract_blue"
         appState.selectedAppIconName = nil
         appState.selectedTopicID = nil
         appState.selectedSubtopicID = nil
@@ -227,7 +393,7 @@ struct AccountView: View {
         appState.hasDismissedSyncBanner = false
         appState.hasTriggeredSyncBanner = false
         
-        // Persist the reset state to ensure consistency
         appState.persistToDisk()
     }
 }
+

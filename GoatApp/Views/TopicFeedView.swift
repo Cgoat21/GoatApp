@@ -10,7 +10,6 @@ struct TopicFeedView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(item.text)
                         .font(.system(size: 18, weight: .semibold, design: .serif))
-                    if let author = item.author { Text("— \(author)").foregroundStyle(.secondary) }
                 }
                 .padding(.vertical, 8)
             }

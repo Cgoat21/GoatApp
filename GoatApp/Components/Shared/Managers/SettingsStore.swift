@@ -44,13 +44,16 @@ final class SettingsStore: ObservableObject {
 
     @Published var includeBackgroundWhenSharing: Bool { didSet { save() } }
     @Published var showWatermarkOnShare: Bool { didSet { save() } }
+    @Published var verticalPullAnimation: Bool { didSet { save() } }
+    @Published var textOutlineEnabled: Bool { didSet { save() } }
 
     private let defaults = UserDefaults.standard
 
     init() {
         self.showSourceLabels = defaults.object(forKey: Keys.showSourceLabels) as? Bool ?? true
         self.hapticsEnabled = defaults.object(forKey: Keys.hapticsEnabled) as? Bool ?? true
-        self.autoLikeOnDoubleTap = defaults.object(forKey: Keys.autoLikeOnDoubleTap) as? Bool ?? false
+        // Default ON for a more delightful, TikTok-like interaction.
+        self.autoLikeOnDoubleTap = defaults.object(forKey: Keys.autoLikeOnDoubleTap) as? Bool ?? true
 
         let rawSize = defaults.string(forKey: Keys.textSize) ?? TextSize.default.rawValue
         self.textSize = TextSize(rawValue: rawSize) ?? .default
@@ -61,6 +64,8 @@ final class SettingsStore: ObservableObject {
 
         self.includeBackgroundWhenSharing = defaults.object(forKey: Keys.includeBackgroundWhenSharing) as? Bool ?? true
         self.showWatermarkOnShare = defaults.object(forKey: Keys.showWatermarkOnShare) as? Bool ?? false
+        self.verticalPullAnimation = defaults.object(forKey: Keys.verticalPullAnimation) as? Bool ?? true
+        self.textOutlineEnabled = defaults.object(forKey: Keys.textOutlineEnabled) as? Bool ?? true
     }
     
     /// Syncs showSourceLabels and hapticsEnabled from AppState
@@ -91,6 +96,8 @@ final class SettingsStore: ObservableObject {
 
         defaults.set(includeBackgroundWhenSharing, forKey: Keys.includeBackgroundWhenSharing)
         defaults.set(showWatermarkOnShare, forKey: Keys.showWatermarkOnShare)
+        defaults.set(verticalPullAnimation, forKey: Keys.verticalPullAnimation)
+        defaults.set(textOutlineEnabled, forKey: Keys.textOutlineEnabled)
     }
 
     private enum Keys {
@@ -105,5 +112,7 @@ final class SettingsStore: ObservableObject {
 
         static let includeBackgroundWhenSharing = "includeBackgroundWhenSharing"
         static let showWatermarkOnShare = "showWatermarkOnShare"
+        static let verticalPullAnimation = "verticalPullAnimation"
+        static let textOutlineEnabled = "textOutlineEnabled"
     }
 }
