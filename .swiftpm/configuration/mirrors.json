@@ -1,0 +1,9 @@
+{
+  "object" : [
+    {
+      "mirror" : "https://github.com/Cgoat21/xctest-dynamic-overlay",
+      "original" : "https://github.com/pointfreeco/xctest-dynamic-overlay"
+    }
+  ],
+  "version" : 1
+}
